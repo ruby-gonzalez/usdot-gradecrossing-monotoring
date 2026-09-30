@@ -18,3 +18,8 @@ figures/
 bgs_playground/output
 bgs_playground/ROI_STABILIZATION.md
 bgs_playground/plan.md
+.venv/
+data/
+runs/
+occupancy_monitor/outputs/
+*.pt

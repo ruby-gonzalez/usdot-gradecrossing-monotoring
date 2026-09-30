@@ -1,0 +1,74 @@
+# Default configuration (generated from crossing_monitor/config.py; see that file for
+# what each value means). All times are in seconds, image sizes in working pixels.
+# Copy this file, change what you need, and pass it with --config.
+frame:
+  working_width: 640
+  cell_size: 16
+zone:
+  margin_fraction: 0.15
+  margin_px: null
+  min_cell_fraction: 0.3
+alignment:
+  enabled: true
+  max_corners: 300
+  quality_level: 0.01
+  min_distance: 12
+  min_points: 20
+  fb_max_error: 1.5
+  ransac_threshold: 2.0
+  min_inlier_ratio: 0.5
+  max_translation_fraction: 0.15
+  max_rotation_rad: 0.15
+  deadzone_px: 0.4
+  exclude_zone_features: true
+  hold_seconds: 2.0
+change:
+  pre_blur: 3
+  texture_std: 5.0
+  ncc_changed: 0.4
+  ncc_clear: 0.6
+  log_offset: 10.0
+  rough_window: 5
+  rough_percentile: 70.0
+  rough_abs: 0.035
+  rough_rel: 0.5
+  flat_log_ratio: 0.45
+  chroma: 4.0
+  chroma_min_intensity: 40.0
+  dark_level: 8
+  glare_level: 247
+  blinded_fraction: 0.5
+reference:
+  bootstrap_seconds: 8.0
+  bootstrap_interval: 0.25
+  update_time_constant: 60.0
+  detection_margin_px: 8
+  bank_select_interval: 5.0
+occupancy:
+  grace_seconds: 1.0
+  warning_seconds: 3.0
+  alarm_seconds: 10.0
+  min_region_cells: 2
+  motion_lag_seconds: 1.0
+  motion_threshold: 6.0
+  motion_spread_cells: 1
+  require_structure: true
+  degraded_uncertain_fraction: 0.5
+events:
+  clear_seconds: 2.0
+  match_iou: 0.1
+  label_min_votes: 2
+detector:
+  weights: null
+  confidence: 0.3
+  imgsz: 640
+  device: null
+  tracker: bytetrack.yaml
+  every_seconds: 0.2
+  train_zone_fraction: 0.15
+  train_hold_seconds: 3.0
+  track_dwell_enabled: true
+  track_stationary_px: 12.0
+  track_zone_overlap: 0.3
+  track_corroboration: 0.2
+  track_corroboration_seconds: 3.0

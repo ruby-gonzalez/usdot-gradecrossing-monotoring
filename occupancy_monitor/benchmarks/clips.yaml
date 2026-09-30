@@ -1,0 +1,23 @@
+# Team clips (from dataset-pipeline/data/manifests/videos.yaml, downloaded to ../data/clips/).
+# Zones are hand-drawn danger zones (source pixels); ground truth in ../ground_truth/.
+# bootstrap_seconds: the clips start with traffic already moving, and none has a
+# verified-empty reference image, so each uses a temporal-median bootstrap. Short
+# clips (and clip01, where the SUV enters at ~1.5 s) need a short window.
+clips:
+  - {id: clip01, bootstrap_seconds: 1.5}
+  - {id: clip02}
+  - {id: clip03}
+  - {id: clip04}
+  - {id: clip05}
+  - {id: clip06}
+  - {id: clip07, bootstrap_seconds: 2.0}
+  - {id: clip08, bootstrap_seconds: 2.0}
+
+# Named configurations to compare. Each is a set of config overrides.
+variants:
+  occupancy_only: {}
+  with_detector:
+    detector: {weights: ../weights/yolo11n.pt}
+  with_detector_alarm_3s:
+    detector: {weights: ../weights/yolo11n.pt}
+    occupancy: {warning_seconds: 1.5, alarm_seconds: 3.0}
