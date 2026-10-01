@@ -1,0 +1,16 @@
+clips: 46 (on-tracks 30, normal 16); 10th 25, bicentennial 21; 23 recordings
+
+Unsupervised scores (no training)
+score                    AUC all [95% CI]  AUC 10th  AUC bic  bal.acc thr 10th->bic  bic->10th
+V-JEPA any            0.91 [0.82-0.98]           0.97     0.82                   0.73       0.93
+V-JEPA persist        0.99 [0.97-1.00]           1.00     1.00                   0.87       0.95
+pixels any            0.49 [0.29-0.67]           0.45     0.52                   0.50       0.40
+pixels persist        0.89 [0.78-0.97]           0.89     0.97                   0.75       0.68
+occupancy nodet       0.76 [0.54-0.93]           0.73     0.80   alarm@3s: recall 0.77, false-alarm rate 0.25, bal.acc 0.76
+occupancy det         0.82 [0.66-0.96]           0.86     0.76   alarm@3s: recall 0.87, false-alarm rate 0.38, bal.acc 0.75
+
+Supervised probe (logistic regression on frozen features)
+features                10th->bic AUC  bic->10th AUC  leave-1-rec-out AUC  LORO bal.acc
+V-JEPA zone raw                  0.77           0.89                 0.98          0.94
+V-JEPA zone cam-norm             0.90           0.88                 1.00          0.97
+V-JEPA dist stats                0.92           0.95                 0.95          0.86

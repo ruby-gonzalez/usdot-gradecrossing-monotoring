@@ -23,3 +23,5 @@ data/
 runs/
 occupancy_monitor/outputs/
 *.pt
+.venv-vjepa/
+experiments/*.npz

@@ -196,11 +196,11 @@ class CrossingMonitor:
         for d in detections:
             if d.group not in TRACKABLE:
                 continue
-            fx = int(np.clip((d.box[0] + d.box[2]) / 2, 0, w - 1))
-            fy = int(np.clip(d.box[3], 0, h - 1))
-            if mask[fy, fx]:
+            if self.zone.footprint_overlap(d.box) >= self.cfg.detector.footprint_zone_overlap:
                 continue                       # standing in the zone: not an occluder
-            if not mask[:fy, fx].any():
+            x1 = int(np.clip(d.box[0], 0, w - 1)); x2 = int(np.clip(d.box[2], x1 + 1, w))
+            fy = int(np.clip(d.box[3], 0, h - 1))
+            if not mask[:fy, x1:x2].any():
                 continue                       # zone is not behind it
             out |= self.zone.box_to_cells(d.box, touch=True)
         return out

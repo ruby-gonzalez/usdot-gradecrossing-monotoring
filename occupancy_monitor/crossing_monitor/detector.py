@@ -110,7 +110,7 @@ class TrackCandidate:
 
 class TrackDwell:
     """Seconds each tracked road user has continuously been inside the zone
-    (foot point in the zone and ``track_zone_overlap`` of its box). With
+    (its ground footprint overlaps the zone, and ``track_zone_overlap`` of its box). With
     ``track_require_stationary`` only time standing still (center within
     ``track_stationary_px`` of where the stop began) counts.
     """
@@ -128,14 +128,12 @@ class TrackDwell:
         background, present in the reference, is scenery, not an obstruction.
         """
         cfg = self.cfg
-        h, w = zone.mask.shape
         if fresh:
             for d in detections:
                 if d.track_id is None or d.group not in TRACKABLE:
                     continue
-                fx = int(np.clip((d.box[0] + d.box[2]) / 2, 0, w - 1))
-                fy = int(np.clip(d.box[3], 0, h - 1))
-                inside = bool(zone.mask[fy, fx]) and zone.box_zone_overlap(d.box) >= cfg.track_zone_overlap
+                inside = (zone.footprint_overlap(d.box) >= cfg.footprint_zone_overlap
+                          and zone.box_zone_overlap(d.box) >= cfg.track_zone_overlap)
                 st = self.state.get(d.track_id)
                 if not inside:
                     self.state.pop(d.track_id, None)

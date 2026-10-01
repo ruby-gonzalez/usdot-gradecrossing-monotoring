@@ -1,0 +1,352 @@
+[
+ {
+  "clip": "10th/normal/clip1.mp4",
+  "source": "10th/unclipped/DSCF0375.MP4",
+  "start_in_source": 457.9,
+  "corr": 0.995,
+  "duration": 11.3
+ },
+ {
+  "clip": "10th/normal/clip10.mp4",
+  "source": "10th/unclipped/DSCF0373.MP4",
+  "start_in_source": 534.1,
+  "corr": 0.871,
+  "duration": 10.9
+ },
+ {
+  "clip": "10th/normal/clip2.mp4",
+  "source": "10th/unclipped/DSCF0373.MP4",
+  "start_in_source": 440.9,
+  "corr": 0.987,
+  "duration": 10.3
+ },
+ {
+  "clip": "10th/normal/clip3.mp4",
+  "source": "10th/unclipped/DSCF0348.MP4",
+  "start_in_source": 378.2,
+  "corr": 0.998,
+  "duration": 11.6
+ },
+ {
+  "clip": "10th/normal/clip4.mp4",
+  "source": "10th/unclipped/DSCF0344.MP4",
+  "start_in_source": 549.9,
+  "corr": 0.999,
+  "duration": 11.3
+ },
+ {
+  "clip": "10th/normal/clip5.mp4",
+  "source": "10th/unclipped/DSCF0320.MP4",
+  "start_in_source": 65.9,
+  "corr": 1.0,
+  "duration": 11.3
+ },
+ {
+  "clip": "10th/normal/clip6.mp4",
+  "source": "10th/unclipped/DSCF0302.MP4",
+  "start_in_source": 143.4,
+  "corr": 1.0,
+  "duration": 11.8
+ },
+ {
+  "clip": "10th/normal/clip7.mp4",
+  "source": "10th/unclipped/DSCF0373.MP4",
+  "start_in_source": 425.4,
+  "corr": 0.972,
+  "duration": 10.3
+ },
+ {
+  "clip": "10th/normal/clip8.mp4",
+  "source": "10th/unclipped/DSCF0302.MP4",
+  "start_in_source": 164.1,
+  "corr": 0.997,
+  "duration": 10.8
+ },
+ {
+  "clip": "10th/normal/clip9.mp4",
+  "source": "10th/unclipped/DSCF0270.MP4",
+  "start_in_source": 180.8,
+  "corr": 0.998,
+  "duration": 11.9
+ },
+ {
+  "clip": "10th/ontracks/clip1.mp4",
+  "source": "10th/unclipped/DSCF0320.MP4",
+  "start_in_source": 512.4,
+  "corr": 1.0,
+  "duration": 11.3
+ },
+ {
+  "clip": "10th/ontracks/clip10.mp4",
+  "source": "10th/unclipped/DSCF0311.MP4",
+  "start_in_source": 422.9,
+  "corr": 0.999,
+  "duration": 10.3
+ },
+ {
+  "clip": "10th/ontracks/clip11.mp4",
+  "source": "10th/unclipped/DSCF0302.MP4",
+  "start_in_source": 29.0,
+  "corr": 0.999,
+  "duration": 10.2
+ },
+ {
+  "clip": "10th/ontracks/clip12.mp4",
+  "source": "10th/unclipped/DSCF0304.MP4",
+  "start_in_source": 37.1,
+  "corr": 0.998,
+  "duration": 10.2
+ },
+ {
+  "clip": "10th/ontracks/clip13.mp4",
+  "source": "10th/unclipped/DSCF0304.MP4",
+  "start_in_source": 255.0,
+  "corr": 0.986,
+  "duration": 12.2
+ },
+ {
+  "clip": "10th/ontracks/clip14.mp4",
+  "source": "10th/unclipped/DSCF0270.MP4",
+  "start_in_source": 351.0,
+  "corr": 1.0,
+  "duration": 12.3
+ },
+ {
+  "clip": "10th/ontracks/clip15.mp4",
+  "source": "10th/unclipped/DSCF0270.MP4",
+  "start_in_source": 449.1,
+  "corr": 1.0,
+  "duration": 11.9
+ },
+ {
+  "clip": "10th/ontracks/clip2.mp4",
+  "source": "10th/unclipped/DSCF0315.MP4",
+  "start_in_source": 446.9,
+  "corr": 0.974,
+  "duration": 10.3
+ },
+ {
+  "clip": "10th/ontracks/clip3.mp4",
+  "source": "10th/unclipped/DSCF0390.MP4",
+  "start_in_source": 88.1,
+  "corr": 0.998,
+  "duration": 11.8
+ },
+ {
+  "clip": "10th/ontracks/clip4.mp4",
+  "source": "10th/unclipped/DSCF0390.MP4",
+  "start_in_source": 379.1,
+  "corr": 0.995,
+  "duration": 10.8
+ },
+ {
+  "clip": "10th/ontracks/clip5.mp4",
+  "source": "10th/unclipped/DSCF0375.MP4",
+  "start_in_source": 527.9,
+  "corr": 0.97,
+  "duration": 11.3
+ },
+ {
+  "clip": "10th/ontracks/clip6.mp4",
+  "source": "10th/unclipped/DSCF0348.MP4",
+  "start_in_source": 185.2,
+  "corr": 0.975,
+  "duration": 10.6
+ },
+ {
+  "clip": "10th/ontracks/clip7.mp4",
+  "source": "10th/unclipped/DSCF0348.MP4",
+  "start_in_source": 334.2,
+  "corr": 0.992,
+  "duration": 11.6
+ },
+ {
+  "clip": "10th/ontracks/clip8.mp4",
+  "source": "10th/unclipped/DSCF0373.MP4",
+  "start_in_source": 180.9,
+  "corr": 0.999,
+  "duration": 10.3
+ },
+ {
+  "clip": "10th/ontracks/clip9.mp4",
+  "source": "10th/unclipped/DSCF0344.MP4",
+  "start_in_source": 23.4,
+  "corr": 0.77,
+  "duration": 11.3
+ },
+ {
+  "clip": "bicentennial/normal/clip1.mp4",
+  "source": "bicentennial/unclipped/DSCF0384.MP4",
+  "start_in_source": 98.3,
+  "corr": 0.985,
+  "duration": 10.4
+ },
+ {
+  "clip": "bicentennial/normal/clip10.mp4",
+  "source": "10th/unclipped/DSCF0373.MP4",
+  "start_in_source": 534.1,
+  "corr": 0.871,
+  "duration": 10.9
+ },
+ {
+  "clip": "bicentennial/normal/clip2.mp4",
+  "source": "bicentennial/unclipped/DSCF0069.MP4",
+  "start_in_source": 42.6,
+  "corr": 0.772,
+  "duration": 10.8
+ },
+ {
+  "clip": "bicentennial/normal/clip3.mp4",
+  "source": "bicentennial/unclipped/DSCF0066.MP4",
+  "start_in_source": 515.0,
+  "corr": 0.801,
+  "duration": 10.7
+ },
+ {
+  "clip": "bicentennial/normal/clip4.mp4",
+  "source": "bicentennial/unclipped/DSCF0053.MP4",
+  "start_in_source": 453.8,
+  "corr": 0.876,
+  "duration": 11.4
+ },
+ {
+  "clip": "bicentennial/normal/clip5.mp4",
+  "source": "bicentennial/unclipped/DSCF0017.MP4",
+  "start_in_source": 493.4,
+  "corr": 0.997,
+  "duration": 11.3
+ },
+ {
+  "clip": "bicentennial/normal/clip6.mp4",
+  "source": "bicentennial/unclipped/DSCF0009.MP4",
+  "start_in_source": 123.2,
+  "corr": 0.991,
+  "duration": 10.7
+ },
+ {
+  "clip": "bicentennial/normal/clip7.mp4",
+  "source": "10th/unclipped/DSCF0373.MP4",
+  "start_in_source": 425.4,
+  "corr": 0.972,
+  "duration": 10.3
+ },
+ {
+  "clip": "bicentennial/normal/clip8.mp4",
+  "source": "10th/unclipped/DSCF0302.MP4",
+  "start_in_source": 164.1,
+  "corr": 0.997,
+  "duration": 10.8
+ },
+ {
+  "clip": "bicentennial/normal/clip9.mp4",
+  "source": "10th/unclipped/DSCF0270.MP4",
+  "start_in_source": 180.8,
+  "corr": 0.998,
+  "duration": 11.9
+ },
+ {
+  "clip": "bicentennial/ontracks/clip1.mp4",
+  "source": "bicentennial/unclipped/DSCF0009.MP4",
+  "start_in_source": 296.4,
+  "corr": 0.958,
+  "duration": 11.3
+ },
+ {
+  "clip": "bicentennial/ontracks/clip10.mp4",
+  "source": "bicentennial/unclipped/DSCF0350.MP4",
+  "start_in_source": 325.2,
+  "corr": 0.938,
+  "duration": 10.6
+ },
+ {
+  "clip": "bicentennial/ontracks/clip11.mp4",
+  "source": "bicentennial/unclipped/DSCF0069.MP4",
+  "start_in_source": 248.8,
+  "corr": 0.985,
+  "duration": 11.1
+ },
+ {
+  "clip": "bicentennial/ontracks/clip12.mp4",
+  "source": "bicentennial/unclipped/DSCF0069.MP4",
+  "start_in_source": 452.8,
+  "corr": 0.95,
+  "duration": 11.1
+ },
+ {
+  "clip": "bicentennial/ontracks/clip13.mp4",
+  "source": "bicentennial/unclipped/DSCF0066.MP4",
+  "start_in_source": 275.0,
+  "corr": 0.999,
+  "duration": 10.7
+ },
+ {
+  "clip": "bicentennial/ontracks/clip14.mp4",
+  "source": "bicentennial/unclipped/DSCF0066.MP4",
+  "start_in_source": 383.9,
+  "corr": 0.988,
+  "duration": 11.7
+ },
+ {
+  "clip": "bicentennial/ontracks/clip15.mp4",
+  "source": "bicentennial/unclipped/DSCF0064.MP4",
+  "start_in_source": 231.0,
+  "corr": 0.992,
+  "duration": 12.2
+ },
+ {
+  "clip": "bicentennial/ontracks/clip2.mp4",
+  "source": "bicentennial/unclipped/DSCF0383.MP4",
+  "start_in_source": 287.2,
+  "corr": 0.997,
+  "duration": 10.6
+ },
+ {
+  "clip": "bicentennial/ontracks/clip3.mp4",
+  "source": "bicentennial/unclipped/DSCF0385.MP4",
+  "start_in_source": 10.2,
+  "corr": 0.978,
+  "duration": 11.6
+ },
+ {
+  "clip": "bicentennial/ontracks/clip4.mp4",
+  "source": "bicentennial/unclipped/DSCF0385.MP4",
+  "start_in_source": 145.2,
+  "corr": 0.966,
+  "duration": 10.6
+ },
+ {
+  "clip": "bicentennial/ontracks/clip5.mp4",
+  "source": "bicentennial/unclipped/DSCF0015.MP4",
+  "start_in_source": 404.2,
+  "corr": 0.961,
+  "duration": 10.6
+ },
+ {
+  "clip": "bicentennial/ontracks/clip6.mp4",
+  "source": "bicentennial/unclipped/DSCF0017.MP4",
+  "start_in_source": 70.2,
+  "corr": 0.817,
+  "duration": 11.6
+ },
+ {
+  "clip": "bicentennial/ontracks/clip7.mp4",
+  "source": "bicentennial/unclipped/DSCF0017.MP4",
+  "start_in_source": 229.7,
+  "corr": 0.892,
+  "duration": 10.7
+ },
+ {
+  "clip": "bicentennial/ontracks/clip8.mp4",
+  "source": "bicentennial/unclipped/DSCF0022.MP4",
+  "start_in_source": 81.2,
+  "corr": 0.983,
+  "duration": 10.6
+ },
+ {
+  "clip": "bicentennial/ontracks/clip9.mp4",
+  "source": "bicentennial/unclipped/DSCF0053.MP4",
+  "start_in_source": 252.2,
+  "corr": 1.0,
+  "duration": 11.6
+ }
+]

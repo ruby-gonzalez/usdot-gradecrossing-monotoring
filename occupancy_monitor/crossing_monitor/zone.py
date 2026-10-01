@@ -89,6 +89,16 @@ class Zone:
             return 0.0
         return float(np.count_nonzero(self.mask[y1:y2, x1:x2])) / float((x2 - x1) * (y2 - y1))
 
+    def footprint_overlap(self, box: tuple[float, float, float, float], fraction: float = 0.25) -> float:
+        """Share of the box's ground footprint (its bottom ``fraction``) inside the zone.
+
+        A single bottom-centre foot point fails on oblique views of a thin
+        zone: a car parked across the rails has its box bottom *below* the
+        rail band. Its footprint strip still overlaps the band.
+        """
+        x1, y1, x2, y2 = box
+        return self.box_zone_overlap((x1, y2 - fraction * (y2 - y1), x2, y2))
+
     def box_covers_zone(self, box: tuple[float, float, float, float]) -> float:
         """Share of the zone area covered by an (x1, y1, x2, y2) box."""
         h, w = self.mask.shape

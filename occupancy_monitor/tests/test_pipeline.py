@@ -82,3 +82,14 @@ def test_reference_bank_picks_matching_reference():
     statuses, records = run(sc, refs=[day, night])
     assert not [r for r in records if r["type"] == "alarm"]
     assert set(statuses) <= {"CLEAR"}
+
+
+def test_car_across_thin_zone_is_not_an_occluder():
+    """Oblique view of a thin zone: the box bottom of a car parked across the
+    rails lies below the band, but its footprint overlaps it. It must count as
+    on the crossing (alarm), not as hiding it."""
+    sc = scenario("stopped_car")       # car spans y 145..229, zone band 150..220
+    box = (300, 145, 346, 240)         # box bottom below the band, footprint 216..240 overlaps it
+    det = FakeDetector(lambda t: [Detection(box, "car", "vehicle", 0.9, 5)] if 2 <= t <= 25 else [])
+    _, records = run(sc, det)
+    assert [r for r in records if r["type"] == "alarm"]

@@ -125,7 +125,8 @@ class DetectorConfig:
     # True: only time spent standing still counts.
     track_require_stationary: bool = False
     track_stationary_px: float = 12.0   # box center may wander this much and still be "stopped"
-    track_zone_overlap: float = 0.3     # share of the box inside the zone (and its foot point must be)
+    track_zone_overlap: float = 0.3     # share of the box inside the zone
+    footprint_zone_overlap: float = 0.1  # share of the box's bottom quarter inside the zone = "standing in it"
     track_corroboration: float = 0.2    # share of the box's zone cells that must differ from the reference
     track_corroboration_seconds: float = 3.0  # ...at least once within this window
 
