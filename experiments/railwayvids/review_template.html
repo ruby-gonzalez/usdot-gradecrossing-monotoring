@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop candidates review</title>
+<style>
+  :root {
+    --bg: #f6f6f3; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e2e2dc;
+    --accent: #2f6fdb; --yes: #1f8a4c; --near: #b7791f; --no: #8a8a85; --unsure: #7a4fb8;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --card: #20201f; --ink: #ecece8; --muted: #a2a29c; --line: #34342f;
+            --accent: #6f9cf0; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+           padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  .progress { flex: 1 1 220px; min-width: 180px; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, button, input[type=text] { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line);
+           border-radius: 6px; padding: 6px 10px; }
+  button { cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  main { max-width: 1020px; margin: 0 auto; padding: 16px 20px 80px; }
+  .intro { color: var(--muted); margin: 4px 0 16px; }
+  .intro kbd, .card kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px;
+           border-radius: 4px; padding: 0 5px; background: var(--card); color: var(--ink); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 0 0 16px;
+          scroll-margin-top: 90px; }
+  .card.current { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .card .top { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin-bottom: 8px; }
+  .card .id { font-weight: 650; font-size: 15px; }
+  .meta { color: var(--muted); }
+  .badge { font-size: 12px; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); color: var(--muted); }
+  .badge.known { border-color: var(--yes); color: var(--yes); }
+  .badge.knownneg { border-color: var(--near); color: var(--near); }
+  .media img { width: 100%; height: auto; border-radius: 6px; display: block; }
+  .media video { width: 100%; max-height: 480px; background: #000; border-radius: 6px; margin-top: 8px; display: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+  .choice { border-width: 2px; }
+  .choice.sel[data-v=stop] { border-color: var(--yes); background: color-mix(in srgb, var(--yes) 15%, var(--card)); }
+  .choice.sel[data-v=near] { border-color: var(--near); background: color-mix(in srgb, var(--near) 15%, var(--card)); }
+  .choice.sel[data-v=moving] { border-color: var(--no); background: color-mix(in srgb, var(--no) 18%, var(--card)); }
+  .choice.sel[data-v=unsure] { border-color: var(--unsure); background: color-mix(in srgb, var(--unsure) 15%, var(--card)); }
+  .note { flex: 1 1 200px; min-width: 0; }
+  .missed { color: var(--muted); border-top: 1px solid var(--line); margin-top: 24px; padding-top: 12px; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+           padding: 8px 14px; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: .92; }
+  textarea { width: 100%; height: 140px; font: 12px ui-monospace, monospace; margin-top: 8px; background: var(--card); color: var(--ink);
+             border: 1px solid var(--line); border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Stop candidates</h1>
+  <div class="progress"><span id="count"></span><div class="bar"><div id="bar"></div></div></div>
+  <div class="controls">
+    <select id="filter" aria-label="Show">
+      <option value="todo">To review</option>
+      <option value="all">All candidates</option>
+      <option value="known">Already in your labelled clips</option>
+      <option value="done">Reviewed</option>
+    </select>
+    <button id="export" class="primary">Save labels (.json)</button>
+    <button id="copy">Copy labels</button>
+  </div>
+</header>
+<main>
+  <p class="intro">
+    Each candidate is a stretch where some part of the danger zone (yellow outline) stayed different from this camera's
+    normal view for at least 3 s; the red box marks where. Decide whether a vehicle <b>made a complete stop on the
+    tracks for more than 3 s</b>. Keys: <kbd>1</kbd> stopped on tracks, <kbd>2</kbd> stopped near, not on,
+    <kbd>3</kbd> moving / no stop, <kbd>4</kbd> unsure, <kbd>Space</kbd> play snippet, <kbd>J</kbd>/<kbd>K</kbd> next/previous.
+    Your answers are kept in this browser; use <b>Save labels</b> when done.
+  </p>
+  <div id="list"></div>
+  <div id="missed" class="missed"></div>
+  <textarea id="out" hidden readonly></textarea>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const CANDS = /*CANDIDATES*/[];
+const THRESHOLD = /*THRESHOLD*/0;
+const MISSED = /*MISSED*/[];
+const SCANNED = /*SCANNED*/0;
+const KEY = "railwayvids-review-v1";
+const CHOICES = [["stop", "Stopped on tracks > 3 s", "1"], ["near", "Stopped near, not on tracks", "2"],
+                 ["moving", "Moving traffic / no stop", "3"], ["unsure", "Unsure", "4"]];
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const mmss = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(0).padStart(2, "0")}`;
+const toast = msg => { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on");
+                       setTimeout(() => t.classList.remove("on"), 1400); };
+let current = null;
+
+function visible(c) {
+  const f = document.getElementById("filter").value, done = !!(state[c.id] && state[c.id].label);
+  if (f === "todo") return !done && !c.known;
+  if (f === "known") return !!c.known;
+  if (f === "done") return done;
+  return true;
+}
+
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  for (const c of CANDS) {
+    if (!visible(c)) continue;
+    const s = state[c.id] || {};
+    const card = document.createElement("section");
+    card.className = "card"; card.id = c.id;
+    const known = c.known ? `<span class="badge ${c.known === "ontracks" ? "known" : "knownneg"}">your clip: ${c.known_clip}</span>` : "";
+    card.innerHTML = `
+      <div class="top"><span class="id">${c.id}</span>
+        <span class="meta">${c.recording.replace("_", " · ")} · ${c.lighting} · ${mmss(c.start)}–${mmss(c.end)} (${(c.end - c.start).toFixed(0)} s) · score ${c.peak.toFixed(2)}</span>${known}</div>
+      <div class="media"><img loading="lazy" src="img/${c.id}.jpg" alt="frames ${mmss(c.start)} to ${mmss(c.end)}">
+        <video controls preload="none" muted playsinline></video></div>
+      <div class="row">
+        <button class="play">▶ Play snippet</button>
+        ${CHOICES.map(([v, label, k]) => `<button class="choice${s.label === v ? " sel" : ""}" data-v="${v}"><kbd>${k}</kbd> ${label}</button>`).join("")}
+        <input class="note" type="text" placeholder="note (optional)" value="${(s.note || "").replace(/"/g, "&quot;")}">
+      </div>`;
+    card.querySelectorAll(".choice").forEach(b => b.onclick = () => choose(c.id, b.dataset.v, true));
+    card.querySelector(".note").oninput = e => { state[c.id] = { ...(state[c.id] || {}), note: e.target.value }; save(); };
+    card.querySelector(".play").onclick = () => play(c.id);
+    card.onclick = () => setCurrent(c.id, false);
+    list.appendChild(card);
+  }
+  const done = CANDS.filter(c => !c.known && state[c.id] && state[c.id].label).length;
+  const total = CANDS.filter(c => !c.known).length;
+  document.getElementById("count").textContent =
+    `${done} of ${total} new candidates reviewed · ${CANDS.length - total} overlap your labelled clips · ${SCANNED} recordings · threshold ${THRESHOLD}`;
+  document.getElementById("bar").style.width = total ? `${100 * done / total}%` : "0";
+  document.getElementById("missed").innerHTML = MISSED.length
+    ? `<b>Your labelled stops this scan did not flag (${MISSED.length}):</b> ` + MISSED.map(m => `${m[3]} (${m[0].replace("_", " ")} ${mmss(m[1])})`).join(", ")
+    : `All your labelled on-track stops in the scanned recordings were flagged.`;
+  if (current && document.getElementById(current)) setCurrent(current, false);
+}
+
+function setCurrent(id, scroll) {
+  document.querySelectorAll(".card.current").forEach(e => e.classList.remove("current"));
+  const el = document.getElementById(id);
+  if (!el) return;
+  current = id; el.classList.add("current");
+  if (scroll) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function choose(id, v, advance) {
+  state[id] = { ...(state[id] || {}), label: v, at: new Date().toISOString() }; save();
+  const card = document.getElementById(id);
+  card.querySelectorAll(".choice").forEach(b => b.classList.toggle("sel", b.dataset.v === v));
+  const vids = [...document.querySelectorAll(".card")].map(e => e.id);
+  const next = vids[vids.indexOf(id) + 1];
+  if (advance && document.getElementById("filter").value === "todo") {
+    setTimeout(() => { render(); const first = document.querySelector(".card"); if (first) setCurrent(first.id, true); }, 150);
+  } else if (advance && next) setCurrent(next, true);
+}
+
+function play(id) {
+  const c = CANDS.find(x => x.id === id), card = document.getElementById(id), v = card.querySelector("video");
+  const a = Math.max(0, c.start - 2), b = c.end + 2;
+  v.style.display = "block";
+  if (!v.src) v.src = `${c.video}#t=${a.toFixed(1)},${b.toFixed(1)}`;
+  v.currentTime = a; v.play().catch(() => toast("Could not play — open this page in Chrome or Safari"));
+  v.ontimeupdate = () => { if (v.currentTime >= b) v.pause(); };
+}
+
+function labels() {
+  return CANDS.filter(c => state[c.id] && state[c.id].label).map(c => ({
+    id: c.id, recording: c.recording, start: +c.start.toFixed(1), end: +c.end.toFixed(1), score: +c.peak.toFixed(3),
+    label: state[c.id].label, note: state[c.id].note || "", known_clip: c.known_clip }));
+}
+
+document.getElementById("filter").onchange = render;
+document.getElementById("export").onclick = () => {
+  const blob = new Blob([JSON.stringify({ threshold: THRESHOLD, labels: labels() }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "stop_candidate_labels.json"; a.click();
+  toast("Saved stop_candidate_labels.json to your Downloads folder");
+};
+document.getElementById("copy").onclick = async () => {
+  const txt = JSON.stringify({ threshold: THRESHOLD, labels: labels() }, null, 1);
+  try { await navigator.clipboard.writeText(txt); toast("Copied"); }
+  catch (e) { const o = document.getElementById("out"); o.hidden = false; o.value = txt; o.select(); toast("Select-all and copy from the box below"); }
+};
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  const ids = [...document.querySelectorAll(".card")].map(x => x.id);
+  if (!current && ids.length) setCurrent(ids[0], false);
+  const k = e.key.toLowerCase();
+  const idx = CHOICES.findIndex(c => c[2] === k);
+  if (idx >= 0 && current) { choose(current, CHOICES[idx][0], true); e.preventDefault(); }
+  else if (k === "j" || k === "k") { const i = ids.indexOf(current) + (k === "j" ? 1 : -1); if (ids[i]) setCurrent(ids[i], true); }
+  else if (k === " " && current) { play(current); e.preventDefault(); }
+});
+render();
+const first = document.querySelector(".card"); if (first) setCurrent(first.id, false);
+</script>
+</body>
+</html>

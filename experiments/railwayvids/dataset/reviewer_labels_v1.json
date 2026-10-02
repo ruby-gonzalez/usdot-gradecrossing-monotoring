@@ -1,0 +1,2355 @@
+{
+ "threshold": 0.25,
+ "labels": [
+  {
+   "id": "c001",
+   "recording": "10th_DSCF0270",
+   "start": 32.7,
+   "end": 36.7,
+   "score": 0.261,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c002",
+   "recording": "10th_DSCF0270",
+   "start": 72.7,
+   "end": 77.7,
+   "score": 0.323,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c003",
+   "recording": "10th_DSCF0270",
+   "start": 146.7,
+   "end": 150.7,
+   "score": 0.27,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c005",
+   "recording": "10th_DSCF0270",
+   "start": 218.7,
+   "end": 223.7,
+   "score": 0.281,
+   "label": "near",
+   "note": "the vehicles stopped exactly before the stop line, and start moving when the green light starts (the traffic lights not seen in the video)",
+   "known_clip": null
+  },
+  {
+   "id": "c006",
+   "recording": "10th_DSCF0270",
+   "start": 323.7,
+   "end": 332.7,
+   "score": 0.362,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c008",
+   "recording": "10th_DSCF0270",
+   "start": 397.7,
+   "end": 401.7,
+   "score": 0.282,
+   "label": "unsure",
+   "note": "the stop is less than 3 seconds, but the rear part of the vehicle is on the tracks, looks more like a normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c009",
+   "recording": "10th_DSCF0270",
+   "start": 433.7,
+   "end": 442.7,
+   "score": 0.331,
+   "label": "moving",
+   "note": "normal traffic, but one of the verhicle in the video stops before the stop line, in the safe zone before the tracks",
+   "known_clip": null
+  },
+  {
+   "id": "c011",
+   "recording": "10th_DSCF0302",
+   "start": 12.7,
+   "end": 17.7,
+   "score": 0.272,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c013",
+   "recording": "10th_DSCF0302",
+   "start": 83.7,
+   "end": 89.7,
+   "score": 0.265,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c014",
+   "recording": "10th_DSCF0302",
+   "start": 95.7,
+   "end": 101.7,
+   "score": 0.256,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c016",
+   "recording": "10th_DSCF0302",
+   "start": 213.7,
+   "end": 219.7,
+   "score": 0.311,
+   "label": "near",
+   "note": "vehicles stopped on red light before the track, one of the vehicles is beyond the stop line a bit closer to the track, that can be considered as potential danger",
+   "known_clip": null
+  },
+  {
+   "id": "c017",
+   "recording": "10th_DSCF0302",
+   "start": 263.7,
+   "end": 269.7,
+   "score": 0.265,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c018",
+   "recording": "10th_DSCF0302",
+   "start": 298.7,
+   "end": 302.7,
+   "score": 0.261,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c019",
+   "recording": "10th_DSCF0302",
+   "start": 388.7,
+   "end": 392.7,
+   "score": 0.259,
+   "label": "near",
+   "note": "one of the vehicles is standing on the stop line, the body of the vehicle is a bit beyond the stop line, which may be considered as potential danger",
+   "known_clip": null
+  },
+  {
+   "id": "c020",
+   "recording": "10th_DSCF0302",
+   "start": 405.7,
+   "end": 411.7,
+   "score": 0.295,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c021",
+   "recording": "10th_DSCF0302",
+   "start": 441.7,
+   "end": 466.7,
+   "score": 0.418,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c022",
+   "recording": "10th_DSCF0302",
+   "start": 466.7,
+   "end": 470.7,
+   "score": 0.258,
+   "label": "unsure",
+   "note": "the vehicle that stopped previously on tracks starts moving from them",
+   "known_clip": null
+  },
+  {
+   "id": "c023",
+   "recording": "10th_DSCF0302",
+   "start": 521.7,
+   "end": 525.7,
+   "score": 0.259,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c024",
+   "recording": "10th_DSCF0302",
+   "start": 541.7,
+   "end": 547.7,
+   "score": 0.303,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c025",
+   "recording": "10th_DSCF0302",
+   "start": 548.7,
+   "end": 554.7,
+   "score": 0.347,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c028",
+   "recording": "10th_DSCF0304",
+   "start": 152.7,
+   "end": 158.7,
+   "score": 0.302,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c029",
+   "recording": "10th_DSCF0304",
+   "start": 242.7,
+   "end": 246.7,
+   "score": 0.285,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c031",
+   "recording": "10th_DSCF0311",
+   "start": 2.9,
+   "end": 18.9,
+   "score": 0.375,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c032",
+   "recording": "10th_DSCF0311",
+   "start": 19.9,
+   "end": 24.9,
+   "score": 0.264,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c033",
+   "recording": "10th_DSCF0311",
+   "start": 119.9,
+   "end": 124.9,
+   "score": 0.321,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c034",
+   "recording": "10th_DSCF0311",
+   "start": 130.9,
+   "end": 139.9,
+   "score": 0.362,
+   "label": "moving",
+   "note": "one of the vehicles previosly stopped before the tracks and stop line, but mostly normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c035",
+   "recording": "10th_DSCF0311",
+   "start": 235.9,
+   "end": 239.9,
+   "score": 0.265,
+   "label": "stop",
+   "note": "vehicles waiting for the green light, not exactly on track but very close to it, and some forward parts of the vehicle intersect with the track",
+   "known_clip": null
+  },
+  {
+   "id": "c036",
+   "recording": "10th_DSCF0311",
+   "start": 253.9,
+   "end": 260.9,
+   "score": 0.294,
+   "label": "stop",
+   "note": "vehicles are swanding and waiting for green light, but the forward part intersects the track",
+   "known_clip": null
+  },
+  {
+   "id": "c037",
+   "recording": "10th_DSCF0311",
+   "start": 265.9,
+   "end": 273.9,
+   "score": 0.385,
+   "label": "near",
+   "note": "one vehicle stopped, but not on track, other vehicles are normal. traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c038",
+   "recording": "10th_DSCF0311",
+   "start": 303.9,
+   "end": 307.9,
+   "score": 0.26,
+   "label": "near",
+   "note": "one vehicle stopped near, not on tracks, other vehicles normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c039",
+   "recording": "10th_DSCF0311",
+   "start": 308.9,
+   "end": 312.9,
+   "score": 0.265,
+   "label": "near",
+   "note": "one vehicle waiiting for green light, other vehicles normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c040",
+   "recording": "10th_DSCF0311",
+   "start": 390.9,
+   "end": 398.9,
+   "score": 0.309,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c041",
+   "recording": "10th_DSCF0311",
+   "start": 399.9,
+   "end": 403.9,
+   "score": 0.377,
+   "label": "moving",
+   "note": "one vehicle makes a short stop just before the tracks, but mostly normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c043",
+   "recording": "10th_DSCF0311",
+   "start": 520.9,
+   "end": 529.9,
+   "score": 0.302,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c044",
+   "recording": "10th_DSCF0311",
+   "start": 531.9,
+   "end": 535.9,
+   "score": 0.262,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c045",
+   "recording": "10th_DSCF0311",
+   "start": 535.9,
+   "end": 539.9,
+   "score": 0.255,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c046",
+   "recording": "10th_DSCF0315",
+   "start": 55.9,
+   "end": 60.9,
+   "score": 0.291,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c047",
+   "recording": "10th_DSCF0315",
+   "start": 76.9,
+   "end": 80.9,
+   "score": 0.254,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c048",
+   "recording": "10th_DSCF0315",
+   "start": 80.9,
+   "end": 84.9,
+   "score": 0.299,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c049",
+   "recording": "10th_DSCF0315",
+   "start": 175.9,
+   "end": 179.9,
+   "score": 0.288,
+   "label": "near",
+   "note": "vehicles stop before the track, but beyond the stop line that can create potential danger",
+   "known_clip": null
+  },
+  {
+   "id": "c050",
+   "recording": "10th_DSCF0315",
+   "start": 185.9,
+   "end": 194.9,
+   "score": 0.292,
+   "label": "near",
+   "note": "vehicles that previously stopped before the stop line start moving",
+   "known_clip": null
+  },
+  {
+   "id": "c051",
+   "recording": "10th_DSCF0315",
+   "start": 203.9,
+   "end": 207.9,
+   "score": 0.298,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c052",
+   "recording": "10th_DSCF0315",
+   "start": 426.9,
+   "end": 431.9,
+   "score": 0.302,
+   "label": "near",
+   "note": "vehicle previously stopped before the track but beyond stop line starts moving",
+   "known_clip": null
+  },
+  {
+   "id": "c054",
+   "recording": "10th_DSCF0315",
+   "start": 537.9,
+   "end": 542.9,
+   "score": 0.317,
+   "label": "near",
+   "note": "vehicles stopped before the track but beyond the stop line; green bus occludes the camera veiew for a couple of seconds while driving thriugh the grade crossing",
+   "known_clip": null
+  },
+  {
+   "id": "c055",
+   "recording": "10th_DSCF0315",
+   "start": 573.9,
+   "end": 577.9,
+   "score": 0.296,
+   "label": "near",
+   "note": "vehicles previously stopped before the track but beyond the stop line start moving",
+   "known_clip": null
+  },
+  {
+   "id": "c056",
+   "recording": "10th_DSCF0315",
+   "start": 595.9,
+   "end": 599.9,
+   "score": 0.253,
+   "label": "stop",
+   "note": "the vehicle previosuly stopped just before the track but part of the vehicle overlap the track, start moving ",
+   "known_clip": null
+  },
+  {
+   "id": "c057",
+   "recording": "10th_DSCF0320",
+   "start": -0.1,
+   "end": 29.9,
+   "score": 0.404,
+   "label": "stop",
+   "note": "the vehicle previosuly stopped on tracks standing there for more than 3 sec",
+   "known_clip": null
+  },
+  {
+   "id": "c058",
+   "recording": "10th_DSCF0320",
+   "start": 182.9,
+   "end": 190.9,
+   "score": 0.339,
+   "label": "unsure",
+   "note": "white suv stopped on the tracks, but this is a short stop around 3 sec, so close to a normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c059",
+   "recording": "10th_DSCF0320",
+   "start": 279.9,
+   "end": 286.9,
+   "score": 0.401,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c060",
+   "recording": "10th_DSCF0320",
+   "start": 318.9,
+   "end": 405.9,
+   "score": 0.388,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c061",
+   "recording": "10th_DSCF0320",
+   "start": 430.9,
+   "end": 437.9,
+   "score": 0.265,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c063",
+   "recording": "10th_DSCF0320",
+   "start": 589.9,
+   "end": 599.9,
+   "score": 0.387,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c065",
+   "recording": "10th_DSCF0344",
+   "start": 75.9,
+   "end": 88.9,
+   "score": 0.326,
+   "label": "near",
+   "note": "red pickup stopped previously just after the tracks",
+   "known_clip": null
+  },
+  {
+   "id": "c066",
+   "recording": "10th_DSCF0344",
+   "start": 162.9,
+   "end": 167.9,
+   "score": 0.263,
+   "label": "stop",
+   "note": "red suv stopped almost on track, can be considered that the vihicle on tracks",
+   "known_clip": null
+  },
+  {
+   "id": "c067",
+   "recording": "10th_DSCF0344",
+   "start": 168.9,
+   "end": 176.9,
+   "score": 0.283,
+   "label": "stop",
+   "note": "red suv previosuly stopped just before the track but part of it is on the track, so can be considered standing on the track",
+   "known_clip": null
+  },
+  {
+   "id": "c068",
+   "recording": "10th_DSCF0344",
+   "start": 177.9,
+   "end": 185.9,
+   "score": 0.264,
+   "label": "stop",
+   "note": "red and black suvs are standing almost on the track, with red one can be considered on the track ",
+   "known_clip": null
+  },
+  {
+   "id": "c069",
+   "recording": "10th_DSCF0344",
+   "start": 189.9,
+   "end": 193.9,
+   "score": 0.252,
+   "label": "stop",
+   "note": "red suv can be considered on the track, black suv starts moving, but it was just beforet the track",
+   "known_clip": null
+  },
+  {
+   "id": "c070",
+   "recording": "10th_DSCF0344",
+   "start": 193.9,
+   "end": 200.9,
+   "score": 0.337,
+   "label": "stop",
+   "note": "red suv that was standing on the track starts moving, black suv that was before the track also starts moving",
+   "known_clip": null
+  },
+  {
+   "id": "c071",
+   "recording": "10th_DSCF0344",
+   "start": 221.9,
+   "end": 233.9,
+   "score": 0.354,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c072",
+   "recording": "10th_DSCF0344",
+   "start": 321.9,
+   "end": 329.9,
+   "score": 0.424,
+   "label": "unsure",
+   "note": "white truck stops and spends around 3 seconds on the track, but moving slowly, so more like a normal traffic, but can be flagged as alert",
+   "known_clip": null
+  },
+  {
+   "id": "c073",
+   "recording": "10th_DSCF0344",
+   "start": 346.9,
+   "end": 354.9,
+   "score": 0.324,
+   "label": "moving",
+   "note": "normal traffic, but this is a good example where the camera is unstable and shaking a bit, so this is visible in video",
+   "known_clip": null
+  },
+  {
+   "id": "c074",
+   "recording": "10th_DSCF0344",
+   "start": 359.9,
+   "end": 363.9,
+   "score": 0.276,
+   "label": "moving",
+   "note": "here the camera is also shaking a bit; normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c075",
+   "recording": "10th_DSCF0348",
+   "start": 1.9,
+   "end": 9.9,
+   "score": 0.275,
+   "label": "stop",
+   "note": "that's a great example of severe weather with rain, wind, and shaking camera; the grey pickup truck previously stopped and standing just before the tracks with some small forward part of it on the track",
+   "known_clip": null
+  },
+  {
+   "id": "c076",
+   "recording": "10th_DSCF0348",
+   "start": 13.9,
+   "end": 17.9,
+   "score": 0.268,
+   "label": "unsure",
+   "note": "great example of severe weather and some small debris (carton boxes, traffic cones) blown by the wind around the track, and carton os on the track! ",
+   "known_clip": null
+  },
+  {
+   "id": "c077",
+   "recording": "10th_DSCF0348",
+   "start": 28.9,
+   "end": 32.9,
+   "score": 0.252,
+   "label": "unsure",
+   "note": "severe weather, rain, wind, shaking camera, palm leaves being blown by the wind through the tracks",
+   "known_clip": null
+  },
+  {
+   "id": "c078",
+   "recording": "10th_DSCF0348",
+   "start": 52.9,
+   "end": 56.9,
+   "score": 0.285,
+   "label": "moving",
+   "note": "wind and shaking camera, rain, some debris flying around, normal traddic and no large objects stopped on the track",
+   "known_clip": null
+  },
+  {
+   "id": "c079",
+   "recording": "10th_DSCF0348",
+   "start": 121.9,
+   "end": 125.9,
+   "score": 0.261,
+   "label": "near",
+   "note": "severe weather, wind, rain, shaking camera; red pickup stopped almost on the track, red suv stopped normally before the stop line",
+   "known_clip": null
+  },
+  {
+   "id": "c080",
+   "recording": "10th_DSCF0348",
+   "start": 150.9,
+   "end": 160.9,
+   "score": 0.31,
+   "label": "near",
+   "note": "severe weather, rain, shaking camera, blurred vision; red truck stopped before and almost on the track starts moving ",
+   "known_clip": null
+  },
+  {
+   "id": "c082",
+   "recording": "10th_DSCF0348",
+   "start": 269.9,
+   "end": 276.9,
+   "score": 0.345,
+   "label": "stop",
+   "note": "black sedan makes stop around 3 sec on the track, back pickup also stops, but for around 1-2 sec and slowly moving; severe weather, rain, wind, shaking camera",
+   "known_clip": null
+  },
+  {
+   "id": "c083",
+   "recording": "10th_DSCF0348",
+   "start": 276.9,
+   "end": 282.9,
+   "score": 0.278,
+   "label": "near",
+   "note": "severe weather, rain, wind, shaking camera; black sedan previously stopped on track starts moving; grey suv stops beyond the stop line almost on the track",
+   "known_clip": null
+  },
+  {
+   "id": "c085",
+   "recording": "10th_DSCF0348",
+   "start": 438.9,
+   "end": 442.9,
+   "score": 0.268,
+   "label": "moving",
+   "note": "severe weather, rain, wind, shaking camera; normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c086",
+   "recording": "10th_DSCF0348",
+   "start": 468.9,
+   "end": 473.9,
+   "score": 0.293,
+   "label": "stop",
+   "note": "severe weather, rain, wind, shaking camera; black suv stops almost on track after 7:55 and stands there for some reasonable time >3 sec",
+   "known_clip": null
+  },
+  {
+   "id": "c087",
+   "recording": "10th_DSCF0373",
+   "start": 16.9,
+   "end": 20.9,
+   "score": 0.273,
+   "label": "moving",
+   "note": "large truck with a long tail moving through the ggrade crossing normally; why suv stopped before the stop line",
+   "known_clip": null
+  },
+  {
+   "id": "c088",
+   "recording": "10th_DSCF0373",
+   "start": 27.9,
+   "end": 40.9,
+   "score": 0.298,
+   "label": "near",
+   "note": "white suv previosuly stopped before the stop line waiting for green light; normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c089",
+   "recording": "10th_DSCF0373",
+   "start": 172.9,
+   "end": 178.9,
+   "score": 0.295,
+   "label": "near",
+   "note": "silver truck previosuly stopped starts moving, around 3:00 white sedan stops before the stop line",
+   "known_clip": null
+  },
+  {
+   "id": "c092",
+   "recording": "10th_DSCF0373",
+   "start": 194.9,
+   "end": 198.9,
+   "score": 0.275,
+   "label": "stop",
+   "note": "black suv stopped on track and standing there > 3 sec",
+   "known_clip": null
+  },
+  {
+   "id": "c093",
+   "recording": "10th_DSCF0373",
+   "start": 218.9,
+   "end": 223.9,
+   "score": 0.253,
+   "label": "stop",
+   "note": "black suv previously stopped is standing on the track >3 sec",
+   "known_clip": null
+  },
+  {
+   "id": "c094",
+   "recording": "10th_DSCF0373",
+   "start": 223.9,
+   "end": 249.9,
+   "score": 0.314,
+   "label": "stop",
+   "note": "black suv previously stopped on track standing there",
+   "known_clip": null
+  },
+  {
+   "id": "c095",
+   "recording": "10th_DSCF0373",
+   "start": 250.9,
+   "end": 254.9,
+   "score": 0.254,
+   "label": "stop",
+   "note": "black suv previosuly stopped and standing on track > 3 sec starts moving from it ",
+   "known_clip": null
+  },
+  {
+   "id": "c096",
+   "recording": "10th_DSCF0373",
+   "start": 278.9,
+   "end": 285.9,
+   "score": 0.341,
+   "label": "near",
+   "note": "silver suv stoppes before the track and before the stop line",
+   "known_clip": null
+  },
+  {
+   "id": "c097",
+   "recording": "10th_DSCF0373",
+   "start": 558.9,
+   "end": 562.9,
+   "score": 0.252,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c098",
+   "recording": "10th_DSCF0375",
+   "start": 117.9,
+   "end": 123.9,
+   "score": 0.256,
+   "label": "moving",
+   "note": "black sedan stopped befoer the sop line, but mostly normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c099",
+   "recording": "10th_DSCF0375",
+   "start": 124.9,
+   "end": 128.9,
+   "score": 0.304,
+   "label": "moving",
+   "note": "black sedan previoslky stopped before the stop line starts moving ",
+   "known_clip": null
+  },
+  {
+   "id": "c100",
+   "recording": "10th_DSCF0375",
+   "start": 134.9,
+   "end": 139.9,
+   "score": 0.289,
+   "label": "moving",
+   "note": "vlblack sedan starts slowly moving; mostly normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c101",
+   "recording": "10th_DSCF0375",
+   "start": 199.9,
+   "end": 204.9,
+   "score": 0.277,
+   "label": "near",
+   "note": "previosuly stopped gret suv standiong beyond the stop line, but not exactly on track, can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c102",
+   "recording": "10th_DSCF0375",
+   "start": 365.9,
+   "end": 369.9,
+   "score": 0.3,
+   "label": "stop",
+   "note": "black pickup truck forward piece crossing the track and standing there >3 sec",
+   "known_clip": null
+  },
+  {
+   "id": "c103",
+   "recording": "10th_DSCF0375",
+   "start": 374.9,
+   "end": 388.9,
+   "score": 0.321,
+   "label": "moving",
+   "note": "white jeep slowly moving therough the grade crossing to make turn, more normal traffic, no complete stop ",
+   "known_clip": null
+  },
+  {
+   "id": "c104",
+   "recording": "10th_DSCF0375",
+   "start": 486.9,
+   "end": 493.9,
+   "score": 0.275,
+   "label": "near",
+   "note": "two black sedans previosuly stopped before the stop line start moving ",
+   "known_clip": null
+  },
+  {
+   "id": "c105",
+   "recording": "10th_DSCF0375",
+   "start": 504.9,
+   "end": 508.9,
+   "score": 0.284,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c108",
+   "recording": "10th_DSCF0390",
+   "start": 148.9,
+   "end": 152.9,
+   "score": 0.302,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c109",
+   "recording": "10th_DSCF0390",
+   "start": 160.9,
+   "end": 165.9,
+   "score": 0.261,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c110",
+   "recording": "10th_DSCF0390",
+   "start": 196.9,
+   "end": 202.9,
+   "score": 0.369,
+   "label": "moving",
+   "note": "previosuly stopped silver sedan before the stop line; black suv slowly driving through the grade crossing, normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c111",
+   "recording": "10th_DSCF0390",
+   "start": 226.9,
+   "end": 230.9,
+   "score": 0.256,
+   "label": "near",
+   "note": "silver sedan stopped before the stop line; black sedan driving slowly through the tracks, makes almost comlete stop on the track but then starts moving, more a normal traffic but can be flagged ",
+   "known_clip": null
+  },
+  {
+   "id": "c112",
+   "recording": "10th_DSCF0390",
+   "start": 272.9,
+   "end": 278.9,
+   "score": 0.345,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c113",
+   "recording": "10th_DSCF0390",
+   "start": 299.9,
+   "end": 303.9,
+   "score": 0.27,
+   "label": "near",
+   "note": "white suv stopped befoere the stop line, stoppped previosuly ",
+   "known_clip": null
+  },
+  {
+   "id": "c114",
+   "recording": "10th_DSCF0390",
+   "start": 308.9,
+   "end": 317.9,
+   "score": 0.388,
+   "label": "stop",
+   "note": "black sedan stoped for around 2 seconds and moving slowly, need to be flagged ",
+   "known_clip": null
+  },
+  {
+   "id": "c115",
+   "recording": "10th_DSCF0390",
+   "start": 347.9,
+   "end": 351.9,
+   "score": 0.268,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c116",
+   "recording": "10th_DSCF0390",
+   "start": 368.9,
+   "end": 372.9,
+   "score": 0.277,
+   "label": "near",
+   "note": "white van stopped on the stop line; other traffic is normal ",
+   "known_clip": null
+  },
+  {
+   "id": "c118",
+   "recording": "10th_DSCF0390",
+   "start": 484.9,
+   "end": 496.9,
+   "score": 0.384,
+   "label": "near",
+   "note": "silver sedan previosuly stopped before the stop line starts moving; large truck with tail going through the grade crossing normally",
+   "known_clip": null
+  },
+  {
+   "id": "c119",
+   "recording": "bicentennial_DSCF0009",
+   "start": 21.9,
+   "end": 35.9,
+   "score": 0.318,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c120",
+   "recording": "bicentennial_DSCF0009",
+   "start": 44.9,
+   "end": 63.9,
+   "score": 0.421,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c121",
+   "recording": "bicentennial_DSCF0009",
+   "start": 182.9,
+   "end": 186.9,
+   "score": 0.301,
+   "label": "near",
+   "note": "black car stopped a little beyond the stop line previosly but before the track; green bus driving through the intersection and turning left",
+   "known_clip": null
+  },
+  {
+   "id": "c122",
+   "recording": "bicentennial_DSCF0009",
+   "start": 203.9,
+   "end": 207.9,
+   "score": 0.262,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c124",
+   "recording": "bicentennial_DSCF0009",
+   "start": 338.9,
+   "end": 344.9,
+   "score": 0.279,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c125",
+   "recording": "bicentennial_DSCF0009",
+   "start": 349.9,
+   "end": 354.9,
+   "score": 0.279,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c126",
+   "recording": "bicentennial_DSCF0009",
+   "start": 444.9,
+   "end": 448.9,
+   "score": 0.282,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c127",
+   "recording": "bicentennial_DSCF0009",
+   "start": 454.9,
+   "end": 458.9,
+   "score": 0.269,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c128",
+   "recording": "bicentennial_DSCF0009",
+   "start": 459.9,
+   "end": 470.9,
+   "score": 0.313,
+   "label": "near",
+   "note": "red suv stopped before the track for short period; silver sedan driving slowlpy but normally through the track ",
+   "known_clip": null
+  },
+  {
+   "id": "c129",
+   "recording": "bicentennial_DSCF0009",
+   "start": 474.9,
+   "end": 587.9,
+   "score": 0.445,
+   "label": "near",
+   "note": "black truck stopped just after the tracks, and white truck stopped just before the tracks, not exactly on tracks but can be flagged; police suv stopped beyond the stop line, before the track - can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c130",
+   "recording": "bicentennial_DSCF0015",
+   "start": 4.9,
+   "end": 42.9,
+   "score": 0.358,
+   "label": "near",
+   "note": "bblack truck stopped previosuly before the track but after the stop line, can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c131",
+   "recording": "bicentennial_DSCF0015",
+   "start": 46.9,
+   "end": 81.9,
+   "score": 0.407,
+   "label": "near",
+   "note": "black suv stopped beyond the stop line, not exactly on tracks but ccan be flagged ",
+   "known_clip": null
+  },
+  {
+   "id": "c132",
+   "recording": "bicentennial_DSCF0015",
+   "start": 82.9,
+   "end": 88.9,
+   "score": 0.268,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c133",
+   "recording": "bicentennial_DSCF0015",
+   "start": 121.9,
+   "end": 125.9,
+   "score": 0.271,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c135",
+   "recording": "bicentennial_DSCF0015",
+   "start": 504.9,
+   "end": 508.9,
+   "score": 0.263,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c136",
+   "recording": "bicentennial_DSCF0015",
+   "start": 580.9,
+   "end": 593.9,
+   "score": 0.304,
+   "label": "near",
+   "note": "gold suv stops before the track, beyond the stop line, can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c137",
+   "recording": "bicentennial_DSCF0015",
+   "start": 594.9,
+   "end": 599.9,
+   "score": 0.264,
+   "label": "stop",
+   "note": "green suv stopped almost on track, but part of it is on track ",
+   "known_clip": null
+  },
+  {
+   "id": "c139",
+   "recording": "bicentennial_DSCF0017",
+   "start": 116.9,
+   "end": 199.9,
+   "score": 0.469,
+   "label": "stop",
+   "note": "the rear part of white suv is on the track, it stopped there previosuly; red suv stopped just before the track but too close to it",
+   "known_clip": null
+  },
+  {
+   "id": "c140",
+   "recording": "bicentennial_DSCF0017",
+   "start": 205.9,
+   "end": 213.9,
+   "score": 0.27,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c143",
+   "recording": "bicentennial_DSCF0017",
+   "start": 244.9,
+   "end": 248.9,
+   "score": 0.256,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c144",
+   "recording": "bicentennial_DSCF0017",
+   "start": 254.9,
+   "end": 265.9,
+   "score": 0.312,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c145",
+   "recording": "bicentennial_DSCF0017",
+   "start": 265.9,
+   "end": 281.9,
+   "score": 0.289,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c146",
+   "recording": "bicentennial_DSCF0017",
+   "start": 282.9,
+   "end": 291.9,
+   "score": 0.253,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c147",
+   "recording": "bicentennial_DSCF0017",
+   "start": 291.9,
+   "end": 300.9,
+   "score": 0.265,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c148",
+   "recording": "bicentennial_DSCF0017",
+   "start": 301.9,
+   "end": 316.9,
+   "score": 0.274,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c149",
+   "recording": "bicentennial_DSCF0017",
+   "start": 316.9,
+   "end": 324.9,
+   "score": 0.298,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c150",
+   "recording": "bicentennial_DSCF0017",
+   "start": 337.9,
+   "end": 342.9,
+   "score": 0.279,
+   "label": "moving",
+   "note": "grey sedan slowly driving through, almost makes a complete stop, but more like a normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c151",
+   "recording": "bicentennial_DSCF0017",
+   "start": 465.9,
+   "end": 469.9,
+   "score": 0.25,
+   "label": "near",
+   "note": "part of previosuly stopped car visible, but not on track ",
+   "known_clip": null
+  },
+  {
+   "id": "c152",
+   "recording": "bicentennial_DSCF0017",
+   "start": 477.9,
+   "end": 481.9,
+   "score": 0.27,
+   "label": "near",
+   "note": "part of the previosly stopped vehicle before the track but beyond the stop line is visible, but mostly normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c153",
+   "recording": "bicentennial_DSCF0022",
+   "start": -0.1,
+   "end": 28.9,
+   "score": 0.453,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c155",
+   "recording": "bicentennial_DSCF0022",
+   "start": 96.9,
+   "end": 105.9,
+   "score": 0.298,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c156",
+   "recording": "bicentennial_DSCF0022",
+   "start": 106.9,
+   "end": 156.9,
+   "score": 0.321,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c157",
+   "recording": "bicentennial_DSCF0022",
+   "start": 172.9,
+   "end": 177.9,
+   "score": 0.3,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c158",
+   "recording": "bicentennial_DSCF0022",
+   "start": 229.9,
+   "end": 301.9,
+   "score": 0.485,
+   "label": "near",
+   "note": "black suv stops before the track, but beyond the stop line, can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c159",
+   "recording": "bicentennial_DSCF0022",
+   "start": 335.9,
+   "end": 339.9,
+   "score": 0.258,
+   "label": "moving",
+   "note": "grey sedan makes a short stop to turn left, but them moving from the track, more a normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c160",
+   "recording": "bicentennial_DSCF0022",
+   "start": 347.9,
+   "end": 354.9,
+   "score": 0.264,
+   "label": "near",
+   "note": "white van stops before the track, but beyond the stop line",
+   "known_clip": null
+  },
+  {
+   "id": "c161",
+   "recording": "bicentennial_DSCF0022",
+   "start": 358.9,
+   "end": 367.9,
+   "score": 0.278,
+   "label": "near",
+   "note": "previosuly stopped white van beyond the stop line; black van also pulls up, but stopped before the track",
+   "known_clip": null
+  },
+  {
+   "id": "c162",
+   "recording": "bicentennial_DSCF0022",
+   "start": 367.9,
+   "end": 373.9,
+   "score": 0.253,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c163",
+   "recording": "bicentennial_DSCF0022",
+   "start": 426.9,
+   "end": 440.9,
+   "score": 0.41,
+   "label": "near",
+   "note": "previously stopped white and black vans beyond the stop line but before the track start moving ",
+   "known_clip": null
+  },
+  {
+   "id": "c164",
+   "recording": "bicentennial_DSCF0022",
+   "start": 452.9,
+   "end": 460.9,
+   "score": 0.331,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c165",
+   "recording": "bicentennial_DSCF0022",
+   "start": 477.9,
+   "end": 485.9,
+   "score": 0.276,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c166",
+   "recording": "bicentennial_DSCF0022",
+   "start": 486.9,
+   "end": 494.9,
+   "score": 0.289,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c167",
+   "recording": "bicentennial_DSCF0022",
+   "start": 494.9,
+   "end": 515.9,
+   "score": 0.284,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c168",
+   "recording": "bicentennial_DSCF0022",
+   "start": 517.9,
+   "end": 534.9,
+   "score": 0.298,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c169",
+   "recording": "bicentennial_DSCF0022",
+   "start": 535.9,
+   "end": 564.9,
+   "score": 0.281,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c170",
+   "recording": "bicentennial_DSCF0022",
+   "start": 567.9,
+   "end": 571.9,
+   "score": 0.305,
+   "label": "stop",
+   "note": "previosly stopped silver jeep starts moving; silver suv standing almost on the track, but can be considered as stopped on track",
+   "known_clip": null
+  },
+  {
+   "id": "c171",
+   "recording": "bicentennial_DSCF0053",
+   "start": -0.1,
+   "end": 4.9,
+   "score": 0.264,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c172",
+   "recording": "bicentennial_DSCF0053",
+   "start": 13.9,
+   "end": 19.9,
+   "score": 0.288,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c173",
+   "recording": "bicentennial_DSCF0053",
+   "start": 58.9,
+   "end": 120.9,
+   "score": 0.431,
+   "label": "near",
+   "note": "two cars stopped before the track but beyond the stop line, can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c174",
+   "recording": "bicentennial_DSCF0053",
+   "start": 120.9,
+   "end": 127.9,
+   "score": 0.313,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c175",
+   "recording": "bicentennial_DSCF0053",
+   "start": 176.9,
+   "end": 180.9,
+   "score": 0.3,
+   "label": "near",
+   "note": "in the end of the segment, black sedan stops before the track but beyond the  stop line",
+   "known_clip": null
+  },
+  {
+   "id": "c176",
+   "recording": "bicentennial_DSCF0053",
+   "start": 215.9,
+   "end": 223.9,
+   "score": 0.303,
+   "label": "near",
+   "note": "black sedan previosuly stopped beyond the stop line starts moving; the same about white suv that is visible a bit",
+   "known_clip": null
+  },
+  {
+   "id": "c180",
+   "recording": "bicentennial_DSCF0064",
+   "start": 6.7,
+   "end": 10.7,
+   "score": 0.291,
+   "label": "moving",
+   "note": "nighr time; ",
+   "known_clip": null
+  },
+  {
+   "id": "c181",
+   "recording": "bicentennial_DSCF0064",
+   "start": 40.7,
+   "end": 90.7,
+   "score": 0.475,
+   "label": "stop",
+   "note": "white pickup truck stops jsut before the track with a part overlapping with the track, flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c182",
+   "recording": "bicentennial_DSCF0064",
+   "start": 98.7,
+   "end": 125.7,
+   "score": 0.462,
+   "label": "near",
+   "note": "silver suv stopped before the track but beyond the stop line, needs to be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c183",
+   "recording": "bicentennial_DSCF0064",
+   "start": 136.7,
+   "end": 140.7,
+   "score": 0.28,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c184",
+   "recording": "bicentennial_DSCF0064",
+   "start": 161.7,
+   "end": 198.7,
+   "score": 0.365,
+   "label": "near",
+   "note": "car pulls up and stops just before the track, needs to be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c185",
+   "recording": "bicentennial_DSCF0064",
+   "start": 212.7,
+   "end": 229.7,
+   "score": 0.372,
+   "label": "moving",
+   "note": "mostly normal traffic, but in the end white suv starts to make a stop, not clear if it will be on tracks or not",
+   "known_clip": null
+  },
+  {
+   "id": "c187",
+   "recording": "bicentennial_DSCF0064",
+   "start": 350.7,
+   "end": 354.7,
+   "score": 0.272,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c188",
+   "recording": "bicentennial_DSCF0064",
+   "start": 357.7,
+   "end": 367.7,
+   "score": 0.267,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c189",
+   "recording": "bicentennial_DSCF0064",
+   "start": 367.7,
+   "end": 378.7,
+   "score": 0.279,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c190",
+   "recording": "bicentennial_DSCF0064",
+   "start": 425.7,
+   "end": 431.7,
+   "score": 0.337,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c191",
+   "recording": "bicentennial_DSCF0064",
+   "start": 554.7,
+   "end": 558.7,
+   "score": 0.307,
+   "label": "moving",
+   "note": "there are vehicles turning right to the tracks, normal traffic, they make a short stop before turning",
+   "known_clip": null
+  },
+  {
+   "id": "c192",
+   "recording": "bicentennial_DSCF0064",
+   "start": 568.7,
+   "end": 595.7,
+   "score": 0.523,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c193",
+   "recording": "bicentennial_DSCF0066",
+   "start": 10.7,
+   "end": 14.7,
+   "score": 0.273,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c194",
+   "recording": "bicentennial_DSCF0066",
+   "start": 24.7,
+   "end": 28.7,
+   "score": 0.262,
+   "label": "moving",
+   "note": "vehiclies that are going to turn right are stopped, but this is not the road crossing the track, so can be considered as normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c195",
+   "recording": "bicentennial_DSCF0066",
+   "start": 33.7,
+   "end": 38.7,
+   "score": 0.345,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c196",
+   "recording": "bicentennial_DSCF0066",
+   "start": 139.7,
+   "end": 214.7,
+   "score": 0.541,
+   "label": "near",
+   "note": "white truck stops just before the track but too close to the track, needs to be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c197",
+   "recording": "bicentennial_DSCF0066",
+   "start": 241.7,
+   "end": 246.7,
+   "score": 0.352,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c199",
+   "recording": "bicentennial_DSCF0066",
+   "start": 323.7,
+   "end": 327.7,
+   "score": 0.275,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c200",
+   "recording": "bicentennial_DSCF0066",
+   "start": 376.7,
+   "end": 381.7,
+   "score": 0.299,
+   "label": "stop",
+   "note": "beforre 6:27 vehicles friving slowly through the crossing, starting 6:27, black sedan stops on tracks and stands there >3 sec",
+   "known_clip": null
+  },
+  {
+   "id": "c202",
+   "recording": "bicentennial_DSCF0066",
+   "start": 415.7,
+   "end": 419.7,
+   "score": 0.254,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c203",
+   "recording": "bicentennial_DSCF0066",
+   "start": 421.7,
+   "end": 427.7,
+   "score": 0.258,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c204",
+   "recording": "bicentennial_DSCF0069",
+   "start": 86.7,
+   "end": 94.7,
+   "score": 0.365,
+   "label": "near",
+   "note": "black suv driving slowly on tracks and almost makes complete stop; silver suv stops before the track but beyoind the stop line, cna be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c205",
+   "recording": "bicentennial_DSCF0069",
+   "start": 106.7,
+   "end": 110.7,
+   "score": 0.253,
+   "label": "near",
+   "note": "silver suv stopped before starts moving ",
+   "known_clip": null
+  },
+  {
+   "id": "c206",
+   "recording": "bicentennial_DSCF0069",
+   "start": 163.7,
+   "end": 186.7,
+   "score": 0.422,
+   "label": "near",
+   "note": "black suv stops just before the track, too close to it, can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c207",
+   "recording": "bicentennial_DSCF0069",
+   "start": 197.7,
+   "end": 201.7,
+   "score": 0.264,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c209",
+   "recording": "bicentennial_DSCF0069",
+   "start": 330.7,
+   "end": 334.7,
+   "score": 0.329,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c210",
+   "recording": "bicentennial_DSCF0069",
+   "start": 355.7,
+   "end": 359.7,
+   "score": 0.258,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c211",
+   "recording": "bicentennial_DSCF0069",
+   "start": 381.7,
+   "end": 389.7,
+   "score": 0.275,
+   "label": "near",
+   "note": "silver pickup truck and next black car stop before the track, but beyond the stop line",
+   "known_clip": null
+  },
+  {
+   "id": "c212",
+   "recording": "bicentennial_DSCF0069",
+   "start": 391.7,
+   "end": 399.7,
+   "score": 0.271,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c213",
+   "recording": "bicentennial_DSCF0069",
+   "start": 399.7,
+   "end": 417.7,
+   "score": 0.47,
+   "label": "near",
+   "note": "previosuly stopped cars start moving, but pickup truck stops in the close proximity to the track being too close to it > 3 sec",
+   "known_clip": null
+  },
+  {
+   "id": "c214",
+   "recording": "bicentennial_DSCF0069",
+   "start": 424.7,
+   "end": 430.7,
+   "score": 0.427,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c216",
+   "recording": "bicentennial_DSCF0069",
+   "start": 591.7,
+   "end": 597.7,
+   "score": 0.311,
+   "label": "near",
+   "note": "cars stopped before the track, but beyond the stop line",
+   "known_clip": null
+  },
+  {
+   "id": "c217",
+   "recording": "bicentennial_DSCF0350",
+   "start": 5.9,
+   "end": 9.9,
+   "score": 0.326,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c218",
+   "recording": "bicentennial_DSCF0350",
+   "start": 93.9,
+   "end": 103.9,
+   "score": 0.489,
+   "label": "moving",
+   "note": "red truck stops for a couple of seconf before the track but beeyond the stop line, more like a normal traffic",
+   "known_clip": null
+  },
+  {
+   "id": "c219",
+   "recording": "bicentennial_DSCF0350",
+   "start": 179.9,
+   "end": 254.9,
+   "score": 0.385,
+   "label": "near",
+   "note": "silver suv stops before the track, but too close to it, can be flagged ",
+   "known_clip": null
+  },
+  {
+   "id": "c220",
+   "recording": "bicentennial_DSCF0350",
+   "start": 276.9,
+   "end": 281.9,
+   "score": 0.296,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c222",
+   "recording": "bicentennial_DSCF0350",
+   "start": 369.9,
+   "end": 374.9,
+   "score": 0.257,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c223",
+   "recording": "bicentennial_DSCF0350",
+   "start": 404.9,
+   "end": 408.9,
+   "score": 0.29,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c224",
+   "recording": "bicentennial_DSCF0350",
+   "start": 433.9,
+   "end": 442.9,
+   "score": 0.403,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c225",
+   "recording": "bicentennial_DSCF0350",
+   "start": 450.9,
+   "end": 502.9,
+   "score": 0.553,
+   "label": "near",
+   "note": "grey suv stops jsut before the track, can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c226",
+   "recording": "bicentennial_DSCF0350",
+   "start": 502.9,
+   "end": 506.9,
+   "score": 0.256,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c227",
+   "recording": "bicentennial_DSCF0350",
+   "start": 512.9,
+   "end": 516.9,
+   "score": 0.367,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c228",
+   "recording": "bicentennial_DSCF0350",
+   "start": 536.9,
+   "end": 542.9,
+   "score": 0.429,
+   "label": "moving",
+   "note": "previosly stopped sedan beyond the stop line starts moving, so more like a normal traffic, but the stop occured previously beyond the stop line (barely visible part of the car in the image)",
+   "known_clip": null
+  },
+  {
+   "id": "c229",
+   "recording": "bicentennial_DSCF0383",
+   "start": -0.1,
+   "end": 16.9,
+   "score": 0.41,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c230",
+   "recording": "bicentennial_DSCF0383",
+   "start": 17.9,
+   "end": 21.9,
+   "score": 0.267,
+   "label": "moving",
+   "note": "white suv previosuly stopped on track starts moving ",
+   "known_clip": null
+  },
+  {
+   "id": "c231",
+   "recording": "bicentennial_DSCF0383",
+   "start": 81.9,
+   "end": 96.9,
+   "score": 0.397,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c232",
+   "recording": "bicentennial_DSCF0383",
+   "start": 101.9,
+   "end": 105.9,
+   "score": 0.259,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c233",
+   "recording": "bicentennial_DSCF0383",
+   "start": 132.9,
+   "end": 136.9,
+   "score": 0.295,
+   "label": "near",
+   "note": "black suv barely visible stopped previosuly beyond the stop line but before the track ",
+   "known_clip": null
+  },
+  {
+   "id": "c234",
+   "recording": "bicentennial_DSCF0383",
+   "start": 158.9,
+   "end": 163.9,
+   "score": 0.253,
+   "label": "near",
+   "note": "balck car preivously stopped beyond the stop line barely visible",
+   "known_clip": null
+  },
+  {
+   "id": "c235",
+   "recording": "bicentennial_DSCF0383",
+   "start": 176.9,
+   "end": 183.9,
+   "score": 0.26,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c236",
+   "recording": "bicentennial_DSCF0383",
+   "start": 205.9,
+   "end": 211.9,
+   "score": 0.279,
+   "label": "near",
+   "note": "red and black cars stopped before the track but beyond the stop line",
+   "known_clip": null
+  },
+  {
+   "id": "c237",
+   "recording": "bicentennial_DSCF0383",
+   "start": 215.9,
+   "end": 227.9,
+   "score": 0.408,
+   "label": "near",
+   "note": "black car moving closer to the track and then start moving and turning left",
+   "known_clip": null
+  },
+  {
+   "id": "c238",
+   "recording": "bicentennial_DSCF0383",
+   "start": 242.9,
+   "end": 248.9,
+   "score": 0.334,
+   "label": "near",
+   "note": "red truck and other cars stopped beyond the stop line start moving",
+   "known_clip": null
+  },
+  {
+   "id": "c239",
+   "recording": "bicentennial_DSCF0383",
+   "start": 260.9,
+   "end": 271.9,
+   "score": 0.279,
+   "label": "near",
+   "note": "white suv previosuly stopped before the track but too close to it, can be flagged  ",
+   "known_clip": null
+  },
+  {
+   "id": "c241",
+   "recording": "bicentennial_DSCF0383",
+   "start": 441.9,
+   "end": 446.9,
+   "score": 0.26,
+   "label": "stop",
+   "note": "white van stopped on track ",
+   "known_clip": null
+  },
+  {
+   "id": "c242",
+   "recording": "bicentennial_DSCF0383",
+   "start": 447.9,
+   "end": 453.9,
+   "score": 0.278,
+   "label": "stop",
+   "note": "rear part of the red car is also on track",
+   "known_clip": null
+  },
+  {
+   "id": "c243",
+   "recording": "bicentennial_DSCF0383",
+   "start": 454.9,
+   "end": 487.9,
+   "score": 0.375,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c244",
+   "recording": "bicentennial_DSCF0383",
+   "start": 490.9,
+   "end": 503.9,
+   "score": 0.289,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c245",
+   "recording": "bicentennial_DSCF0383",
+   "start": 528.9,
+   "end": 532.9,
+   "score": 0.261,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c246",
+   "recording": "bicentennial_DSCF0383",
+   "start": 539.9,
+   "end": 543.9,
+   "score": 0.251,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c247",
+   "recording": "bicentennial_DSCF0383",
+   "start": 571.9,
+   "end": 580.9,
+   "score": 0.369,
+   "label": "stop",
+   "note": "red truck moving slowly through the grade crossing, does not make a complete stop, but spending considerable time there, can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c248",
+   "recording": "bicentennial_DSCF0384",
+   "start": 88.9,
+   "end": 94.9,
+   "score": 0.286,
+   "label": "near",
+   "note": "black suv stopped previosuly before the track ",
+   "known_clip": null
+  },
+  {
+   "id": "c249",
+   "recording": "bicentennial_DSCF0384",
+   "start": 203.9,
+   "end": 299.9,
+   "score": 0.45,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c250",
+   "recording": "bicentennial_DSCF0384",
+   "start": 323.9,
+   "end": 327.9,
+   "score": 0.27,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c251",
+   "recording": "bicentennial_DSCF0384",
+   "start": 344.9,
+   "end": 355.9,
+   "score": 0.28,
+   "label": "near",
+   "note": "blue sedan stopped beyond the stop line, close to track; then white pickup truck pulls up and occludes the view of the track partially, it stopped just before the track but too close to it, can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c252",
+   "recording": "bicentennial_DSCF0384",
+   "start": 356.9,
+   "end": 423.9,
+   "score": 0.398,
+   "label": "near",
+   "note": "same white truck, stopeed to close to the track ",
+   "known_clip": null
+  },
+  {
+   "id": "c253",
+   "recording": "bicentennial_DSCF0384",
+   "start": 432.9,
+   "end": 436.9,
+   "score": 0.251,
+   "label": "near",
+   "note": "red car stoppd previsouly before the track ",
+   "known_clip": null
+  },
+  {
+   "id": "c254",
+   "recording": "bicentennial_DSCF0384",
+   "start": 530.9,
+   "end": 534.9,
+   "score": 0.27,
+   "label": "near",
+   "note": "previosuly stopped read car beyond the stop line starts moving ",
+   "known_clip": null
+  },
+  {
+   "id": "c255",
+   "recording": "bicentennial_DSCF0384",
+   "start": 556.9,
+   "end": 560.9,
+   "score": 0.253,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c256",
+   "recording": "bicentennial_DSCF0384",
+   "start": 563.9,
+   "end": 571.9,
+   "score": 0.313,
+   "label": "stop",
+   "note": "silver suv driving slowly through the grade crossing, in the end makes complete stop with part on the tracks, can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c257",
+   "recording": "bicentennial_DSCF0384",
+   "start": 575.9,
+   "end": 579.9,
+   "score": 0.273,
+   "label": "stop",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c259",
+   "recording": "bicentennial_DSCF0385",
+   "start": 87.9,
+   "end": 92.9,
+   "score": 0.322,
+   "label": "near",
+   "note": "white suv first stops before the track but beyond the stop line, then slowly starts driving through the track, can be highlighted",
+   "known_clip": null
+  },
+  {
+   "id": "c260",
+   "recording": "bicentennial_DSCF0385",
+   "start": 97.9,
+   "end": 113.9,
+   "score": 0.363,
+   "label": "stop",
+   "note": "same white truck slowly driving through the track and them stops comletely on track for > 3 sec",
+   "known_clip": null
+  },
+  {
+   "id": "c261",
+   "recording": "bicentennial_DSCF0385",
+   "start": 124.9,
+   "end": 128.9,
+   "score": 0.257,
+   "label": "near",
+   "note": "that white truck driving from the grade crossing, other cars pull up to the grade crossing and stop beyond the stop line but before the track ",
+   "known_clip": null
+  },
+  {
+   "id": "c263",
+   "recording": "bicentennial_DSCF0385",
+   "start": 258.9,
+   "end": 342.9,
+   "score": 0.476,
+   "label": "near",
+   "note": "grey truck too stopped too close to the track with a small part on the track, need to be flagged; blue suv stopped too close to the track, can be flagged ",
+   "known_clip": null
+  },
+  {
+   "id": "c264",
+   "recording": "bicentennial_DSCF0385",
+   "start": 348.9,
+   "end": 352.9,
+   "score": 0.256,
+   "label": "moving",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c265",
+   "recording": "bicentennial_DSCF0385",
+   "start": 452.9,
+   "end": 456.9,
+   "score": 0.319,
+   "label": "near",
+   "note": "red suv barely visible stopped on the stop line; bus starts turning left and driving through the grade crossong normally ",
+   "known_clip": null
+  },
+  {
+   "id": "c266",
+   "recording": "bicentennial_DSCF0385",
+   "start": 465.9,
+   "end": 471.9,
+   "score": 0.318,
+   "label": "near",
+   "note": "black truck stops too close to the track, need to be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c267",
+   "recording": "bicentennial_DSCF0385",
+   "start": 486.9,
+   "end": 491.9,
+   "score": 0.26,
+   "label": "near",
+   "note": "black truck stopped before the track previously, too close to it, can be flagged",
+   "known_clip": null
+  },
+  {
+   "id": "c268",
+   "recording": "bicentennial_DSCF0385",
+   "start": 506.9,
+   "end": 510.9,
+   "score": 0.26,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c269",
+   "recording": "bicentennial_DSCF0385",
+   "start": 513.9,
+   "end": 520.9,
+   "score": 0.321,
+   "label": "near",
+   "note": "new black vehicle pulls up and stops beyond the stop line but before the tracks ",
+   "known_clip": null
+  },
+  {
+   "id": "c270",
+   "recording": "bicentennial_DSCF0385",
+   "start": 532.9,
+   "end": 537.9,
+   "score": 0.259,
+   "label": "near",
+   "note": "",
+   "known_clip": null
+  },
+  {
+   "id": "c271",
+   "recording": "bicentennial_DSCF0385",
+   "start": 578.9,
+   "end": 582.9,
+   "score": 0.325,
+   "label": "near",
+   "note": "black truck previously stopped too close to track starts moving ",
+   "known_clip": null
+  },
+  {
+   "id": "c272",
+   "recording": "bicentennial_DSCF0385",
+   "start": 595.9,
+   "end": 599.9,
+   "score": 0.302,
+   "label": "near",
+   "note": "black suv previosuly stopped beyond the stop line but before the track standing; another vehicle pulls up and stops before the track but beyond the stop line",
+   "known_clip": null
+  }
+ ]
+}
