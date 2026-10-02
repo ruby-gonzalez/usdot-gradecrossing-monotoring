@@ -59,8 +59,33 @@ are on-track vs too-close confusions at the boundary, where partial overlaps sit
    policy matters.
 5. More labels: confirm the 26 `near_unspecified` segments and the note-derived sub-labels; add a
    third site to test generalisation properly.
-6. High-res (tiled) V-JEPA: still extracting at the time of writing. It's unlikely to matter given
-   the importances above.
+6. ~~High-res (tiled) V-JEPA~~: tested, see below.
+
+## Follow-up tests (same 249 segments, same scoring)
+
+| Variant | Merged: geometry v2 F1 / recall / FA | On-track: geometry v2 F1 / recall / FA | Storm recall | Learned GB merged F1 |
+|---|---|---|---|---|
+| YOLO11n 960 px (baseline above) | **0.94 / 0.91 / 5%** | **0.80 / 0.72 / 4%** | 3/6 | 0.92 |
+| YOLO11n + frames stabilised to the reference | 0.93 / 0.91 / 5% | 0.79 / 0.71 / 4% | 2/6 | 0.93 |
+| YOLO11m 1280 px | 0.90 / 0.90 / 12% | 0.77 / 0.70 / 6% | 2/6 | 0.91 |
+| YOLO11m 1280 px + stabilised | 0.90 / 0.90 / 12% | 0.77 / 0.70 / 6% | 2/6 | 0.92 |
+
+High-res V-JEPA (2×2 tiles, 40×22 px patches): AUC 0.68 → 0.76 (on-track) and 0.73 → 0.77 (merged).
+F1 is 0.64 / 0.72. Adding it to the learned model doesn't change anything.
+
+- **Stabilisation: no gain.** Measured shake is at most ~10 px (median 0.3 px), and the ID-free
+  stationary grouping (IoU ≥ 0.5) already tolerates that. About half the segments were warped, but no
+  decision changed.
+- **A larger detector is worse here.** YOLO11m finds ~20% more boxes, mostly distant or parked
+  vehicles near the rail band. Recall stays the same and false alarms go from 5% to 12%.
+- **The storm misses are geometry, not weather.** In `10th_DSCF0348` the stopped vehicles are detected
+  and stationary. They stand at the far end of the crossing, where the zone transferred from the
+  10th-day anchor ends, so their footprints measure 2–4 vehicle-heights away.
+
+**The bottleneck is geometry, not perception.** Next: (a) rail band per recording from the
+rail-segmentation model, or a per-recording check of the zone's far end; (b) ground contact from
+instance masks (e.g. YOLO11-seg: lowest mask pixels) instead of the box's bottom quarter, which
+over-reaches for tall vehicles seen obliquely; (c) "too close" in metres via a ground-plane homography.
 
 Files: `detect_segments.py`, `vjepa_tiles.py`, `evaluate_policies.py`, `policy_results.txt`,
 `policy_features.json`, `policy_features.png`.

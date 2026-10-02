@@ -1,0 +1,5 @@
+detector                         | merged: geometry v2 (cross-site thr)   | on-track: geometry v2      | merged recall: night / storm / shake | learned GB merged            | learned GB on-track
+YOLO11n 960 px                   | F1 0.94 / rec 0.91 / FA 0.05 thr [0.75] | F1 0.80 / rec 0.72 / FA 0.04 | 23/25 / 3/6 / 3/6                    | F1 0.92 / rec 0.91 / FA 0.08 | F1 0.86 / rec 0.87 / FA 0.08
+YOLO11n 960 px + stabilised      | F1 0.93 / rec 0.91 / FA 0.05 thr [0.75] | F1 0.79 / rec 0.71 / FA 0.04 | 23/25 / 2/6 / 2/6                    | F1 0.93 / rec 0.91 / FA 0.06 | F1 0.84 / rec 0.86 / FA 0.10
+YOLO11m 1280 px                  | F1 0.90 / rec 0.90 / FA 0.12 thr [0.75, 1.0] | F1 0.77 / rec 0.70 / FA 0.06 | 22/25 / 2/6 / 2/6                    | F1 0.91 / rec 0.90 / FA 0.09 | F1 0.82 / rec 0.84 / FA 0.10
+YOLO11m 1280 px + stabilised     | F1 0.90 / rec 0.90 / FA 0.12 thr [0.75, 1.0] | F1 0.77 / rec 0.70 / FA 0.06 | 22/25 / 2/6 / 2/6                    | F1 0.92 / rec 0.91 / FA 0.09 | F1 0.82 / rec 0.84 / FA 0.11

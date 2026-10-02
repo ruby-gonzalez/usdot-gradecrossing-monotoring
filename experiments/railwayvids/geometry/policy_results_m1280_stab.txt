@@ -1,0 +1,48 @@
+detections: detections_m1280_stab
+segments scored: 249  (on_track 87, too_close 52, safe 110); 23 recordings
+
+== three-level: ALARM = on track   (positives 87, negatives 162)
+method                                       AUC  recall  prec.    F1  bal.acc  FA rate
+V-JEPA score (current, thr 0.30)            0.68    0.60   0.45  0.51     0.60     0.40
+duration flagged (thr 6 s)                  0.76    0.82   0.51  0.63     0.70     0.41
+high-res V-JEPA zone (thr 0.30)             0.76    0.80   0.53  0.64     0.71     0.38
+geometry rule (footprint, stationary >= 3 s)  0.86    0.66   0.86  0.75     0.80     0.06
+geometry v2: no track IDs                   0.83    0.70   0.86  0.77     0.82     0.06
+learned: logistic regression, unseen recording  0.90    0.80   0.80  0.80     0.85     0.10
+learned: gradient boosting, unseen recording  0.91    0.84   0.80  0.82     0.86     0.11
+learned: logistic regression, unseen site   0.88    0.86   0.72  0.79     0.84     0.18
+learned: gradient boosting, unseen site     0.94    0.90   0.84  0.87     0.90     0.09
+
+== merged: ALARM = on track OR too close   (positives 139, negatives 110)
+method                                       AUC  recall  prec.    F1  bal.acc  FA rate
+V-JEPA score (current, thr 0.30)            0.73    0.60   0.72  0.66     0.66     0.29
+duration flagged (thr 6 s)                  0.81    0.75   0.75  0.75     0.72     0.31
+high-res V-JEPA zone (thr 0.30)             0.77    0.71   0.74  0.72     0.70     0.31
+geometry rule (footprint, stationary >= 3 s)  0.91    0.81   0.97  0.88     0.89     0.04
+geometry v2: no track IDs, close <= 0.5     0.93    0.85   0.97  0.90     0.91     0.04
+geometry v2, close thr tuned on other site {'10th': 1.0, 'bicentennial': 0.75}  0.93    0.90   0.91  0.90     0.89     0.12
+learned: logistic regression, unseen recording  0.92    0.78   0.93  0.85     0.86     0.07
+learned: gradient boosting, unseen recording  0.94    0.91   0.93  0.92     0.91     0.09
+learned: logistic regression, unseen site   0.92    0.75   0.94  0.83     0.84     0.06
+learned: gradient boosting, unseen site     0.95    0.89   0.93  0.91     0.90     0.09
+
+== three-level as 3 classes: geometry rule   macro-F1 0.72
+true \ pred        safe  too_close  on_track
+safe                106          4         0
+too_close            15         28         9
+on_track             11         19        57
+
+== three-level as 3 classes: gradient boosting, unseen recording   macro-F1 0.76
+true \ pred        safe  too_close  on_track
+safe                100          8         2
+too_close            10         29        13
+on_track              5         12        70
+
+merged policy, gradient boosting (unseen recording), by condition:
+  day             n=158  AUC 0.94  recall 0.95  FA rate 0.12
+  dusk            n= 33  AUC 0.87  recall 0.75  FA rate 0.08
+  night           n= 58  AUC 0.96  recall 0.88  FA rate 0.03
+  severe_weather  n=  8  AUC 1.00  recall 0.33  FA rate 0.00
+  camera_shake    n= 10  AUC 0.75  recall 0.33  FA rate 0.25
+
+feature importance (merged policy, permutation, in-sample): geo2_min_dist 0.217, hi_ring 0.011, geo_min_dist 0.005, geo2_longest 0.005, vj_ring 0.004, hi_zone 0.003

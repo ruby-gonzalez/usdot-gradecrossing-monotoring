@@ -42,7 +42,10 @@ WORK = ROOT / "data" / "railwayvids_work"
 DS = ROOT / "data" / "railway_crossing_stops_v1"
 HERE = Path(__file__).resolve().parent
 PERSIST = 3
-ALLOW_MISSING = "--allow-missing" in __import__("sys").argv     # smoke tests while extraction runs
+_ARGV = __import__("sys").argv
+ALLOW_MISSING = "--allow-missing" in _ARGV                       # smoke tests while extraction runs
+DET = _ARGV[_ARGV.index("--detections") + 1] if "--detections" in _ARGV else "detections"
+SUFFIX = "" if DET == "detections" else f"_{DET.replace('detections_', '')}"
 STATIONARY_S = 3.0
 CLOSE_BOX_HEIGHTS = 0.5        # "too close": footprint within half a box height of the rail band
 CLASS3 = {"on_track_full": "on_track", "on_track_partial": "on_track", "on_track_slow_long": "on_track",
@@ -82,7 +85,7 @@ def persist(d: np.ndarray) -> float:
 def track_features(seg: dict, rec: str, t0: float, t1: float) -> dict:
     """Stationary-vehicle geometry from the detector tracks inside [t0, t1] (clip time)."""
     m, dt, *_ = zone(rec)
-    det = json.loads((WORK / "detections" / f"{seg['segment_id']}.json").read_text())
+    det = json.loads((WORK / DET / f"{seg['segment_id']}.json").read_text())
     tracks = defaultdict(list)
     for fr in det["frames"]:
         if t0 - 1.0 <= fr["t"] <= t1 + 1.0:
@@ -139,7 +142,7 @@ def stationary_clusters(seg: dict, rec: str, t0: float, t1: float, min_iou: floa
     vehicle, whatever IDs the tracker gave it. Robust to ID switches, shake, brief
     occlusion. Returns (duration_s, footprint_overlap, footprint_dist_in_box_heights)."""
     m, dt, *_ = zone(rec)
-    det = json.loads((WORK / "detections" / f"{seg['segment_id']}.json").read_text())
+    det = json.loads((WORK / DET / f"{seg['segment_id']}.json").read_text())
     clusters = []                                   # each: anchor box, start, last, boxes
     for fr in det["frames"]:
         t = fr["t"]
@@ -192,7 +195,7 @@ def build() -> tuple[list[dict], np.ndarray]:
         if cls is None:
             continue
         has_tiles = (WORK / "vjepa_tiles" / f"seg_{r['segment_id']}.npz").exists()
-        if not (WORK / "detections" / f"{r['segment_id']}.json").exists() or (not has_tiles and not ALLOW_MISSING):
+        if not (WORK / DET / f"{r['segment_id']}.json").exists() or (not has_tiles and not ALLOW_MISSING):
             continue
         a, b = float(r["event_start_s"]), float(r["event_end_s"])          # recording time
         ca = float(r["clip_start_s"])
@@ -265,7 +268,7 @@ def main() -> int:
     X = np.array([[d[f] for f in FEATURES] for d in data], np.float32)
     rec = np.array([d["recording"] for d in data]); site = np.array([d["site"] for d in data])
     col = {f: X[:, i] for i, f in enumerate(FEATURES)}
-    lines = [f"segments scored: {len(data)}  (on_track {int((cls == 'on_track').sum())}, too_close "
+    lines = [f"detections: {DET}", f"segments scored: {len(data)}  (on_track {int((cls == 'on_track').sum())}, too_close "
              f"{int((cls == 'too_close').sum())}, safe {int((cls == 'safe').sum())}); {len(set(rec))} recordings", ""]
 
     def lr():
@@ -351,8 +354,8 @@ def main() -> int:
 
     text = "\n".join(lines)
     print(text)
-    (HERE / "policy_results.txt").write_text(text + "\n")
-    json.dump(data, open(HERE / "policy_features.json", "w"), indent=1, default=float)
+    (HERE / f"policy_results{SUFFIX}.txt").write_text(text + "\n")
+    json.dump(data, open(HERE / f"policy_features{SUFFIX}.json", "w"), indent=1, default=float)
 
     # figure: geometry feature map
     fig, ax = plt.subplots(1, 2, figsize=(12, 4.5))
@@ -363,7 +366,7 @@ def main() -> int:
         ax[1].scatter(col["hi_zone"][m], col["duration"][m], s=18, c=colr, label=c, alpha=0.8)
     ax[0].set_xlabel("closest stationary footprint to rail band (box heights, capped 3)"); ax[0].set_ylabel("max footprint overlap with rail band")
     ax[1].set_xlabel("high-res V-JEPA zone persistence"); ax[1].set_ylabel("flagged duration (s)")
-    ax[0].legend(); fig.tight_layout(); fig.savefig(HERE / "policy_features.png", dpi=110)
+    ax[0].legend(); fig.tight_layout(); fig.savefig(HERE / f"policy_features{SUFFIX}.png", dpi=110)
     return 0
 
 
