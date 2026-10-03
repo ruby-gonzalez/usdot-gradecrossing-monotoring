@@ -5,6 +5,35 @@ tracks**, together with hard negatives (moving traffic, vehicles waiting at the 
 segment is labelled by a human reviewer. Intended for training and evaluating "vehicle stopped on
 the crossing" detectors, and for stress tests (severe weather, camera shake, night).
 
+## Start here
+
+| To… | Open |
+|---|---|
+| Watch examples of each class | `clips/<class>/*.mp4`: one folder per label |
+| Skim many segments quickly | `thumbnails/*.jpg`: 6 frames per segment |
+| See every label, time, tag and note | `annotations/segments.csv` (opens in Excel / Google Sheets) |
+| Find the full source video for a segment | `recording_file` column → the raw recordings on the project Drive; `event_start_s` / `event_end_s` are seconds into that video |
+| Draw the danger zone or an "empty" view of a camera | `zones/<recording>.json`, `references/<recording>.png` |
+
+Load and filter in Python:
+
+```python
+import pandas as pd
+seg = pd.read_csv("annotations/segments.csv")
+on_track  = seg[seg.label == "stop"]                         # vehicle stopped on the tracks > 3 s
+alarm     = seg[seg.flag_recommended]                        # on the tracks OR stopped too close
+stress    = seg[seg.tags.str.contains("severe_weather|camera_shake")]
+night     = seg[seg.lighting == "night"]
+# split by recording so the same scene never appears in both train and test
+test_recs = ["10th_DSCF0348", "bicentennial_DSCF0066"]
+train, test = seg[~seg.recording.isin(test_recs)], seg[seg.recording.isin(test_recs)]
+print(on_track[["segment_id", "clip_file", "reviewer_note"]].head())
+```
+
+A clip path in `clip_file` is relative to this folder. Segments marked `source = original_clip` are
+the original hand-labelled clips; `candidate_review` segments were found by the V-JEPA scan and
+labelled by a reviewer (see "How the segments were made" below).
+
 ## Contents
 
 | | Count |
