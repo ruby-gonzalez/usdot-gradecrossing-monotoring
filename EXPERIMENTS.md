@@ -1,6 +1,6 @@
 # Grade-crossing obstruction detection: experiments and results
 
-**Author:** Sergei Chuprov · **Period:** 2026-09-30 to 2026-10-03 · all times are local (CDT)
+**Author:** Sergei Chuprov · **Period:** 2026-09-30 to 2026-10-04 · all times are local (CDT)
 
 **Task:** alarm when a vehicle **stops on the railway tracks** (or, under the merged policy, **stops
 too close to them**) for more than 3 s, and when any other object (including unknown classes)
@@ -17,7 +17,7 @@ obstructs the tracks, from fixed-camera video, ideally in real time.
 
 ## Overall comparison
 
-The bottom three methods (D–F) were measured on the **railwayvids** data: 2 sites, 23 recordings,
+Methods D–G were measured on the **railwayvids** data: 2 sites, 23 recordings,
 3.8 h. "Merged" means ALARM on a stop **on the tracks OR too close**, which was the better policy
 (see E6). "On-track" means ALARM only for stops on the tracks.
 
@@ -29,6 +29,7 @@ The bottom three methods (D–F) were measured on the **railwayvids** data: 2 si
 | D. **YOLO geometry** (`pipelines.yolo_only`) | 1 threshold (0.75), tuned on the other site | **F1 0.94 / 0.91 / 0.96** (segments) | F1 0.80 / 0.72 | **0.93** · 5.3 | **best recall** |
 | E. **V-JEPA gate + YOLO geometry** (`pipelines.vjepa_yolo`) | as D | same as D on segments (E6 used V-JEPA-found segments) | as D | 0.84 · **1.3** | fewer false alarms, misses 16 real events |
 | F. Learned classifier on V-JEPA + YOLO features (`experiments/…/evaluate_policies.py`) | gradient boosting on 249 labelled segments | F1 0.92 / 0.91 / 0.93 (unseen recording) | **F1 0.86 / 0.87** | not run | best on-track-only result |
+| G. Zero-shot VLM, Qwen3-VL-8B (`experiments/vlm/run_vlm.py`), raw frames / zone highlighted | none | F1 0.74 / 0.92 / 0.62 · 0.75 / 0.99 / 0.60 (= the "always alarm" baseline, 0.74) | F1 0.02 / 0.00 | not run | answers "too close" on 86–97% of clips (E9) |
 
 **Conclusions**
 1. **The merged policy is much easier** than on-track-only: F1 0.94 vs 0.80 for the same rule. The
@@ -46,6 +47,11 @@ The bottom three methods (D–F) were measured on the **railwayvids** data: 2 si
    within 8 s (E1). Every approach here uses a fixed or selectively updated per-camera reference instead.
 6. **Gate arms** were the dominant false-alarm source on the low-angle YouTube clips (E2). Gate-state
    handling was deliberately out of scope.
+7. **A zero-shot VLM can't make the on/near-the-rails judgement** (E9). Qwen3-VL-8B answers "too
+   close" for almost every clip and never reports a vehicle over the rails. Its F1 equals always
+   alarming. **Highlighting the danger zone made it worse:** it says "too close" even more (false-alarm
+   rate 0.78 → 0.93; 3-class accuracy 0.30 → 0.26, McNemar p = 0.036). VLMs would need per-vehicle
+   crops, fine-tuning, or a role limited to verification and description.
 
 **Not yet measured:** unknown-object (debris) detection rates (there is no labelled debris set yet),
 edge-hardware speed, more than 2 sites.
@@ -284,6 +290,53 @@ day/night) and transferred to each recording by ORB + RANSAC between median back
   too-close stops just outside the zone patches it watches. Use YOLO geometry for vehicles, and run
   V-JEPA or occupancy in parallel for non-vehicle obstructions.
 
+## E9. Zero-shot VLM: raw frames vs danger zone highlighted
+- **When:** 2026-10-03, 23:26 to 2026-10-04, 02:16.
+  - The run paused while the Mac slept (23:36–01:31, brief wakes only).
+  - It resumed under `caffeinate`.
+  - Model time was about 6 s per call, 580 calls.
+- **What:** Qwen3-VL-8B-Instruct, 4-bit, run **locally** with MLX (`mlx-community/Qwen3-VL-8B-Instruct-4bit`, mlx-vlm 0.7.4).
+  Greedy decoding; no training or prompt tuning.
+- **Input:** 6 frames evenly spaced across each labelled event, 640×360, with their times. The
+  prompt defines on_track / too_close / safe and asks for JSON (`label`, `stopped_vehicle`,
+  `vehicle_over_rails`, `confidence`, `reason`); see `experiments/vlm/run_vlm.py`.
+  - **A:** raw frames.
+  - **B:** the same frames with the rail band shaded red and outlined, plus one sentence explaining the red area.
+- **Run:**
+  ```bash
+  python experiments/vlm/run_vlm.py            # both conditions, resumable -> data/vlm_runs/<model>/results.jsonl
+  python experiments/vlm/analyze_vlm.py        # -> experiments/vlm/vlm_results_Qwen3-VL-8B-Instruct-4bit.md
+  ```
+- **Data:** the 290 scorable segments of `railway_crossing_stops_v2` (102 on-track, 67 too close, 121 safe).
+- **Results:**
+
+| Policy | Condition | F1 | Recall | Precision | FA rate |
+|---|---|---|---|---|---|
+| Merged | A: raw frames | 0.74 | 0.92 | 0.62 | 0.78 |
+| Merged | B: zone highlighted | 0.75 | 0.99 | 0.60 | 0.93 |
+| Merged | trivial: always alarm | 0.74 | 1.00 | 0.58 | 1.00 |
+| On-track | A / B | 0.02 / 0.00 | 0.01 / 0.00 | — | 0.00 / 0.00 |
+| Merged, same 249 clips | YOLO geometry v2 (E6) | **0.94** | 0.91 | **0.96** | **0.05** |
+
+  - **3-class accuracy:** A 0.30, B 0.26.
+  - **Answers:** A gave too_close 249 / safe 40 / on_track 1; B gave too_close 281 / safe 9.
+  - **The "over the rails" field was false on effectively every clip** (102 on-track clips; recall 0.01 in A, 0.00 in B).
+  - **Paired test (McNemar):**
+    - merged decision: 19 clips where only A is right vs 12 where only B is right (p = 0.28);
+    - 3-class label: 20 vs 8 (p = 0.036).
+  - **Night, raw frames:** fewer false alarms (FA 0.31); otherwise similar across sites and conditions.
+  - Full tables: `experiments/vlm/vlm_results_Qwen3-VL-8B-Instruct-4bit.md`.
+- **Conclusion:**
+  - **Out of the box, this VLM has no usable signal for the decision.** It recognises that vehicles
+    are near or stopped at the crossing, but it can't place them relative to the rails. Its default answer is "too close".
+  - **Highlighting the zone doesn't help reasoning.** It biases the model further towards proximity
+    answers, and is significantly worse on the 3-class label.
+  - **Next, if VLMs are pursued:**
+    - per-vehicle crops from the YOLO candidate, with Set-of-Mark boxes;
+    - a larger or cloud model;
+    - LoRA fine-tuning on these 355 clips;
+    - or using the VLM only to describe and verify events that the geometry rule raised.
+
 ## Datasets built
 - **2026-10-02, 11:16: `railway_crossing_stops_v1`.** 281 segments.
   - Run: `python experiments/railwayvids/dataset/derive_labels.py && python experiments/railwayvids/dataset/build_dataset.py`.
@@ -296,8 +349,8 @@ day/night) and transferred to each recording by ORB + RANSAC between median back
    - ground contact from instance masks (YOLO11-seg) instead of box quarters;
    - "too close" in metres via a ground-plane homography.
 2. **Unknown objects:** stage or composite debris on the tracks to measure the parallel V-JEPA / occupancy path.
-3. **Video-language models as event verifiers** (see `docs/research_video_sensemaking.md`). First test
-   zero-shot on the 355 clips, with the rail band drawn on the frames.
+3. **Video-language models:** zero-shot failed (E9). Next options: per-vehicle crops and marks, a larger
+   or cloud model, LoRA fine-tuning, or a verifier/description role only (see `docs/research_video_sensemaking.md`).
 4. **Data:**
    - label the 59 `near_unspecified` segments;
    - add a third site;

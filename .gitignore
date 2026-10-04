@@ -25,3 +25,4 @@ occupancy_monitor/outputs/
 *.pt
 .venv-vjepa/
 experiments/*.npz
+.venv-vlm/
