@@ -57,6 +57,7 @@ class _Cluster:
     start: float
     last: float
     boxes: list = field(default_factory=list)
+    times: list = field(default_factory=list)
 
 
 class StationaryClusters:
@@ -82,10 +83,11 @@ class StationaryClusters:
                 if v >= best_iou:
                     best, best_iou = c, v
             if best is None:
-                self.active.append(_Cluster(b, t, t, [b]))
+                self.active.append(_Cluster(b, t, t, [b], [t]))
             else:
                 best.last = t
                 best.boxes.append(b)
+                best.times.append(t)
 
     def finish(self) -> list[_Cluster]:
         self.done += self.active

@@ -30,6 +30,7 @@ Methods D–G were measured on the **railwayvids** data: 2 sites, 23 recordings,
 | E. **V-JEPA gate + YOLO geometry** (`pipelines.vjepa_yolo`) | as D | same as D on segments (E6 used V-JEPA-found segments) | as D | 0.84 · **1.3** | fewer false alarms, misses 16 real events |
 | F. Learned classifier on V-JEPA + YOLO features (`experiments/…/evaluate_policies.py`) | gradient boosting on 249 labelled segments | F1 0.92 / 0.91 / 0.93 (unseen recording) | **F1 0.86 / 0.87** | not run | best on-track-only result |
 | G. Zero-shot VLM, Qwen3-VL-8B (`experiments/vlm/run_vlm.py`), raw frames / zone highlighted | none | F1 0.74 / 0.92 / 0.62 · 0.75 / 0.99 / 0.60 (= the "always alarm" baseline, 0.74) | F1 0.02 / 0.00 | not run | answers "too close" on 86–97% of clips (E9) |
+| H. Zero-shot VLM, prompt variants: tight wording / per-vehicle box / both (`experiments/vlm/run_vlm_v2.py`) | none | F1 0.00 / 0.75 / 0.01 | F1 0.00 | not run | answer follows the wording: all "safe" or all "too close" (E10) |
 
 **Conclusions**
 1. **The merged policy is much easier** than on-track-only: F1 0.94 vs 0.80 for the same rule. The
@@ -50,8 +51,12 @@ Methods D–G were measured on the **railwayvids** data: 2 sites, 23 recordings,
 7. **A zero-shot VLM can't make the on/near-the-rails judgement** (E9). Qwen3-VL-8B answers "too
    close" for almost every clip and never reports a vehicle over the rails. Its F1 equals always
    alarming. **Highlighting the danger zone made it worse:** it says "too close" even more (false-alarm
-   rate 0.78 → 0.93; 3-class accuracy 0.30 → 0.26, McNemar p = 0.036). VLMs would need per-vehicle
-   crops, fine-tuning, or a role limited to verification and description.
+   rate 0.78 → 0.93; 3-class accuracy 0.30 → 0.26, McNemar p = 0.036).
+8. **Better prompts don't fix it** (E10). With tighter wording ("safe" as the default) the model
+   answers "safe" for all 290 clips. With a box on one vehicle it answers "too close" for 284. It never
+   reports a boxed vehicle as over the rails, although 36% are. The answer is set by the prompt's
+   framing, not by the image. Zero-shot use for this decision is ruled out; LoRA fine-tuning and a
+   verifier/description role are the remaining VLM options (E11, E12).
 
 **Not yet measured:** unknown-object (debris) detection rates (there is no labelled debris set yet),
 edge-hardware speed, more than 2 sites.
@@ -337,6 +342,42 @@ day/night) and transferred to each recording by ORB + RANSAC between median back
     - LoRA fine-tuning on these 355 clips;
     - or using the VLM only to describe and verify events that the geometry rule raised.
 
+## E10. VLM prompt variants: tight wording, per-vehicle box, both
+- **When:** 2026-10-04, 13:45–15:12 (870 calls, ~5.7 s each). The Mac was kept awake with `caffeinate`.
+- **What:** the same model, clips and 6 frames as E9 condition A (no red zone), with three prompt variants run one after another:
+  - **T (tight wording):** "safe" is listed first and is the default. "too_close" = stopped, bumper past
+    the stop line, within ~1–3 m of the nearest rail. "on_track" = stopped with any part over or between the rails.
+  - **V (per-vehicle):** one YOLO-detected vehicle is drawn as a green box labelled "1" at its detected
+    position in each frame, and the question asks about vehicle 1 only (E9 definitions).
+    - **How vehicle 1 is chosen:** among vehicles within 2 box-heights of the rail band, a stationary one closest to it;
+      otherwise the one near the band longest; otherwise the vehicle closest to the band.
+    - All 290 clips had a vehicle.
+  - **TV:** the tight wording, asked about vehicle 1.
+- **Run:**
+  ```bash
+  python experiments/vlm/run_vlm_v2.py --variants T V TV
+  python experiments/vlm/analyze_vlm_v2.py       # -> experiments/vlm/vlm_prompt_variants_results.md
+  ```
+- **Results** (290 clips; prompts in `run_vlm_v2.py`):
+
+| Condition | Merged F1 | Recall | FA rate | 3-class acc. | Answers safe / too_close / on_track |
+|---|---|---|---|---|---|
+| A: original (E9) | 0.74 | 0.92 | 0.78 | 0.30 | 40 / 249 / 1 |
+| B: original + zone (E9) | 0.75 | 0.99 | 0.93 | 0.26 | 9 / 281 / 0 |
+| T: tight wording | 0.00 | 0.00 | 0.00 | 0.42 | 290 / 0 / 0 |
+| V: per-vehicle box | 0.75 | 1.00 | 0.95 | 0.25 | 6 / 284 / 0 |
+| TV: tight + box | 0.01 | 0.01 | 0.00 | 0.42 | 289 / 1 / 0 |
+| always alarm (trivial) | 0.74 | 1.00 | 1.00 | — | — |
+| YOLO geometry v2, same 249 clips | **0.94** | 0.91 | **0.05** | — | — |
+
+  - **3-class accuracy of 0.42** for T and TV is the share of safe clips: the model gives one answer to every clip.
+  - **"stopped" vs YOLO:** with the box (V), the model's `stopped_vehicle` agrees with YOLO stationarity on 85% of clips.
+  - **"over the rails" vs geometry:** `vehicle_over_rails` is true for 0% of boxed vehicles, while 36% have their footprint on the rail band.
+- **Conclusion:**
+  - The zero-shot model has no visual signal for "on or next to the rails". Its label follows the prompt's
+    default: "safe" when told to be conservative, "too close" otherwise.
+  - Per-vehicle marking helps it perceive whether a vehicle is stopped, but not where that vehicle is relative to the rails.
+
 ## Datasets built
 - **2026-10-02, 11:16: `railway_crossing_stops_v1`.** 281 segments.
   - Run: `python experiments/railwayvids/dataset/derive_labels.py && python experiments/railwayvids/dataset/build_dataset.py`.
@@ -349,8 +390,8 @@ day/night) and transferred to each recording by ORB + RANSAC between median back
    - ground contact from instance masks (YOLO11-seg) instead of box quarters;
    - "too close" in metres via a ground-plane homography.
 2. **Unknown objects:** stage or composite debris on the tracks to measure the parallel V-JEPA / occupancy path.
-3. **Video-language models:** zero-shot failed (E9). Next options: per-vehicle crops and marks, a larger
-   or cloud model, LoRA fine-tuning, or a verifier/description role only (see `docs/research_video_sensemaking.md`).
+3. **Video-language models:** zero-shot failed with every prompt (E9, E10). Next: a verifier/description role
+   on geometry alarms (E11) and LoRA fine-tuning with recording-grouped cross-validation (E12).
 4. **Data:**
    - label the 59 `near_unspecified` segments;
    - add a third site;
