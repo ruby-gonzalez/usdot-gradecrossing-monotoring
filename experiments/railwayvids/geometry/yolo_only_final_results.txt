@@ -1,0 +1,11 @@
+YOLO-only review: 74 alarms -> derived classes {None: 33, 'on_track': 15, 'too_close': 15, 'safe': 11}
+recordings 23 (3.8 h); known events: 355
+
+== MERGED: on track OR too close
+  YOLO only      alarms  55.4/h | real  38.7/h  false  5.3/h  unlabelled 11.4/h | precision 0.88 | recall 158/169 = 0.93
+  V-JEPA + YOLO  alarms  36.6/h | real  32.6/h  false  1.3/h  unlabelled  2.7/h | precision 0.96 | recall 142/169 = 0.84
+
+== ON-TRACK only
+  YOLO only      alarms  22.3/h | real  16.4/h  false  3.4/h  unlabelled  2.4/h | precision 0.83 | recall 76/102 = 0.75
+  V-JEPA + YOLO  alarms  19.4/h | real  15.6/h  false  1.9/h  unlabelled  1.9/h | precision 0.89 | recall 73/102 = 0.72
+

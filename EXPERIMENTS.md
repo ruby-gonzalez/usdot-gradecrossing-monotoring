@@ -1,0 +1,314 @@
+# Grade-crossing obstruction detection: experiments and results
+
+**Author:** Sergei Chuprov · **Period:** 2026-09-30 to 2026-10-03 · all times are local (CDT)
+
+**Task:** alarm when a vehicle **stops on the railway tracks** (or, under the merged policy, **stops
+too close to them**) for more than 3 s, and when any other object (including unknown classes)
+obstructs the tracks, from fixed-camera video, ideally in real time.
+
+**Start here**
+- **Runnable pipelines:** [`pipelines/README.md`](pipelines/README.md): YOLO only, V-JEPA only,
+  V-JEPA + YOLO, occupancy monitor.
+- **Labelled dataset:** `railway_crossing_stops_v2` (355 clips, on the project Google Drive). Its README describes every file.
+- **Research notes:** [`docs/research_grade_crossing_detection.md`](docs/research_grade_crossing_detection.md),
+  [`docs/research_video_sensemaking.md`](docs/research_video_sensemaking.md).
+
+---
+
+## Overall comparison
+
+The bottom three methods (D–F) were measured on the **railwayvids** data: 2 sites, 23 recordings,
+3.8 h. "Merged" means ALARM on a stop **on the tracks OR too close**, which was the better policy
+(see E6). "On-track" means ALARM only for stops on the tracks.
+
+| Method (pipeline) | Training | Merged policy F1 / recall / precision | On-track policy F1 / recall | Continuous 3.8 h: recall · false alarms/h (merged) | Notes |
+|---|---|---|---|---|---|
+| A. Occupancy monitor (`pipelines.occupancy`), no detector | none | — (clip test: recall 0.77, FA rate 0.25, AUC 0.76) | — | not run | weak at night / glare (E4) |
+| B. Occupancy monitor + YOLO | none | — (clip test: recall 0.87, FA rate 0.38, AUC 0.82) | — | not run | E4 |
+| C. V-JEPA persistence score alone (`pipelines.vjepa_only`) | none | AUC 0.73 · F1 0.66 / 0.60 / 0.72 | F1 0.51 / 0.60 | finds candidates; precision 0.24 on-track (E5) | can't localise on vs. near the rails |
+| D. **YOLO geometry** (`pipelines.yolo_only`) | 1 threshold (0.75), tuned on the other site | **F1 0.94 / 0.91 / 0.96** (segments) | F1 0.80 / 0.72 | **0.93** · 5.3 | **best recall** |
+| E. **V-JEPA gate + YOLO geometry** (`pipelines.vjepa_yolo`) | as D | same as D on segments (E6 used V-JEPA-found segments) | as D | 0.84 · **1.3** | fewer false alarms, misses 16 real events |
+| F. Learned classifier on V-JEPA + YOLO features (`experiments/…/evaluate_policies.py`) | gradient boosting on 249 labelled segments | F1 0.92 / 0.91 / 0.93 (unseen recording) | **F1 0.86 / 0.87** | not run | best on-track-only result |
+
+**Conclusions**
+1. **The merged policy is much easier** than on-track-only: F1 0.94 vs 0.80 for the same rule. The
+   hardest boundary, "on the rail" vs "just before it", disappears (E6).
+2. **Where the vehicle stands matters more than how unusual the scene looks.** A detector footprint
+   checked against the rail band beats every appearance or anomaly score we tried (V-JEPA standard or
+   high-res, pixel persistence, occupancy cells) (E4–E7).
+3. **V-JEPA in front of YOLO trades recall for precision.** False alarms fall from 5.3 to 1.3 per
+   hour, but 16 of 169 real events are lost (recall 0.93 → 0.84) (E8). For a safety alarm, run YOLO
+   geometry on everything. Keep V-JEPA (or the occupancy monitor) **in parallel**, not as a gate, for
+   objects YOLO can't name (debris).
+4. **Bigger detector, stabilisation, high-res V-JEPA: no gain** (E7). The remaining errors are
+   geometry: zone extent per camera framing, and box-based ground contact.
+5. **Adaptive background subtraction absorbs stopped cars.** MOG2 loses the car within 5 s and KNN
+   within 8 s (E1). Every approach here uses a fixed or selectively updated per-camera reference instead.
+6. **Gate arms** were the dominant false-alarm source on the low-angle YouTube clips (E2). Gate-state
+   handling was deliberately out of scope.
+
+**Not yet measured:** unknown-object (debris) detection rates (there is no labelled debris set yet),
+edge-hardware speed, more than 2 sites.
+
+---
+
+## Data
+
+| Name | What | Used in |
+|---|---|---|
+| **Team clips** | 8 YouTube/CCTV clips (`clip01`–`clip08`, 7.9 min total, 640×360 or 1772×872) from `dataset-pipeline/data/manifests/videos.yaml`. Positives: an SUV on the crossing (clip01) and a van trapped ~3 s before impact (clip07/08, the same event from two cameras). Negatives: gate cycles and trains (clips 02–06). Hand-drawn zones: `occupancy_monitor/zones/`; labels: `occupancy_monitor/ground_truth/` | E2, E3 |
+| **railwayvids** | 2 sites (10th, bicentennial), fixed elevated cameras, 1280×720, 25/30 fps. 23 unedited ~10-min recordings (3.8 h): 14 day, 3 dusk (1 storm), 6 night IR. 30 `ontracks` + 16 unique `normal` labelled 11-s clips (4 duplicate normal files removed) | E4–E8 |
+| **railway_crossing_stops_v1** | 281 labelled segments = 46 original clips + 235 V-JEPA candidates reviewed by S. Chuprov (2026-10-02 11:01) | E5–E7 |
+| **railway_crossing_stops_v2** | v1 + 74 YOLO-only alarms reviewed by S. Chuprov (2026-10-03 21:39) = 355 segments | E8 |
+
+**Danger zones for railwayvids:** hand-drawn for 4 camera setups (10th day/night, bicentennial
+day/night) and transferred to each recording by ORB + RANSAC between median backgrounds
+(`experiments/railwayvids/make_zones.py`, `experiments/railwayvids/zones/`).
+
+**Scoring classes:**
+- **On-track:** `on_track_full`, `on_track_partial`, `on_track_slow_long`.
+- **Too close:** `near_foul_zone`, `near_exit_side`.
+- **Safe:** waiting behind the stop line, moving traffic, the cross road.
+- **Excluded:** `near_unspecified`, `unsure`. Sub-labels are derived from the reviewer's notes
+  (`experiments/railwayvids/dataset/derive_labels.py`).
+
+## Environments
+- **Hardware:** Apple M4 Pro, 24 GB, macOS (MPS GPU).
+- `.venv`: Python 3.12, numpy 2.5.3, opencv-python 5.0.0.93, pyyaml, pytest, imageio-ffmpeg.
+  Occupancy monitor, data preparation, dataset builder.
+- `gaels_branch/.venv`: torch 2.12.1, ultralytics 8.4.115, opencv-python 4.13.0.92. **All YOLO runs**
+  (E2 detector variant, E4 detector variant, E6–E8).
+- `.venv-vjepa`: torch 2.14.0, transformers 5.18.0, scikit-learn, matplotlib. **All V-JEPA runs and
+  all scoring scripts.** It now also has ultralytics 8.4.115 for the `pipelines/` commands.
+- **Models (all used as released, none fine-tuned):**
+  - V-JEPA 2 ViT-L `facebook/vjepa2-vitl-fpc64-256` (Meta, self-supervised);
+  - YOLO11n and YOLO11m, COCO-pretrained (Ultralytics);
+  - ByteTrack (algorithmic tracker).
+
+---
+
+## E1. Occupancy monitor: synthetic scenes and the background-absorption demo
+- **When:** 2026-09-30, 09:30–11:10. The suite was re-run on 2026-10-03 for this report (see the status below).
+- **What:** the occupancy monitor (`occupancy_monitor/crossing_monitor`) compares the zone cell by cell
+  with an empty-crossing reference (ratio roughness, NCC, chroma). It adds per-cell dwell timers in
+  seconds, a stability gate, selective reference update, reference-anchored frame alignment, and
+  optional YOLO + ByteTrack for labels, train pause and occlusion.
+- **Run:**
+  ```bash
+  cd occupancy_monitor && pytest -q                                   # synthetic behaviour tests
+  python benchmarks/absorption_demo.py --stop 180 --fps 10            # car stops 180 s
+  ```
+- **Data:** synthetic scenes from `crossing_monitor/synth.py`: empty, pass-through, bumper-to-bumper
+  traffic, stopped car, 10-min stop, 30×24 px debris, lighting ramp, shadows, jitter, train, occluder.
+- **Results:**
+  - All tests pass (33 tests; status of the 2026-10-03 re-run in the appendix).
+  - A stopped car alarms about 11 s after stopping (10 s dwell + 1 s stability lag), and a 10-min stop is held for 596 s.
+  - Traffic, lighting changes, shadows and jitter stay CLEAR.
+  - **Absorption demo:** MOG2 loses the stopped car's blob after **5 s** and KNN after **8 s** (OpenCV
+    defaults, standing in for SuBSENSE, which can't be built on macOS). The occupancy monitor holds ALARM for all 180 s.
+- **Conclusion:** a fixed or selectively updated reference is required for "stopped" detection.
+  Adaptive background subtraction (the original SuBSENSE pipeline) absorbs stopped vehicles.
+
+## E2. Occupancy monitor on the 8 team clips
+- **When:** 2026-09-30, 09:46–11:10 (final run 11:10).
+- **Run:** `cd occupancy_monitor && python benchmarks/run_benchmark.py [--videos]` (variants in `benchmarks/clips.yaml`).
+- **Data:** team clips; temporal-median bootstrap reference (no verified-empty frames).
+- **Results** (7.9 min; 3 positives, 2 of them the same event):
+
+| Variant | clip01 SUV: time to alarm | clip07/08 (3 s stop) | False alarms | of which gates down | Slowest clip |
+|---|---|---|---|---|---|
+| Occupancy only | 26.1 s (it manoeuvres) | missed | 12 | 12 | 72 fps |
+| + YOLO11n + ByteTrack | **10.2 s** | missed | 13 | 12 | 41 fps |
+| + YOLO, alarm at 3 s | 3.2 s | missed | 33 | 31 | 43 fps |
+
+- **Conclusion:** works on the target event. Lowered gate arms cause almost all false alarms on
+  low-angle footage (gate handling deferred). The 3-second van stops are a threshold-policy question.
+
+## E3. V-JEPA 2 features on the team clips (separability check)
+- **When:** 2026-09-30, 13:00–13:15.
+- **Run:** `python experiments/vjepa_features.py && python experiments/vjepa_analysis.py`.
+- **Data:** team clips, 460 two-second windows (16 frames each, 1 s hop), labelled normal / gates down / train / stopped.
+- **Results:** leave-one-clip-out 5-NN balanced accuracy 0.45–0.52 (chance 0.25).
+  - Train recall 0.93–0.98.
+  - Stopped-vehicle recall 0–0.04, but that class couldn't really be tested (one usable clip).
+  - Features cluster by camera first.
+  - Zone-averaged features dilute small objects.
+  - Details: `experiments/VJEPA_FINDINGS.md`.
+- **Conclusion:** promising for scene-wide events; it needs per-camera normalisation and data with stops.
+
+## E4. railwayvids clip test: V-JEPA persistence vs pixel baseline vs occupancy monitor
+- **When:** 2026-10-01, 13:41–14:05.
+- **Run:**
+  ```bash
+  python experiments/railwayvids/match_clips.py && python experiments/railwayvids/make_refs.py && python experiments/railwayvids/make_zones.py
+  python experiments/railwayvids/vjepa_extract.py
+  python experiments/railwayvids/occupancy_eval.py [--detector weights/yolo11n.pt]
+  python experiments/railwayvids/vjepa_eval.py
+  ```
+- **Data:** the 46 unique labelled clips (30 on-tracks, 16 normal). Each clip uses its own source
+  recording as the camera reference: the median image for the occupancy monitor, and the per-patch
+  median of V-JEPA features over 40 windows.
+- **Results** (`experiments/railwayvids/vjepa_eval_results.txt`):
+
+| Score | Training | AUC [95% CI] | AUC 10th / bic | Threshold transferred between sites (bal. acc.) |
+|---|---|---|---|---|
+| V-JEPA persistence (3 consecutive windows) | none | **0.99 [0.97–1.00]** | 1.00 / 1.00 | 0.87 / 0.95 |
+| V-JEPA any (max distance) | none | 0.91 [0.82–0.98] | 0.97 / 0.82 | 0.73 / 0.93 |
+| Pixel persistence | none | 0.89 [0.78–0.97] | 0.89 / 0.97 | 0.75 / 0.68 |
+| Occupancy monitor | none | 0.76 [0.54–0.93] | 0.73 / 0.80 | recall 0.77, FA rate 0.25 at 3 s |
+| Occupancy monitor + YOLO (after footprint fix) | none | 0.82 [0.66–0.96] | 0.86 / 0.76 | recall 0.87, FA rate 0.38 |
+
+- **Also fixed:** the detector's single foot point treated cars parked across a thin, oblique
+  zone as occluders. It now uses the bottom-quarter footprint, and bicentennial recall went from 7/15 to 11/15.
+- **Conclusion:** on clean clips, V-JEPA + per-camera reference + persistence separates stops almost
+  perfectly. **E5 shows this does not hold on continuous footage.**
+
+## E5. Continuous V-JEPA scan of all recordings + human review of candidates
+- **When:**
+  - scan 2026-10-01, 14:34–16:25;
+  - review page 16:26;
+  - review completed 2026-10-02, 11:01 (235 candidates);
+  - analysis re-run as a script on 2026-10-03.
+- **Run:**
+  ```bash
+  python experiments/railwayvids/vjepa_scan.py                 # one 2-s window per second, all 23 recordings
+  python experiments/railwayvids/make_review.py --threshold 0.25
+  python experiments/railwayvids/candidate_score_analysis.py   # -> candidate_score_results.txt
+  ```
+- **Data:** 3.8 h → 272 candidates; 37 overlapped original clips. The other 235 were labelled
+  (57 stop, 85 near, 87 moving, 6 unsure; 126 with notes).
+- **Results:**
+  - All 30 original on-track stops were flagged.
+  - On the reviewed candidates the V-JEPA score separates the labels poorly:
+
+| AUC | V-JEPA score | Candidate duration |
+|---|---|---|
+| stop vs moving | 0.61 | 0.80 |
+| stop vs near | 0.52 | 0.61 |
+| near vs moving | 0.58 | 0.68 |
+
+  - **Precision:** 24% of candidates are on-track stops, and 60% are on-track or near.
+  - **Raising the threshold:** at 0.35, 34% of the remaining candidates are on-track, but only 17 of 57 on-track stops are kept.
+- **Conclusion:** V-JEPA finds "something stopped", but its 80×45 px patches can't tell "on the rail"
+  from "a metre before it". That makes it a candidate generator, not a decider.
+
+## E6. Alarm policies: three-level vs merged; detector-footprint geometry; learned classifiers
+- **When:**
+  - YOLO detections 2026-10-02, 11:30–11:48;
+  - first comparison 11:53;
+  - final run including high-res V-JEPA features 14:06.
+- **Run:**
+  ```bash
+  python experiments/railwayvids/geometry/detect_segments.py          # YOLO11n 960 px + ByteTrack, 5 fps, all 281 segments
+  python experiments/railwayvids/geometry/evaluate_policies.py        # -> policy_results.txt
+  ```
+- **Data:** v1 dataset, 249 scored segments (87 on-track, 52 too close, 110 safe) from 23 recordings.
+  Learned models were tested on an **unseen recording** (leave-one-recording-out) or an **unseen site**.
+- **Results:**
+
+| Method | On-track: F1 / recall / FA rate | Merged: AUC / F1 / recall / FA rate |
+|---|---|---|
+| V-JEPA score (thr 0.30) | 0.51 / 0.60 / 0.40 | 0.73 / 0.66 / 0.60 / 0.29 |
+| Flagged duration (6 s) | 0.63 / 0.82 / 0.41 | 0.81 / 0.75 / 0.75 / 0.31 |
+| High-res V-JEPA zone (thr 0.30) | 0.64 / 0.80 / 0.38 | 0.77 / 0.72 / 0.71 / 0.31 |
+| Geometry v1 (tracker IDs, close ≤ 0.5) | 0.74 / 0.64 / 0.05 | 0.91 / 0.88 / 0.79 / 0.02 |
+| Geometry v2 (ID-free stationarity, close ≤ 0.5) | 0.80 / 0.72 / 0.04 | 0.94 / 0.92 / 0.88 / 0.03 |
+| **Geometry v2, threshold tuned on the other site (0.75 at both)** | — | **0.96 / 0.94 / 0.91 / 0.05** |
+| Logistic regression, unseen recording | 0.84 / 0.84 / 0.09 | 0.94 / 0.88 / 0.81 / 0.05 |
+| **Gradient boosting, unseen recording** | **0.86 / 0.87 / 0.08** | 0.94 / 0.92 / 0.91 / 0.08 |
+| Gradient boosting, unseen site | 0.86 / 0.90 / 0.10 | 0.95 / 0.92 / 0.91 / 0.07 |
+
+- **Three classes** (safe / too close / on track): macro-F1 0.73 for the rule, 0.75 learned. Most
+  confusions are between on-track and too close.
+- **Permutation importance:** footprint distance to the rail band dominates (0.37); every V-JEPA feature is ≤ 0.01.
+- **End to end over 3.8 h** (V-JEPA candidates → geometry v2): merged 26.5 alarms/h, 0.8 false/h,
+  97/109 caught. The many true alarms are mostly too-close stops at these busy intersections.
+- **Conclusion:** the merged policy plus footprint geometry is the best design. ID-free stationarity
+  adds +9 points of recall over tracker IDs.
+
+## E7. Improvements tried: frame stabilisation, larger detector, high-res V-JEPA
+- **When:**
+  - high-res V-JEPA (2×2 tiles) 2026-10-02, 11:31–13:33;
+  - YOLO11n + stabilisation 12:53–13:17;
+  - YOLO11m 1280 px 13:31–13:48;
+  - YOLO11m + stabilisation 13:48–14:09;
+  - comparison 14:10.
+- **Run:**
+  ```bash
+  python experiments/railwayvids/geometry/vjepa_tiles.py
+  python experiments/railwayvids/geometry/detect_segments.py --stabilize --out-name detections_n960_stab --device cpu
+  python experiments/railwayvids/geometry/detect_segments.py --weights weights/yolo11m.pt --imgsz 1280 --device mps --out-name detections_m1280 [--stabilize]
+  for d in detections detections_n960_stab detections_m1280 detections_m1280_stab; do python experiments/railwayvids/geometry/evaluate_policies.py --detections $d; done
+  python experiments/railwayvids/geometry/compare_detectors.py        # -> detector_comparison.txt
+  ```
+- **Results** (same 249 segments):
+
+| Detector | Merged geometry v2: F1 / recall / FA | On-track geometry v2: F1 / recall / FA | Merged recall night / storm / shake | Learned (GB) merged F1 |
+|---|---|---|---|---|
+| **YOLO11n 960 px** | **0.94 / 0.91 / 0.05** | **0.80 / 0.72 / 0.04** | 23/25 · 3/6 · 3/6 | 0.92 |
+| YOLO11n + stabilised | 0.93 / 0.91 / 0.05 | 0.79 / 0.71 / 0.04 | 23/25 · 2/6 · 2/6 | 0.93 |
+| YOLO11m 1280 px | 0.90 / 0.90 / 0.12 | 0.77 / 0.70 / 0.06 | 22/25 · 2/6 · 2/6 | 0.91 |
+| YOLO11m 1280 px + stabilised | 0.90 / 0.90 / 0.12 | 0.77 / 0.70 / 0.06 | 22/25 · 2/6 · 2/6 | 0.92 |
+
+  High-res V-JEPA (40×22 px patches): AUC on-track 0.68 → 0.76, merged 0.73 → 0.77.
+- **Conclusion:** no gain.
+  - Shake is ≤ 10 px (median 0.3 px), and ID-free grouping already tolerates it.
+  - YOLO11m finds about 20% more (mostly parked or distant) vehicles, so more false alarms.
+  - The storm misses are **geometry**: in `10th_DSCF0348` the zone's far end stops short of where vehicles stop.
+
+## E8. YOLO only vs V-JEPA + YOLO on the full 3.8 h
+- **When:**
+  - YOLO on all recordings 2026-10-03, 15:36–15:47;
+  - comparison 15:47;
+  - review of the 74 YOLO-only alarms completed 21:39;
+  - final scoring 21:45 (re-run as a script on 2026-10-03).
+- **Run:**
+  ```bash
+  python experiments/railwayvids/geometry/yolo_continuous.py --device mps
+  python experiments/railwayvids/geometry/yolo_only_eval.py --review     # builds the review page for unlabelled alarms
+  python experiments/railwayvids/geometry/yolo_only_final.py             # -> yolo_only_final_results.txt
+  ```
+  Equivalent per-video commands: `pipelines.yolo_only.run` and `pipelines.vjepa_yolo.run`.
+- **Data:** all 23 recordings. Scored against the v2 labels: the dataset segments plus the 74 YOLO-only
+  alarms, of which 15 are on-track, 15 too close, 11 moving, and 33 near without a note (excluded).
+- **Results** (`experiments/railwayvids/geometry/yolo_only_final_results.txt`):
+
+| Policy | System | Alarms/h | Real/h | False/h | Precision | Recall (known real events) |
+|---|---|---|---|---|---|---|
+| Merged | **YOLO only** | 55.4 | 38.7 | 5.3 | 0.88 | **158/169 = 0.93** |
+| Merged | V-JEPA + YOLO | 36.6 | 32.6 | **1.3** | **0.96** | 142/169 = 0.84 |
+| On-track | **YOLO only** | 22.3 | 16.4 | 3.4 | 0.83 | **76/102 = 0.75** |
+| On-track | V-JEPA + YOLO | 19.4 | 15.6 | 1.9 | 0.89 | 73/102 = 0.72 |
+
+- **Conclusion:** V-JEPA's gate removes about 4 false alarms/h but loses 16 real events, mostly
+  too-close stops just outside the zone patches it watches. Use YOLO geometry for vehicles, and run
+  V-JEPA or occupancy in parallel for non-vehicle obstructions.
+
+## Datasets built
+- **2026-10-02, 11:16: `railway_crossing_stops_v1`.** 281 segments.
+  - Run: `python experiments/railwayvids/dataset/derive_labels.py && python experiments/railwayvids/dataset/build_dataset.py`.
+- **2026-10-03, 21:45: `railway_crossing_stops_v2`.** 355 segments: v1 plus the 74 YOLO-only reviews.
+  - The same commands, which now read both reviewer files: `reviewer_labels_v1.json` and `reviewer_labels_yolo_only_v1.json`.
+
+## Next steps
+1. **Geometry:**
+   - rail band per recording from the rail-segmentation model, or check each zone's far end;
+   - ground contact from instance masks (YOLO11-seg) instead of box quarters;
+   - "too close" in metres via a ground-plane homography.
+2. **Unknown objects:** stage or composite debris on the tracks to measure the parallel V-JEPA / occupancy path.
+3. **Video-language models as event verifiers** (see `docs/research_video_sensemaking.md`). First test
+   zero-shot on the 355 clips, with the rail band drawn on the frames.
+4. **Data:**
+   - label the 59 `near_unspecified` segments;
+   - add a third site;
+   - try gate-state handling for gated crossings.
+
+## Appendix: test status at report time (2026-10-03)
+- `cd occupancy_monitor && pytest -q`, run 2026-10-03 22:02–22:05: **33 passed** in 162 s (synthetic
+  scenarios + unit tests + pipeline tests; `.venv` environment).
+- Pipeline validation, 2026-10-03, on `10th_DSCF0270`:
+  - `pipelines.vjepa_only` reproduces the E5 scan candidates exactly (10/10).
+  - Given the same detections, `pipelines.yolo_only` reproduces the E8 alarms exactly (5/5).
+  - With fresh detections under torch 2.14 / opencv 5.0 it finds 4 alarms: detector output differs slightly across library versions.
+- The scoring scripts were re-run on 2026-10-03 and reproduce the E5 and E8 tables above
+  (`candidate_score_results.txt`, `yolo_only_final_results.txt`).

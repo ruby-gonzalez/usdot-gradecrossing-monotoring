@@ -1,0 +1,12 @@
+# Versions used for the experiments (see EXPERIMENTS.md, Environments)
+numpy>=2.0
+opencv-python>=4.9
+pyyaml>=6
+torch>=2.12
+transformers>=5.0      # V-JEPA 2 (VJEPA2Model)
+ultralytics==8.4.115   # YOLO11; version used for all detector experiments
+scikit-learn>=1.5      # experiments/ (classifiers, metrics)
+matplotlib>=3.8        # experiments/ (figures)
+pandas>=2.0            # dataset snippet
+imageio-ffmpeg>=0.5    # dataset builder (H.264 clips)
+pytest>=8

@@ -1,0 +1,12 @@
+reviewed candidates: 235  labels: {np.str_('moving'): 87, np.str_('near'): 85, np.str_('stop'): 57, np.str_('unsure'): 6}
+
+AUC stop vs moving   V-JEPA score 0.61   candidate duration 0.80
+AUC stop vs near     V-JEPA score 0.52   candidate duration 0.61
+AUC near vs moving   V-JEPA score 0.58   candidate duration 0.68
+
+share of candidates that are on-track stops: 0.24; on-track or near: 0.60
+
+threshold 0.25: 235 candidates, on-track share 0.24, on-track+near 0.60, keeps 57/57 on-track stops
+threshold 0.30: 100 candidates, on-track share 0.26, on-track+near 0.67, keeps 26/57 on-track stops
+threshold 0.35:  50 candidates, on-track share 0.34, on-track+near 0.76, keeps 17/57 on-track stops
+threshold 0.40:  27 candidates, on-track share 0.37, on-track+near 0.85, keeps 10/57 on-track stops
