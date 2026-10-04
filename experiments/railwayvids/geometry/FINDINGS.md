@@ -89,3 +89,23 @@ over-reaches for tall vehicles seen obliquely; (c) "too close" in metres via a g
 
 Files: `detect_segments.py`, `vjepa_tiles.py`, `evaluate_policies.py`, `policy_results.txt`,
 `policy_features.json`, `policy_features.png`.
+
+## YOLO-only vs V-JEPA + YOLO on the full 3.8 h (`yolo_only_eval.py`)
+
+YOLO-only = YOLO11n on every recording + the same geometry rule. Combined = the same alarms kept only
+where the V-JEPA scan flagged a candidate. The 74 alarms only YOLO raised were reviewed
+(`dataset/reviewer_labels_yolo_only_v1.json`): 15 on-track, 15 too close, 11 moving, 33 near without
+a note (excluded). Scored over all known real events:
+
+| Policy | System | Real events caught | Precision | False alarms / h |
+|---|---|---|---|---|
+| Merged | YOLO only | **158/169 (0.93)** | 0.88 | 5.3 |
+| Merged | V-JEPA + YOLO | 142/169 (0.84) | **0.96** | **1.3** |
+| On-track | YOLO only | **76/102 (0.75)** | 0.83 | 3.4 |
+| On-track | V-JEPA + YOLO | 73/102 (0.72) | **0.89** | **1.9** |
+
+**V-JEPA as a gate trades recall for precision.** It removes ~4 false alarms/h but loses 16 real
+events, mostly too-close stops just outside the zone patches it watches. That makes the earlier
+"V-JEPA flagged every stop" true only for the hand-picked original clips. For a safety alarm, run
+YOLO + geometry on everything for vehicles. Keep V-JEPA (or the occupancy monitor) as a parallel
+detector for things YOLO can't name (debris), not as a gate in front of YOLO.

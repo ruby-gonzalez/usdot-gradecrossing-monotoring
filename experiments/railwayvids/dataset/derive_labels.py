@@ -1,7 +1,12 @@
 """Derive sub-labels and condition tags from the reviewer's labels + free-text notes.
 
 Rule-based keyword reading of the notes; every derived field is marked as derived so it
-can be corrected by hand. Output: data/railwayvids_work/annotations_v1.json
+can be corrected by hand. Output: data/railwayvids_work/annotations_v2.json
+
+Sources (reviewer labels are kept in this folder):
+  vjepa_scan_review  candidates from the V-JEPA scan          (reviewer_labels_v1.json)
+  yolo_scan_review   extra alarms of the YOLO-only system     (reviewer_labels_yolo_only_v1.json)
+  original_clip      the original hand-labelled 11 s clips
 """
 import json, re
 from pathlib import Path
@@ -52,16 +57,24 @@ def tags(n, lighting):
     return sorted(t)
 
 def main():
-    rev = json.loads((ROOT / "stop_candidate_labels.json").read_text())["labels"]
-    cand = {c["id"]: c for c in json.loads((WORK / "review" / "candidates.json").read_text())}
+    here = Path(__file__).resolve().parent
     out = []
-    for r in rev:
-        c = cand[r["id"]]; n = (r.get("note") or "").lower()
-        out.append({"id": r["id"], "source": "candidate_review", "recording": r["recording"],
-                    "site": r["recording"].split("_")[0], "start": r["start"], "end": r["end"],
-                    "label": r["label"], "sublabel_derived": sublabel(r["label"], n),
-                    "tags_derived": tags(n, c["lighting"]), "note": r.get("note", ""),
-                    "vjepa_score": r["score"], "lighting": c["lighting"]})
+    for labels_file, cand_file, source in (
+            ("reviewer_labels_v1.json", WORK / "review" / "candidates.json", "vjepa_scan_review"),
+            ("reviewer_labels_yolo_only_v1.json", WORK / "review_yolo_only" / "candidates.json", "yolo_scan_review")):
+        rev = json.loads((here / labels_file).read_text())["labels"]
+        cand = {c["id"]: c for c in json.loads(cand_file.read_text())}
+        for r in rev:
+            c = cand[r["id"]]; n = (r.get("note") or "").lower()
+            out.append({"id": r["id"], "source": source, "recording": r["recording"],
+                        "site": r["recording"].split("_")[0],
+                        "start": c["start"] if source == "yolo_scan_review" else r["start"],
+                        "end": c["end"] if source == "yolo_scan_review" else r["end"],
+                        "label": r["label"], "sublabel_derived": sublabel(r["label"], n) if r["label"] != "unsure" else "unsure",
+                        "tags_derived": tags(n, c["lighting"]), "note": r.get("note", ""),
+                        "vjepa_score": r["score"] if source == "vjepa_scan_review" else None,
+                        "yolo_stationary_s": round(c["peak"], 1) if source == "yolo_scan_review" else None,
+                        "lighting": c["lighting"]})
     # the original labelled clips, in the same schema
     src = json.loads((ROOT / "experiments" / "railwayvids" / "clip_sources.json").read_text())
     dup = {f"bicentennial/normal/clip{k}.mp4" for k in (7, 8, 9, 10)}
@@ -74,14 +87,14 @@ def main():
                     "end": round(s["start_in_source"] + s["duration"], 1),
                     "label": "stop" if kind == "ontracks" else "moving",
                     "sublabel_derived": "on_track_full" if kind == "ontracks" else "moving_normal",
-                    "tags_derived": [], "note": "", "vjepa_score": None, "lighting": None})
-    (WORK / "annotations_v1.json").write_text(json.dumps(out, indent=1))
+                    "tags_derived": [], "note": "", "vjepa_score": None, "yolo_stationary_s": None, "lighting": None})
+    (WORK / "annotations_v2.json").write_text(json.dumps(out, indent=1))
     return out
 
 if __name__ == "__main__":
     import collections
     out = main()
-    rev = [o for o in out if o["source"] == "candidate_review"]
+    rev = [o for o in out if o["source"] != "original_clip"]
     print("sub-labels (reviewed candidates):")
     for k, v in sorted(collections.Counter((o["label"], o["sublabel_derived"]) for o in rev).items()):
         print(f"  {k[0]:7s} {k[1]:28s} {v}")

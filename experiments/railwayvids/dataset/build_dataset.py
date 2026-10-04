@@ -30,7 +30,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data" / "railwayvids"
 WORK = ROOT / "data" / "railwayvids_work"
-NAME = "railway_crossing_stops_v1"
+NAME = "railway_crossing_stops_v2"
 OUT = ROOT / "data" / NAME
 PAD = 2.0
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
@@ -85,11 +85,34 @@ def lighting(rec: str) -> str:
     return "night" if sat < 12 else ("dusk" if img.mean() < 90 else "day")
 
 
+def readme(rows: list[dict]) -> str:
+    """DATASET_README.md with the count tables filled in from the rows."""
+    from collections import Counter
+    src = Counter(r["source"] for r in rows)
+    by = Counter((r["label"], r["source"]) for r in rows)
+    sub = Counter(r["sublabel"] for r in rows)
+    tag = Counter(t for r in rows for t in r["tags"].split(";") if t)
+    def n(label, *sources):
+        return sum(by[(label, s)] for s in sources)
+    rv = ("vjepa_scan_review", "yolo_scan_review")
+    label_rows = "\n".join([
+        f"| `stop`: a vehicle makes a complete stop **on the tracks** (any part of it over a rail) for > 3 s | `clips/on_track_stop/`, `clips/original_on_track_stop/` | {n('stop', *rv)} | {n('stop', 'original_clip')} |",
+        f"| `near`: a vehicle stops **near but not on** the tracks | `clips/near_track_stop/` | {n('near', *rv)} | — |",
+        f"| `moving`: moving traffic, no stop (or a stop on the cross road) | `clips/moving_or_no_stop/`, `clips/original_normal/` | {n('moving', *rv)} | {n('moving', 'original_clip')} |",
+        f"| `unsure` | `clips/unsure/` | {n('unsure', *rv)} | — |"])
+    t = (Path(__file__).parent / "DATASET_README.md").read_text()
+    return (t.replace("{{N_SEGMENTS}}", str(len(rows)))
+             .replace("{{N_VJEPA}}", str(src["vjepa_scan_review"])).replace("{{N_YOLO}}", str(src["yolo_scan_review"]))
+             .replace("{{N_ORIG}}", str(src["original_clip"])).replace("{{LABEL_ROWS}}", label_rows)
+             .replace("{{SUBLABELS}}", ", ".join(f"`{k}` {v}" for k, v in sub.most_common()))
+             .replace("{{TAGS}}", ", ".join(f"`{k}` {v}" for k, v in tag.most_common())))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-zip", action="store_true")
     args = ap.parse_args()
-    ann = json.loads((WORK / "annotations_v1.json").read_text())
+    ann = json.loads((WORK / "annotations_v2.json").read_text())
     zones = {p.stem: json.loads(p.read_text()) for p in (WORK / "zones").glob("*.json")}
     for sub in ("annotations", "clips", "thumbnails", "zones", "references"):
         (OUT / sub).mkdir(parents=True, exist_ok=True)
@@ -131,9 +154,12 @@ def main() -> int:
             "clip_start_s": round(ca, 1), "clip_end_s": round(cb, 1),
             "label": a["label"], "sublabel": a["sublabel_derived"],
             "sublabel_source": "original_folder" if a["source"] == "original_clip" else "derived_from_note",
+            "found_by": {"original_clip": "hand-picked", "vjepa_scan_review": "V-JEPA scan",
+                         "yolo_scan_review": "YOLO scan"}[a["source"]],
             "flag_recommended": a["sublabel_derived"] in FLAG_SUBLABELS or "reviewer_says_flag" in a["tags_derived"],
             "tags": ";".join(tags), "reviewer_note": a.get("note", ""),
             "vjepa_persist_score": a["vjepa_score"],
+            "yolo_stationary_s": a.get("yolo_stationary_s"),
         })
         if (i + 1) % 25 == 0:
             print(f"{i + 1}/{len(ann)} segments", flush=True)
@@ -147,7 +173,7 @@ def main() -> int:
     with open(OUT / "annotations" / "recordings.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(next(iter(recs.values()))))
         w.writeheader(); w.writerows(recs.values())
-    shutil.copy(Path(__file__).parent / "DATASET_README.md", OUT / "README.md")
+    (OUT / "README.md").write_text(readme(rows))
 
     if not args.no_zip:
         zpath = ROOT / "data" / f"{NAME}.zip"
