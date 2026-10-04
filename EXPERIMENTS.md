@@ -31,6 +31,7 @@ Methods D–G were measured on the **railwayvids** data: 2 sites, 23 recordings,
 | F. Learned classifier on V-JEPA + YOLO features (`experiments/…/evaluate_policies.py`) | gradient boosting on 249 labelled segments | F1 0.92 / 0.91 / 0.93 (unseen recording) | **F1 0.86 / 0.87** | not run | best on-track-only result |
 | G. Zero-shot VLM, Qwen3-VL-8B (`experiments/vlm/run_vlm.py`), raw frames / zone highlighted | none | F1 0.74 / 0.92 / 0.62 · 0.75 / 0.99 / 0.60 (= the "always alarm" baseline, 0.74) | F1 0.02 / 0.00 | not run | answers "too close" on 86–97% of clips (E9) |
 | H. Zero-shot VLM, prompt variants: tight wording / per-vehicle box / both (`experiments/vlm/run_vlm_v2.py`) | none | F1 0.00 / 0.75 / 0.01 | F1 0.00 | not run | answer follows the wording: all "safe" or all "too close" (E10) |
+| I. YOLO geometry + zero-shot VLM verifier (`experiments/vlm/run_verifier.py`) | none | — | — | suppress: 0.03 · 0.0 / downgrade: 0.93 · 5.3 | rejects 97% of real alarms; descriptions call stopped vehicles "moving" (E11) |
 
 **Conclusions**
 1. **The merged policy is much easier** than on-track-only: F1 0.94 vs 0.80 for the same rule. The
@@ -57,6 +58,10 @@ Methods D–G were measured on the **railwayvids** data: 2 sites, 23 recordings,
    reports a boxed vehicle as over the rails, although 36% are. The answer is set by the prompt's
    framing, not by the image. Zero-shot use for this decision is ruled out; LoRA fine-tuning and a
    verifier/description role are the remaining VLM options (E11, E12).
+9. **As a verifier of geometry alarms, the zero-shot VLM rejects almost everything** (E11): 141 of 146
+   real alarms, calling clearly stationary vehicles over the rails "moving, away from the rails". Letting it
+   suppress alarms would cut recall to 0.03; as a priority filter it has no discriminating power. Only the
+   vehicle type in its descriptions is reliable.
 
 **Not yet measured:** unknown-object (debris) detection rates (there is no labelled debris set yet),
 edge-hardware speed, more than 2 sites.
@@ -377,6 +382,37 @@ day/night) and transferred to each recording by ORB + RANSAC between median back
   - The zero-shot model has no visual signal for "on or next to the rails". Its label follows the prompt's
     default: "safe" when told to be conservative, "too close" otherwise.
   - Per-vehicle marking helps it perceive whether a vehicle is stopped, but not where that vehicle is relative to the rails.
+
+## E11. VLM as verifier and describer of geometry alarms
+- **When:** 2026-10-04, 15:15–15:36 (209 calls, ~5.9 s model time each).
+- **What:** every merged-policy alarm the YOLO geometry rule raised over the 3.8 h (E8, rebuilt identically: 209
+  alarms). For each, 6 frames across the stop (capped at 15 s) from the original recording, with the
+  vehicle that raised the alarm boxed green and labelled "1" at its detected position. The prompt says
+  the system believes vehicle 1 is stopped on or too close to the tracks, and asks to confirm or reject plus
+  give a one-sentence operator description (JSON; see `run_verifier.py`). Same model as E9/E10, zero-shot.
+- **Run:**
+  ```bash
+  python experiments/vlm/run_verifier.py
+  python experiments/vlm/analyze_verifier.py     # -> experiments/vlm/verifier_results.md
+  ```
+- **Data:** alarms matched to the v2 labels: 146 real, 20 false, 43 unlabelled; 169 known real events.
+- **Results:**
+
+| System | Alarms/h | False/h | Precision | Recall | Real alarms lost / downgraded |
+|---|---|---|---|---|---|
+| Geometry alone (E8) | 55.4 | 5.3 | 0.88 | 0.93 | 0 |
+| Geometry + VLM, veto suppresses | 1.3 | 0.0 | 1.00 | **0.03** | 141 lost |
+| Geometry + VLM, veto downgrades | 55.4 (1.3 high priority) | 5.3 | 0.88 | 0.93 | 141 downgraded (and 20 false) |
+
+  - **Confirm rate:** real alarms 5/146 (3%), false alarms 0/20, unlabelled 0/43.
+  - **Position answers for real on-track alarms:** `over_rails` 0/88, `next_to_rails` 11, `away_from_rails` 77.
+  - **`vehicle_stopped`:** true for only 26/146 real alarms, although every alarmed vehicle stood still for at least 3 s.
+  - **Inputs checked visually:** the box is correct, and the vehicle is visibly stationary over the rails.
+- **Conclusion:**
+  - Zero-shot, the VLM cannot verify these alarms. It neither notices that a vehicle's position is
+    unchanged across frames nor places it on the rails.
+  - Using its veto would destroy recall, and as a priority filter it has no discriminating power.
+  - Its descriptions identify the vehicle type correctly but misstate what the vehicle is doing.
 
 ## Datasets built
 - **2026-10-02, 11:16: `railway_crossing_stops_v1`.** 281 segments.
