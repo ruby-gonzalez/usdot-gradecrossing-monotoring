@@ -32,6 +32,7 @@ Methods D–G were measured on the **railwayvids** data: 2 sites, 23 recordings,
 | G. Zero-shot VLM, Qwen3-VL-8B (`experiments/vlm/run_vlm.py`), raw frames / zone highlighted | none | F1 0.74 / 0.92 / 0.62 · 0.75 / 0.99 / 0.60 (= the "always alarm" baseline, 0.74) | F1 0.02 / 0.00 | not run | answers "too close" on 86–97% of clips (E9) |
 | H. Zero-shot VLM, prompt variants: tight wording / per-vehicle box / both (`experiments/vlm/run_vlm_v2.py`) | none | F1 0.00 / 0.75 / 0.01 | F1 0.00 | not run | answer follows the wording: all "safe" or all "too close" (E10) |
 | I. YOLO geometry + zero-shot VLM verifier (`experiments/vlm/run_verifier.py`) | none | — | — | suppress: 0.03 · 0.0 / downgrade: 0.93 · 5.3 | rejects 97% of real alarms; descriptions call stopped vehicles "moving" (E11) |
+| J. LoRA-fine-tuned VLM, Qwen3-VL-8B on 3×2 frame grids (`experiments/vlm/lora_cv.py`) | LoRA on ~230 clips per fold | F1 0.19 / 0.11 / 0.75 (5-fold by recording); 0.48 (site split) | F1 0.16 / 0.10 | not run | collapses to one constant answer per model (E12) |
 
 **Conclusions**
 1. **The merged policy is much easier** than on-track-only: F1 0.94 vs 0.80 for the same rule. The
@@ -62,6 +63,11 @@ Methods D–G were measured on the **railwayvids** data: 2 sites, 23 recordings,
    real alarms, calling clearly stationary vehicles over the rails "moving, away from the rails". Letting it
    suppress alarms would cut recall to 0.03; as a priority filter it has no discriminating power. Only the
    vehicle type in its descriptions is reliable.
+10. **LoRA fine-tuning on our labels doesn't rescue the VLM** (E12). It was tested on recordings it never saw (5-fold) and on the unseen site.
+   - It learns label frequencies, not the scene. The training loss flattens at the class-prior level.
+   - Each model then gives a near-constant answer: "safe" on 266/290 clips (5-fold), and "on track" for every 10th clip / "safe" for every bicentennial clip (site split).
+   - 5-fold merged F1 is 0.19, against 0.94 for YOLO geometry.
+   - **Caveat:** on this Mac the 6 frames had to be tiled into one 960×360 image (320×180 per frame) to fit in memory. That's probably too little resolution to see whether a car is over a rail.
 
 **Not yet measured:** unknown-object (debris) detection rates (there is no labelled debris set yet),
 edge-hardware speed, more than 2 sites.
@@ -414,6 +420,58 @@ day/night) and transferred to each recording by ORB + RANSAC between median back
   - Using its veto would destroy recall, and as a priority filter it has no discriminating power.
   - Its descriptions identify the vehicle type correctly but misstate what the vehicle is doing.
 
+## E12. LoRA fine-tuning of the VLM, with held-out testing
+- **When:**
+  - 5-fold run 2026-10-04 16:19–21:48 (three background jobs because of the session's time limit;
+    about 45 min of training per fold);
+  - zero-shot grid baseline 21:00–21:48;
+  - site split 22:19–23:26.
+- **What:** Qwen3-VL-8B-Instruct (4-bit, MLX) with LoRA on the language model (rank 8, alpha 16, dropout 0.05,
+  learning rate 1e-4, 2 epochs, batch 1, loss on the answer only, gradient checkpointing). All settings
+  were fixed before any test result, and the same for every fold.
+  - **Input:** the E9 condition-B frames (zone highlighted), **tiled into one 3×2 grid image of 960×360**
+    (each frame 320×180). The E9 prompt says it is a grid, and the reply is just `{"label": ...}`.
+  - **Why tiles:** training with 6 separate 640×360 images, or 448×252 images, ran out of the Mac's 24 GB on
+    both the 8B and the 4B models. With the grid, peak memory was 14.8 GB.
+- **Held-out testing:**
+  - **5-fold:** split by recording (23 recordings, ~58 test clips per fold). Every clip is predicted by
+    a model that never saw its recording.
+  - **Site split:** train on one site, test on the other.
+  - **Baseline:** the same model zero-shot on the identical grids.
+- **Run:**
+  ```bash
+  python experiments/vlm/lora_cv.py --model mlx-community/Qwen3-VL-8B-Instruct-4bit --frames-variant B --split cv5 --grid
+  python experiments/vlm/lora_cv.py ... --split cv5 --grid --zero-shot
+  python experiments/vlm/lora_cv.py ... --split site --grid
+  python experiments/vlm/analyze_lora.py        # -> experiments/vlm/lora_results.md
+  ```
+- **Results** (290 clips):
+
+| System | Merged F1 | Recall | Precision | FA rate | On-track F1 | 3-class acc. | Answers safe / too_close / on_track |
+|---|---|---|---|---|---|---|---|
+| Zero-shot, same grids | 0.74 | 1.00 | 0.58 | 1.00 | 0.00 | 0.23 | 0 / 290 / 0 |
+| **LoRA, 5-fold by recording** | 0.19 | 0.11 | 0.75 | 0.05 | 0.16 | 0.43 | 266 / 0 / 24 |
+| LoRA, train on one site / test on the other | 0.48 | 0.43 | 0.53 | 0.53 | 0.40 | 0.36 | test 10th: on_track ×137; test bicentennial: safe ×153 |
+| E9 zero-shot, 6 separate frames | 0.75 | 0.99 | 0.60 | 0.93 | 0.00 | 0.26 | 9 / 281 / 0 |
+| YOLO geometry v2 (same 249 clips) | **0.94** | 0.91 | 0.96 | 0.05 | 0.80 | 0.82 | — |
+
+  - **Training loss:** about 0.3–0.5 → 0.09–0.16 in every fold, flattening within the first ~100 steps. That
+    is the level reached by learning only how often each label occurs.
+  - **LoRA vs zero-shot on the same grids (McNemar):**
+    - 3-class label: LoRA right on 125 clips the baseline gets wrong, the reverse on 67 (p < 0.001).
+    - Merged decision: LoRA right on 115, the baseline on 151 (p = 0.03).
+  - **A faint signal:** when the 5-fold model flags a clip, 75% are real alarm-class clips (base rate 58%),
+    but it flags only 24 of 290.
+- **Conclusion:**
+  - With ~230 training clips per fold and 320×180 frames, LoRA learns the label frequencies, not the
+    geometry. The fine-tuned model becomes a near-constant classifier: mostly "safe", or a single label per
+    model in the site split.
+  - It doesn't come close to the detector-plus-geometry pipeline.
+  - **What a fair second attempt would need:**
+    - full-resolution crops around the danger zone instead of downscaled grids (more GPU memory than this Mac has);
+    - more epochs or vision-tower adaptation;
+    - and probably more labelled clips.
+
 ## Datasets built
 - **2026-10-02, 11:16: `railway_crossing_stops_v1`.** 281 segments.
   - Run: `python experiments/railwayvids/dataset/derive_labels.py && python experiments/railwayvids/dataset/build_dataset.py`.
@@ -426,8 +484,9 @@ day/night) and transferred to each recording by ORB + RANSAC between median back
    - ground contact from instance masks (YOLO11-seg) instead of box quarters;
    - "too close" in metres via a ground-plane homography.
 2. **Unknown objects:** stage or composite debris on the tracks to measure the parallel V-JEPA / occupancy path.
-3. **Video-language models:** zero-shot failed with every prompt (E9, E10). Next: a verifier/description role
-   on geometry alarms (E11) and LoRA fine-tuning with recording-grouped cross-validation (E12).
+3. **Video-language models:** zero-shot (E9–E11) and LoRA on 320×180 grids (E12) all failed. A remaining
+   test is LoRA on full-resolution crops around the danger zone, on a GPU with more memory (e.g. the lab
+   machine). Expect gains only with more labelled data.
 4. **Data:**
    - label the 59 `near_unspecified` segments;
    - add a third site;

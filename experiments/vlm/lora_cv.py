@@ -31,13 +31,19 @@ FRAMES = ROOT / "data" / "vlm_runs" / "Qwen3-VL-8B-Instruct-4bit" / "frames"
 REPLY = 'Reply with JSON only, no other text:\n{"label": "on_track" | "too_close" | "safe"}'
 
 
-def question(variant: str, times: list[float]) -> str:
+GRID_INTRO = ("You are monitoring a fixed traffic camera at a railway grade crossing, where a road crosses railway "
+              "tracks. You are given ONE image that tiles {n} frames from one video segment in a 3x2 grid, in time "
+              "order left-to-right then top-to-bottom, spanning {span:.0f} seconds (frame times: {times}).")
+
+
+def question(variant: str, times: list[float], grid: bool = False) -> str:
     task = TASK.split("Reply with JSON only")[0].rstrip() + "\n" + REPLY
-    head = INTRO.format(n=len(times), span=times[-1] - times[0], times=", ".join(f"{t:.1f}s" for t in times))
+    head = (GRID_INTRO if grid else INTRO).format(n=len(times), span=times[-1] - times[0],
+                                                  times=", ".join(f"{t:.1f}s" for t in times))
     return f"{head}\n{ROI_NOTE}\n\n{task}" if variant == "B" else f"{head}\n\n{task}"
 
 
-def examples(variant: str) -> list[dict]:
+def examples(variant: str, grid: bool = False) -> list[dict]:
     e9 = {}
     for line in (FRAMES.parent / "results.jsonl").read_text().splitlines():
         r = json.loads(line)
@@ -51,7 +57,7 @@ def examples(variant: str) -> list[dict]:
         out.append({"segment_id": row["segment_id"], "recording": row["recording"], "site": row["site"],
                     "label": SCORED[row["sublabel"]],
                     "images": [str(FRAMES / variant / row["segment_id"] / f"{k}.jpg") for k in range(len(times))],
-                    "question": question(variant, times)})
+                    "question": question(variant, times, grid)})
     return out
 
 
@@ -78,10 +84,41 @@ def main() -> int:
     ap.add_argument("--iters", type=int, help="override epochs (smoke tests)")
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--rank", type=int, default=8)
+    ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--resize", nargs=2, type=int, help="train/test image size W H (memory)")
+    ap.add_argument("--grid", action="store_true", help="tile the 6 frames into one 3x2 grid image (960x360)")
+    ap.add_argument("--zero-shot", action="store_true", help="no training: predict each test fold with the base model")
     args = ap.parse_args()
 
-    ex = examples(args.frames_variant)
-    base = ROOT / "data" / "lora" / f"{args.frames_variant}_{args.split}"
+    ex = examples(args.frames_variant, args.grid)
+    if args.grid:                                     # one 960x360 image per clip (vision memory)
+        import cv2
+        import numpy as np
+        gdir = ROOT / "data" / "lora" / "grids"
+        for e in ex:
+            q = gdir / args.frames_variant / f"{e['segment_id']}.jpg"
+            if not q.exists():
+                q.parent.mkdir(parents=True, exist_ok=True)
+                tiles = [cv2.resize(cv2.imread(p), (320, 180), interpolation=cv2.INTER_AREA) for p in e["images"]]
+                while len(tiles) < 6:
+                    tiles.append(np.zeros_like(tiles[0]))
+                cv2.imwrite(str(q), np.vstack([np.hstack(tiles[:3]), np.hstack(tiles[3:6])]), [cv2.IMWRITE_JPEG_QUALITY, 92])
+            e["images"] = [str(q)]
+    if args.resize:                                   # smaller copies of the E9 frames (GPU memory)
+        import cv2
+        rdir = ROOT / "data" / "lora" / f"frames_{args.resize[0]}x{args.resize[1]}"
+        for e in ex:
+            new = []
+            for p in e["images"]:
+                q = rdir / Path(p).relative_to(FRAMES)
+                if not q.exists():
+                    q.parent.mkdir(parents=True, exist_ok=True)
+                    cv2.imwrite(str(q), cv2.resize(cv2.imread(p), tuple(args.resize), interpolation=cv2.INTER_AREA),
+                                [cv2.IMWRITE_JPEG_QUALITY, 92])
+                new.append(str(q))
+            e["images"] = new
+    tag = args.model.split("/")[-1].replace("-Instruct-4bit", "") + (f"_{args.resize[0]}x{args.resize[1]}" if args.resize else "") + ("_grid" if args.grid else "")
+    base = ROOT / "data" / "lora" / tag / f"{args.frames_variant}_{args.split}"
     all_folds = folds(ex, args.split)
     (base).mkdir(parents=True, exist_ok=True)
     (base / "folds.json").write_text(json.dumps({n: sorted(g) for n, g in all_folds}, indent=1))
@@ -97,8 +134,11 @@ def main() -> int:
                 f.write(json.dumps({"images": e["images"], "question": e["question"],
                                     "answer": json.dumps({"label": e["label"]})}) + "\n")
         adapters = fdir / "adapters"
+        if args.zero_shot:
+            predict(fdir, None, test, args.model, out_name="predictions_zeroshot.jsonl")
+            continue
         if not (adapters / "adapters.safetensors").exists():
-            cmd = [sys.executable, "-m", "mlx_vlm.lora", "--model-path", MODEL, "--dataset", str(fdir / "train"),
+            cmd = [sys.executable, "-m", "mlx_vlm.lora", "--model-path", args.model, "--dataset", str(fdir / "train"),
                    "--split", "train", "--batch-size", "1", "--learning-rate", str(args.lr),
                    "--lora-rank", str(args.rank), "--lora-alpha", str(2 * args.rank), "--lora-dropout", "0.05",
                    "--grad-checkpoint", "--train-on-completions", "--steps-per-report", "20",
@@ -109,17 +149,18 @@ def main() -> int:
             with open(fdir / "train.log", "w") as log:
                 subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
             print(f"[{name}] trained in {time.perf_counter() - tic:.0f} s", flush=True)
-        predict(fdir, adapters, test)
+        predict(fdir, adapters, test, args.model, args.resize)
     return 0
 
 
-def predict(fdir: Path, adapters: Path, test: list[dict]) -> None:
+def predict(fdir: Path, adapters: Path | None, test: list[dict], model_name: str = MODEL, resize=None,
+            out_name: str = "predictions.jsonl") -> None:
     from mlx_vlm import generate, load
     from mlx_vlm.prompt_utils import apply_chat_template
     import re
-    out = fdir / "predictions.jsonl"
+    out = fdir / out_name
     done = {json.loads(l)["segment_id"] for l in out.read_text().splitlines()} if out.exists() else set()
-    model, processor = load(MODEL, adapter_path=str(adapters))
+    model, processor = load(model_name, adapter_path=str(adapters) if adapters else None)
     with open(out, "a") as f:
         for e in test:
             if e["segment_id"] in done:
@@ -131,7 +172,7 @@ def predict(fdir: Path, adapters: Path, test: list[dict]) -> None:
             lab = m.group(1) if m and m.group(1) in ("on_track", "too_close", "safe") else None
             f.write(json.dumps({"segment_id": e["segment_id"], "recording": e["recording"], "site": e["site"],
                                 "truth": e["label"], "label": lab, "raw": raw}) + "\n")
-    print(f"[{fdir.name}] predicted {len(test)} test clips", flush=True)
+    print(f"[{fdir.name}] {out_name}: {len(test)} test clips", flush=True)
 
 
 if __name__ == "__main__":
