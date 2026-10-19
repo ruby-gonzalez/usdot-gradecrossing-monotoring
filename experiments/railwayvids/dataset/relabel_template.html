@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relabel v3</title>
+<style>
+  :root {
+    --bg: #f6f6f3; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e2e2dc;
+    --accent: #2f6fdb; --on: #c0392b; --close: #b7791f; --safe: #1f8a4c; --other: #7a4fb8;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --card: #20201f; --ink: #ecece8; --muted: #a2a29c; --line: #34342f;
+            --accent: #6f9cf0; --on: #e06b5d; --close: #d9a441; --safe: #4cb87a; --other: #a585d6; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+           padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  .progress { flex: 1 1 200px; min-width: 160px; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  select, button, input[type=text] { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line);
+           border-radius: 6px; padding: 5px 9px; }
+  button { cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  main { max-width: 1240px; margin: 0 auto; padding: 14px 16px 80px; }
+  .intro { color: var(--muted); margin: 0 0 14px; max-width: 900px; }
+  kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
+        padding: 0 5px; background: var(--card); color: var(--ink); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0 0 16px; scroll-margin-top: 80px; }
+  .card.current { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .card.done { opacity: .78; }
+  .top { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 8px; }
+  .id { font-weight: 650; font-size: 15px; }
+  .meta { color: var(--muted); }
+  .badge { font-size: 12px; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); color: var(--muted); }
+  .badge.conflict { border-color: var(--on); color: var(--on); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid.single { grid-template-columns: 1fr; max-width: 640px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .pane h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .pane img, .pane video { width: 100%; border-radius: 6px; display: block; background: #000; }
+  .pane video { margin-top: 6px; display: none; max-height: 420px; }
+  .pane .twinlab { margin-top: 4px; font-size: 13px; }
+  .labels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  @media (max-width: 760px) { .labels { grid-template-columns: 1fr; } }
+  .lab { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .lab .who { font-size: 12px; color: var(--muted); }
+  .lab .val { font-weight: 650; }
+  .lab .n { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .c-on { color: var(--on); } .c-close { color: var(--close); } .c-safe { color: var(--safe); } .c-other { color: var(--other); }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .choice { border-width: 2px; }
+  .choice.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+  .note { flex: 1 1 260px; min-width: 0; }
+  .decided { margin-top: 6px; font-size: 13px; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+           padding: 8px 14px; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: .92; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Relabel v3: previous label vs Ruby</h1>
+  <div class="progress"><span id="prog"></span><div class="bar"><div id="barfill"></div></div></div>
+  <select id="filter">
+    <option value="all">All items</option>
+    <option value="conflict">Conflicts only</option>
+    <option value="ruby">Other Ruby relabels</option>
+    <option value="todo">Not decided yet</option>
+  </select>
+  <button class="primary" id="save">Save decisions (JSON)</button>
+</header>
+<main>
+  <p class="intro">
+    Each item shows the clip's <b>previous label</b> (v2, original reviewer) and <b>Ruby's label</b>. Pick the correct one.
+    <b>Conflicts</b> come first: the clip is labelled safe, the detector alarms on it (red box), and a vehicle in almost the
+    same place is labelled on the tracks / too close in another clip (its "twin", green box, on the right).
+    Zones: red = rail zone, blue = too-close areas.<br>
+    Keys: <kbd>J</kbd>/<kbd>K</kbd> next / previous, <kbd>P</kbd> keep previous, <kbd>R</kbd> take Ruby's,
+    <kbd>1</kbd>–<kbd>9</kbd> pick a label, <kbd>Space</kbd> play the clip, <kbd>T</kbd> play the twin, <kbd>N</kbd> write a note.
+    Decisions are kept in this browser; press <b>Save decisions</b> when done (you can stop and continue later).
+  </p>
+  <div id="list"></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const ITEMS = __ITEMS__;
+const SUBTEXT = __SUBTEXT__;
+const CHOICES = [
+  ["1", "stop", "on_track_full"], ["2", "stop", "on_track_partial"], ["3", "near", "near_foul_zone"],
+  ["4", "near", "near_exit_side"], ["5", "near", "near_behind_stop_line"], ["6", "moving", "moving_cross_road"],
+  ["7", "moving", "moving_normal"], ["8", "debris", "debris_on_track"], ["9", "unsure", "unsure"]];
+const KEY = "relabel-v3-decisions";
+let dec = {};
+try { dec = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { dec = {}; }
+let cur = 0;
+const ON = ["on_track_full", "on_track_partial", "on_track_slow_long"], CLOSE = ["near_foul_zone", "near_exit_side"],
+      SAFE = ["near_behind_stop_line", "moving_normal", "moving_slow_or_brief_stop", "moving_cross_road"];
+const tone = s => ON.includes(s) ? "c-on" : CLOSE.includes(s) ? "c-close" : SAFE.includes(s) ? "c-safe" : "c-other";
+const txt = s => SUBTEXT[s] || s;
+const esc = s => (s || "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+
+function store() { try { localStorage.setItem(KEY, JSON.stringify(dec)); } catch (e) {} }
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1300); }
+
+function labBox(title, l) {
+  if (!l) return `<div class="lab"><div class="who">${title}</div><div class="val meta">—</div></div>`;
+  return `<div class="lab"><div class="who">${title}</div><div class="val ${tone(l.sublabel)}">${esc(txt(l.sublabel))}
+    <span class="meta">(${esc(l.label)} / ${esc(l.sublabel)})</span></div>${l.note ? `<div class="n">“${esc(l.note)}”</div>` : `<div class="n">no note</div>`}</div>`;
+}
+
+function render() {
+  const f = document.getElementById("filter").value;
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  ITEMS.forEach((x, i) => {
+    if (f === "conflict" && x.group !== "conflict") return;
+    if (f === "ruby" && x.group !== "ruby") return;
+    if (f === "todo" && dec[x.id]) return;
+    const d = dec[x.id];
+    const el = document.createElement("div");
+    el.className = "card" + (d ? " done" : "");
+    el.id = "c" + i; el.dataset.i = i;
+    const tw = x.twin ? `<div class="pane"><h3>Twin: ${esc(x.twin.id)} (box overlap ${x.twin.iou})${x.twin.same_rec ? ' · same recording, likely the same vehicle' : ''}</h3>
+        <img src="${x.twin.img}" loading="lazy" alt="twin">
+        <video src="${x.twin.clip}" controls muted preload="none"></video>
+        <div class="twinlab">Labelled <b class="${tone(x.twin.sublabel)}">${esc(txt(x.twin.sublabel))}</b> by ${esc(x.twin.who)}${x.twin.note ? `: <span class="meta">“${esc(x.twin.note)}”</span>` : ""}
+        <button class="playtwin" style="margin-left:6px">Play twin</button></div></div>` : "";
+    el.innerHTML = `
+      <div class="top"><span class="id">${i + 1}. ${esc(x.id)}</span>
+        <span class="badge ${x.group === "conflict" ? "conflict" : ""}">${x.group === "conflict" ? "conflict" : "Ruby relabel"}</span>
+        <span class="meta">${esc(x.recording)} · ${esc(x.lighting)} · ${fmt(x.start)}–${fmt(x.end)} · ${esc(x.alarm)}</span></div>
+      <div class="grid ${x.twin ? "" : "single"}">
+        <div class="pane"><h3>This clip</h3><img src="${x.img}" loading="lazy" alt="frame">
+          <video src="${x.clip}" controls muted preload="none"></video>
+          <div class="row" style="margin-top:4px"><button class="play">Play clip</button></div></div>
+        ${tw}
+      </div>
+      <div class="labels">${labBox("Previous label (v2, original reviewer)", x.prev)}${labBox("Ruby's label", x.ruby)}</div>
+      <div class="row">
+        <button class="choice" data-c="prev" ${x.prev ? "" : "disabled"}><kbd>P</kbd> Keep previous</button>
+        <button class="choice" data-c="ruby" ${x.ruby ? "" : "disabled"}><kbd>R</kbd> Ruby's</button>
+        ${CHOICES.map(([k, l, s]) => `<button class="choice" data-c="${s}"><kbd>${k}</kbd> ${esc(txt(s))}</button>`).join("")}
+      </div>
+      <div class="row"><input type="text" class="note" placeholder="Note (optional)" value="${esc(d && d.note)}"></div>
+      <div class="decided">${d ? `Decided: <b class="${tone(d.sublabel)}">${esc(txt(d.sublabel))}</b> <span class="meta">(${esc(d.choice)})</span>` : '<span class="meta">Not decided yet</span>'}</div>`;
+    el.querySelectorAll(".choice").forEach(b => {
+      if (d && b.dataset.c === d.choice) b.classList.add("sel");
+      b.onclick = () => { cur = i; choose(i, b.dataset.c); };
+    });
+    el.querySelector(".play").onclick = () => { cur = i; play(el, false); };
+    const pt = el.querySelector(".playtwin"); if (pt) pt.onclick = () => { cur = i; play(el, true); };
+    el.querySelector(".note").onchange = e => { if (dec[x.id]) { dec[x.id].note = e.target.value; store(); } else { pendingNote[x.id] = e.target.value; } };
+    el.onclick = () => { cur = i; mark(); };
+    list.appendChild(el);
+  });
+  mark(); prog();
+}
+const pendingNote = {};
+
+function choose(i, c) {
+  const x = ITEMS[i];
+  let label, sublabel;
+  if (c === "prev") { if (!x.prev) return; label = x.prev.label; sublabel = x.prev.sublabel; }
+  else if (c === "ruby") { if (!x.ruby) return; label = x.ruby.label; sublabel = x.ruby.sublabel; }
+  else { const ch = CHOICES.find(q => q[2] === c); label = ch[1]; sublabel = ch[2]; }
+  const card = document.getElementById("c" + i);
+  const note = card ? card.querySelector(".note").value : (pendingNote[x.id] || "");
+  dec[x.id] = {id: x.id, choice: c, label, sublabel, note, group: x.group,
+               prev: x.prev ? x.prev.sublabel : null, ruby: x.ruby ? x.ruby.sublabel : null};
+  store();
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+  next();
+}
+
+function cards() { return [...document.querySelectorAll(".card")]; }
+function mark() {
+  cards().forEach(c => c.classList.toggle("current", +c.dataset.i === cur));
+}
+function go(el) { if (!el) return; cur = +el.dataset.i; mark(); el.scrollIntoView({behavior: "smooth", block: "start"}); }
+function next() { const cs = cards(); const k = cs.findIndex(c => +c.dataset.i === cur); go(cs[Math.min(cs.length - 1, k + 1)]); }
+function prev() { const cs = cards(); const k = cs.findIndex(c => +c.dataset.i === cur); go(cs[Math.max(0, k - 1)]); }
+function play(el, twin) {
+  const vids = el.querySelectorAll("video");
+  const v = twin ? vids[1] : vids[0];
+  if (!v) return;
+  vids.forEach(o => { if (o !== v) { o.pause(); } });
+  v.style.display = "block";
+  if (v.paused) { v.play().catch(() => toast("Could not play: keep this page inside the data folder")); } else { v.pause(); }
+}
+function prog() {
+  const n = ITEMS.length, d = ITEMS.filter(x => dec[x.id]).length;
+  const nc = ITEMS.filter(x => x.group === "conflict").length, dc = ITEMS.filter(x => x.group === "conflict" && dec[x.id]).length;
+  document.getElementById("prog").textContent = `${d} / ${n} decided (conflicts ${dc} / ${nc})`;
+  document.getElementById("barfill").style.width = (100 * d / n) + "%";
+}
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") { if (e.key === "Escape" || e.key === "Enter") e.target.blur(); return; }
+  const el = document.getElementById("c" + cur);
+  const k = e.key.toLowerCase();
+  if (k === "j") next();
+  else if (k === "k") prev();
+  else if (k === "p") choose(cur, "prev");
+  else if (k === "r") choose(cur, "ruby");
+  else if (/^[1-9]$/.test(k)) choose(cur, CHOICES[+k - 1][2]);
+  else if (k === " " && el) { e.preventDefault(); play(el, false); }
+  else if (k === "t" && el) play(el, true);
+  else if (k === "n" && el) { e.preventDefault(); el.querySelector(".note").focus(); }
+});
+document.getElementById("filter").onchange = render;
+document.getElementById("save").onclick = () => {
+  const out = {page: "relabel-v3", saved: new Date().toISOString(), n_items: ITEMS.length, decisions: Object.values(dec)};
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type: "application/json"}));
+  a.download = "relabel_v3_decisions.json"; a.click();
+  toast(`Saved ${out.decisions.length} decisions`);
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw crossing zones</title>
+<style>
+  :root { --bg:#f5f6f8; --panel:#fff; --ink:#1f2933; --muted:#616e7c; --accent:#1d5c96; --line:#d5dbe1; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 -apple-system, "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--line); display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  h1 { font-size:16px; margin:0 12px 0 0; }
+  button, select { font:inherit; padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:12px; padding:12px 16px; }
+  #wrap { position:relative; background:#000; border-radius:6px; overflow:hidden; }
+  canvas { display:block; width:100%; height:auto; cursor:crosshair; }
+  aside { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px; overflow:auto; max-height:calc(100vh - 90px); }
+  aside h2 { font-size:14px; margin:12px 0 6px; }
+  aside p, aside li { color:var(--muted); margin:4px 0; }
+  .layers button { display:block; width:100%; text-align:left; margin:4px 0; }
+  .sw { display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; }
+  #status { color:var(--muted); font-size:12px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } aside { max-height:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Draw crossing zones</h1>
+  <span>Camera:</span><span id="setups" class="row"></span>
+  <span>Picture:</span><select id="imgsel"></select>
+  <button id="dl" class="on">Save JSON</button>
+  <span id="status"></span>
+</header>
+<main>
+  <div id="wrap"><canvas id="cv" width="1280" height="720"></canvas></div>
+  <aside>
+    <h2>What to draw (for each of the 4 cameras)</h2>
+    <ol>
+      <li><b>Rail zone</b>: the area where a vehicle is <i>on the tracks</i>. Cover all rails, from the outer edge of one
+        outer rail to the outer edge of the other, across the <b>whole width of the road vehicles drive on</b>, all lanes,
+        including the far lane. Not beyond the road (no need to cover ballast or grass).</li>
+      <li><b>Too-close areas</b> (one per road approach to the crossing): the road strip where a stopped vehicle counts as
+        <i>too close</i>: from the rail zone back to the stop line (or where cars should wait), on the lanes that drive
+        <b>towards</b> the tracks. Leave out cross roads, parallel roads, parking and the far side where cars wait legally.</li>
+    </ol>
+    <p>The dashed yellow line is the current zone, for reference. Switch pictures (top) to see where vehicles actually stop.</p>
+    <h2>Layer</h2>
+    <div class="layers" id="layers"></div>
+    <h2>Edit</h2>
+    <p>Click: add a corner. Drag a corner: move it. Shift-click a corner: delete it.</p>
+    <div class="row">
+      <button id="undo">Undo last corner</button>
+      <button id="clear">Clear layer</button>
+    </div>
+    <div class="row"><button id="copy">Copy this camera's shapes to…</button><select id="copyto"></select></div>
+    <h2>When done</h2>
+    <p>Press <b>Save JSON</b> and put the file (<code>zones_v2_drawn.json</code>) in
+      <code>occupancy-monitor/data/zones_v2/</code>, or just tell Claude where it is. Your drawing is also kept in this
+      browser if you close the page.</p>
+    <p id="summary"></p>
+  </aside>
+</main>
+<script>
+const DATA = __DATA__;
+const LAYERS = [["rail", "Rail zone", "#ff3b30"], ["approach1", "Too-close area 1", "#ff9500"],
+                ["approach2", "Too-close area 2", "#34c759"], ["approach3", "Too-close area 3 (if needed)", "#0a84ff"]];
+const KEY = "zones_v2_drawing";
+let draw = {};
+try { draw = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { draw = {}; }
+for (const s in DATA) { draw[s] = draw[s] || {}; for (const [k] of LAYERS) draw[s][k] = draw[s][k] || []; }
+let setup = Object.keys(DATA)[0], layer = "rail", imgIdx = 0, dragging = null;
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d"), img = new Image();
+img.onload = render;
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(draw)); } catch (e) {} summary(); }
+function pt(e) { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * 1280 / r.width), Math.round((e.clientY - r.top) * 720 / r.height)]; }
+function near(p) { const pts = draw[setup][layer]; for (let i = 0; i < pts.length; i++) if (Math.hypot(pts[i][0] - p[0], pts[i][1] - p[1]) < 14) return i; return -1; }
+
+function render() {
+  ctx.drawImage(img, 0, 0, 1280, 720);
+  ctx.setLineDash([10, 6]); ctx.strokeStyle = "#ffd60a"; ctx.lineWidth = 2; poly(DATA[setup].old_zone, false); ctx.setLineDash([]);
+  for (const [k, , col] of LAYERS) {
+    const pts = draw[setup][k]; if (!pts.length) continue;
+    ctx.fillStyle = col + (k === layer ? "55" : "30"); ctx.strokeStyle = col; ctx.lineWidth = k === layer ? 3 : 2;
+    poly(pts, true);
+    if (k === layer) for (const [x, y] of pts) { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); ctx.strokeStyle = col; ctx.stroke(); }
+  }
+}
+function poly(pts, fill) {
+  if (!pts.length) return; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (const p of pts.slice(1)) ctx.lineTo(p[0], p[1]); ctx.closePath(); if (fill && pts.length > 2) ctx.fill(); ctx.stroke();
+}
+function summary() {
+  const lines = Object.keys(DATA).map(s => s + ": " + LAYERS.map(([k, n]) => draw[s][k].length ? n.split(" (")[0] + " (" + draw[s][k].length + ")" : null).filter(Boolean).join(", "));
+  document.getElementById("summary").innerHTML = "<b>Drawn so far</b><br>" + lines.join("<br>");
+}
+function build() {
+  const S = document.getElementById("setups"); S.innerHTML = "";
+  for (const s in DATA) { const b = document.createElement("button"); b.textContent = s; b.className = s === setup ? "on" : ""; b.onclick = () => { setup = s; imgIdx = 0; build(); }; S.appendChild(b); }
+  const I = document.getElementById("imgsel"); I.innerHTML = "";
+  DATA[setup].images.forEach(([lab], i) => { const o = document.createElement("option"); o.value = i; o.textContent = lab; I.appendChild(o); });
+  I.value = imgIdx; I.onchange = () => { imgIdx = +I.value; img.src = DATA[setup].images[imgIdx][1]; };
+  const L = document.getElementById("layers"); L.innerHTML = "";
+  for (const [k, n, col] of LAYERS) { const b = document.createElement("button"); b.innerHTML = `<span class="sw" style="background:${col}"></span>${n}`; b.className = k === layer ? "on" : ""; b.onclick = () => { layer = k; build(); }; L.appendChild(b); }
+  const C = document.getElementById("copyto"); C.innerHTML = "";
+  for (const s in DATA) if (s !== setup) { const o = document.createElement("option"); o.value = s; o.textContent = s; C.appendChild(o); }
+  document.getElementById("status").textContent = DATA[setup].recording;
+  img.src = DATA[setup].images[imgIdx][1]; summary();
+}
+cv.addEventListener("mousedown", e => {
+  const p = pt(e), i = near(p);
+  if (i >= 0 && e.shiftKey) { draw[setup][layer].splice(i, 1); save(); render(); return; }
+  if (i >= 0) { dragging = i; return; }
+  draw[setup][layer].push(p); save(); render();
+});
+cv.addEventListener("mousemove", e => { if (dragging === null) return; draw[setup][layer][dragging] = pt(e); render(); });
+window.addEventListener("mouseup", () => { if (dragging !== null) { dragging = null; save(); } });
+document.getElementById("undo").onclick = () => { draw[setup][layer].pop(); save(); render(); };
+document.getElementById("clear").onclick = () => { if (confirm("Clear this layer?")) { draw[setup][layer] = []; save(); render(); } };
+document.getElementById("copy").onclick = () => { const to = document.getElementById("copyto").value; draw[to] = JSON.parse(JSON.stringify(draw[setup])); save(); };
+document.getElementById("dl").onclick = () => {
+  const out = {}; for (const s in DATA) out[s] = { anchor: DATA[s].recording, size: [1280, 720], ...draw[s] };
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
+  a.download = "zones_v2_drawn.json"; a.click();
+};
+build();
+</script>
+</body>
+</html>
