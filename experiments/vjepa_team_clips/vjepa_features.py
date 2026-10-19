@@ -8,7 +8,7 @@ For each window we keep:
 
 Frames are resized to 256x256 without cropping (the zones span the full width).
 
-    .venv-vjepa/bin/python experiments/vjepa_features.py
+    .venv-vjepa/bin/python experiments/vjepa_team_clips/vjepa_features.py
 """
 
 from __future__ import annotations
@@ -22,10 +22,10 @@ import numpy as np
 import torch
 from transformers import AutoModel
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 CLIPS = ROOT / "data" / "clips"
 ZONES = ROOT / "occupancy_monitor" / "zones"
-OUT = ROOT / "experiments" / "vjepa_features.npz"
+OUT = ROOT / "experiments" / "vjepa_team_clips" / "vjepa_features.npz"
 
 MODEL = "facebook/vjepa2-vitl-fpc64-256"
 FRAMES, STEP, HOP_S, SIZE, GRID = 16, 4, 1.0, 256, 16   # 16 frames x every 4th = ~2.1 s at 30 fps

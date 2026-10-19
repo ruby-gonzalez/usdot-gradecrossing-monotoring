@@ -14,7 +14,7 @@ Checks:
   2. 2-D maps (PCA, t-SNE) coloured by label.
   3. per-clip "distance from this camera's normal" over time (anomaly-style).
 
-    .venv-vjepa/bin/python experiments/vjepa_analysis.py
+    .venv-vjepa/bin/python experiments/vjepa_team_clips/vjepa_analysis.py
 """
 
 from __future__ import annotations
