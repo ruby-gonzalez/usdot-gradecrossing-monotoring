@@ -1,6 +1,6 @@
 # Grade-crossing obstruction detection: experiments and results
 
-**Author:** Sergei Chuprov · **Period:** 2026-09-30 to 2026-10-04 · all times are local (CDT)
+**Author:** Sergei Chuprov · **Period:** 2026-09-30 to 2026-10-19 · all times are local (CDT)
 
 **Task:** alarm when a vehicle **stops on the railway tracks** (or, under the merged policy, **stops
 too close to them**) for more than 3 s, and when any other object (including unknown classes)
@@ -9,7 +9,8 @@ obstructs the tracks, from fixed-camera video, ideally in real time.
 **Start here**
 - **Runnable pipelines:** [`pipelines/README.md`](pipelines/README.md): YOLO only, V-JEPA only,
   V-JEPA + YOLO, occupancy monitor.
-- **Labelled dataset:** `railway_crossing_stops_v2` (355 clips, on the project Google Drive). Its README describes every file.
+- **Where every experiment is and how to run it:** [`experiments/README.md`](experiments/README.md) (E1–E31).
+- **Labelled dataset:** `railway_crossing_stops_v4` (557 clips; earlier v2 / v3 kept), on the project Google Drive. Its README describes every file.
 - **Research notes:** [`docs/research_grade_crossing_detection.md`](docs/research_grade_crossing_detection.md),
   [`docs/research_video_sensemaking.md`](docs/research_video_sensemaking.md).
 
@@ -148,14 +149,14 @@ day/night) and transferred to each recording by ORB + RANSAC between median back
 
 ## E3. V-JEPA 2 features on the team clips (separability check)
 - **When:** 2026-09-30, 13:00–13:15.
-- **Run:** `python experiments/vjepa_features.py && python experiments/vjepa_analysis.py`.
+- **Run:** `python experiments/vjepa_team_clips/vjepa_features.py && python experiments/vjepa_team_clips/vjepa_analysis.py`.
 - **Data:** team clips, 460 two-second windows (16 frames each, 1 s hop), labelled normal / gates down / train / stopped.
 - **Results:** leave-one-clip-out 5-NN balanced accuracy 0.45–0.52 (chance 0.25).
   - Train recall 0.93–0.98.
   - Stopped-vehicle recall 0–0.04, but that class couldn't really be tested (one usable clip).
   - Features cluster by camera first.
   - Zone-averaged features dilute small objects.
-  - Details: `experiments/VJEPA_FINDINGS.md`.
+  - Details: `experiments/vjepa_team_clips/VJEPA_FINDINGS.md`.
 - **Conclusion:** promising for scene-wide events; it needs per-camera normalisation and data with stops.
 
 ## E4. railwayvids clip test: V-JEPA persistence vs pixel baseline vs occupancy monitor
@@ -472,25 +473,107 @@ day/night) and transferred to each recording by ORB + RANSAC between median back
     - more epochs or vision-tower adaptation;
     - and probably more labelled clips.
 
+## Later experiments (E13–E31, 2026-10-06 to 2026-10-19)
+
+Short entries. Each script's docstring gives its exact settings; the full write-up with figures is the extended report
+(not in git). Track 1 = a vehicle stopped on / too close to the tracks; Track 2 = anything in the crossing area for
+>= 3 s (gaps <= 2 s count). From E28 on, Track 1 is scored on datasets v3 / v4.
+
+### E13. Gael's pipeline (SuBSENSE + blobs + DeepSORT), 2026-10-06
+- **Run:** `experiments/gael_eval/run_gael.py --recording R` (real bgslibrary, see `BUILD_BGSLIBRARY.md`), then `analyze_gael.py`.
+- **Data:** 13 of 23 recordings (2.1 h), 186 labelled clips (v2).
+- **Results:** merged recall 0.28 (22/79) vs YOLO geometry 0.94. 57 misses: blob too big 29, too small 13, not foreground 15.
+- **Conclusion:** the 3,800–10,000 px blob window loses most stops; it did alarm on the cardboard box (c076).
+
+### E14. Simpler "something changed" detectors in V-JEPA's place, 2026-10-06
+- **Run:** `experiments/anomaly/extract.py`, `deep.py`, `evaluate.py`.
+- **Results:** ResNet-18 AUC 0.88 vs V-JEPA 0.69. As the gate in front of YOLO, at recall 0.84: 0.5 vs 1.3 false alarms/h.
+
+### E15–E19. Error audit and geometry fixes, 2026-10-06
+- **Run:** `experiments/railwayvids/geometry/error_audit.py`, `fix1_footprint.py`, `fix2_zones.py` (with
+  `zone_tool/`), `fix3_still.py`, `fix12_combo.py`.
+- **Results:**
+  - YOLO caused only 5 of 57 E8 errors.
+  - Fix 1 (masks / cut-off-box rule) and fix 2 (redrawn rail zone + too-close areas) together: on-track recall
+    0.75 -> 0.84 at 2.7 false alarms/h (in-sample).
+  - Fix 3 (stricter standing-still test) was rejected: it misses cars creeping onto the rails.
+
+### E20. David's first pipeline, 4 alarm-hold rules, 2026-10-07
+- **Run:** `experiments/david_v1/run_david.py`, `score_excerpts.py`.
+- **Data:** 4 excerpts (15 min); COCO YOLO11n, since his fine-tuned weights are not in the repo.
+- **Results:** his latch catches 17/17 but alarms on 5/6 safe clips. No rule beat YOLO geometry (15/17, 0/6).
+
+### E21–E23. VLM: richer inputs, descriptions, debris, 2026-10-07/08
+- **Run:** `experiments/vlm/run_vlm_v3.py` / `analyze_vlm_v3.py`, `run_vlm_describe.py`, `run_vlm_debris.py`.
+- **Results:**
+  - Best F1 0.79, with our own measurements in the prompt (the measurements alone score 0.88).
+  - Danger scores don't separate the classes.
+  - Debris is named correctly when the VLM is pointed at it (change-detector boxes or the empty view: 5/5, none made up
+    on 5 clean frames).
+  - Weather and time of day are reliable.
+
+### E24–E27. Track 2: crossing occupied, 2026-10-08
+- **Run:** `experiments/occupancy/make_gt_page.py`, `eval_occupancy.py`, `seg_models.py`, `auto_gt.py`,
+  `make_review_page.py`, `eval_full.py`.
+- **Data:** 600 seconds labelled by hand; 11 segmentation models compared; automatic truth for all 13,565 s (YOLO11s-seg
+  and SegFormer-ADE20k agree; 581 seconds reviewed by hand, error 1.7% in a 299-second audit).
+- **Results:** YOLO box bottoms in the area cover 97% of the alert time at 0.7 false min/h; night 87%.
+
+### E28. Dataset v3, 2026-10-08/09
+- **Run:** `experiments/railwayvids/dataset/build_v3.py`, `make_relabel_page.py`, `geometry/score_v3.py`.
+- **What changed:** second reviewer (R. Gonzalez) plus adjudication of 83 clips; written "too close" rule; 519 segments.
+- **Result:** E8 merged at 0.91 recall, 2.1 false alarms/h (12.5/h before adjudication).
+
+### E29–E30. V-JEPA with a labelled normal view; gate; discovery; dataset v4, 2026-10-09 / 15
+- **Run:** `experiments/vjepa_normal/extract.py`, `analyze.py`, `scores.py`, `gate_discover.py`; then
+  `railwayvids/dataset/build_v4.py`.
+- **Results:**
+  - Danger vs normal traffic: AUC 0.67 -> 0.87 (clear + traffic bank); a classifier gets 0.96 (danger vs safe).
+  - As a gate: false alarms 2.1 -> 0–1 per hour, but recall falls 0.90 -> 0.84–0.86.
+  - Discovery: 38 new moments, 27 of them real (7 with no YOLO alarm). This makes v4 (557 segments).
+
+### Tier 1 (`experiments/v4_checks/`, 2026-10-15)
+- **Held-out settings:** merged 0.90–0.91 at 2.1/h, which holds. On-track: 0.80 in-sample but 0.73–0.76 held out.
+- **Re-scored on v4:** Gael 0.28 (29 false/h); fix 3 still rejected; learned classifier on-track recall 0.84 vs the
+  rule's 0.73.
+- **Error audit (v4):** most misses are vehicles just past or on the stop line.
+- **Drawn too-close areas:** +35 real events, +13 false alarms. Details in `v4_checks/README.md`.
+
+### Tier 2 (`experiments/deployment_tests/`, 2026-10-15 / 18)
+- **Live normal view:** a YOLO-empty rolling view needs no labels and matches the labelled one.
+- **Confidence levels:** HIGH 99% correct; a V-JEPA check queue lifts recall 0.90 -> 0.95.
+- **Alert hold:** not needed.
+- **Night:** YOLO11m 98% (vs 87%); a mask-confidence cut removes most glare.
+- **Pasted debris:** V-JEPA / ResNet vs a clear view find 92% / 90%; detectors and segmentation find 3–17%.
+- **Fresh Track 2 test set (345 s):** automatic truth 99% right. Details in `deployment_tests/README.md`.
+
+### E31. David's new pipeline, 2026-10-18
+- **Run:** `experiments/david_v2/run_david_v2.py --recording R --zone rail|area` (his repo `gradecrossing-monitoring-cv`
+  at 2ee9872, default settings), then `score_david_v2.py`.
+- **Results:**
+  - Track 1 (rail + too-close areas): recall 0.90 at 35 false alarms/h (E8: 2.1). It catches 26 events E8 misses;
+    together they miss 2 of 274.
+  - Track 2: 74% of alert time (YOLO box bottoms 97%).
+  - 139 of its alerts fall at unlabelled moments; a review page is ready.
+
 ## Datasets built
 - **2026-10-02, 11:16: `railway_crossing_stops_v1`.** 281 segments.
   - Run: `python experiments/railwayvids/dataset/derive_labels.py && python experiments/railwayvids/dataset/build_dataset.py`.
 - **2026-10-03, 21:45: `railway_crossing_stops_v2`.** 355 segments: v1 plus the 74 YOLO-only reviews.
   - The same commands, which now read both reviewer files: `reviewer_labels_v1.json` and `reviewer_labels_yolo_only_v1.json`.
+- **2026-10-09: `railway_crossing_stops_v3`.** 519 segments: v2 + R. Gonzalez's labels + adjudication (E28). `build_v3.py`.
+- **2026-10-15: `railway_crossing_stops_v4`.** 557 segments: v3 + 38 V-JEPA candidates (E30). `build_v4.py`. Current version.
+- **Track 2 labels:** `data/occupancy_gt/truth_v1.json` (every second of 3.8 h) and the 345-second test set (`deployment_tests/`).
 
-## Next steps
-1. **Geometry:**
-   - rail band per recording from the rail-segmentation model, or check each zone's far end;
-   - ground contact from instance masks (YOLO11-seg) instead of box quarters;
-   - "too close" in metres via a ground-plane homography.
-2. **Unknown objects:** stage or composite debris on the tracks to measure the parallel V-JEPA / occupancy path.
-3. **Video-language models:** zero-shot (E9–E11) and LoRA on 320×180 grids (E12) all failed. A remaining
-   test is LoRA on full-resolution crops around the danger zone, on a GPU with more memory (e.g. the lab
-   machine). Expect gains only with more labelled data.
-4. **Data:**
-   - label the 59 `near_unspecified` segments;
-   - add a third site;
-   - try gate-state handling for gated crossings.
+## Next steps (as of 2026-10-19)
+1. **Labels:** settle the ~22 "On another road" clips at the 10th corner; blind reviewer-agreement page; label the 139
+   alerts of David's new pipeline (page ready).
+2. **Check queue for the paper** (`docs/paper_notes/check_queue.md`): trigger on the classifier OR the clear-view
+   distance; VLM review of queue items; honest recall on an exhaustively labelled recording.
+3. **No site measurements:** keep unit-free rules; automatic zones need the UTCRS rail-segmentation weights.
+4. **System:** YOLO11m + geometry with confidence levels; ResNet-18 or V-JEPA change detection for debris; speed on the
+   target edge device.
+5. **Data:** a third crossing; real debris footage.
 
 ## Appendix: test status at report time (2026-10-03)
 - `cd occupancy_monitor && pytest -q`, run 2026-10-03 22:02–22:05: **33 passed** in 162 s (synthetic
