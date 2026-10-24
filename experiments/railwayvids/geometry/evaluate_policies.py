@@ -56,11 +56,62 @@ CLASS3 = {"on_track_full": "on_track", "on_track_partial": "on_track", "on_track
 
 # ---------------------------------------------------------------- geometry helpers
 _zone_cache: dict = {}
+# Which zones the geometry uses (env vars, or configure() below). Default = the E8 rail band, so old results reproduce.
+#   RCS_ZONES     e8     data/railwayvids_work/zones: one band over the rails per camera setup (make_zones.py)
+#                 drawn  data/zones_v2: the hand-drawn rail zone + too-close areas (zone_tool, fix2_zones.py)
+#   RCS_CLOSE     (drawn) dist = footprint within 0.75 box-heights of the rail zone; area = share of the footprint in a
+#                 too-close area >= RCS_AREA_THR; both = either
+import os as _os  # noqa: E402
+ZONES = _os.environ.get("RCS_ZONES", "e8")
+CLOSE = _os.environ.get("RCS_CLOSE", "dist")
+AREA_THR = float(_os.environ.get("RCS_AREA_THR", "0.05"))
+_appr_cache: dict = {}
+
+
+def configure(zones="e8", close="dist", area_thr=0.05):
+    """switch zones / too-close rule inside one process (clears the caches)"""
+    global ZONES, CLOSE, AREA_THR
+    ZONES, CLOSE, AREA_THR = zones, close, float(area_thr)
+    _zone_cache.clear(); _appr_cache.clear()
+
+
+def approach(rec: str):
+    """mask of the hand-drawn too-close areas (data/zones_v2)"""
+    if rec not in _appr_cache:
+        z = json.loads((ROOT / "data" / "zones_v2" / f"{rec}.json").read_text())
+        m = np.zeros((720, 1280), np.uint8)
+        for q in z["approach"]:
+            cv2.fillPoly(m, [np.round(np.float32(q)).astype(np.int32)], 255)
+        _appr_cache[rec] = m
+    return _appr_cache[rec]
+
+
+def foot_px(rec, ys, xs, height):
+    """(share of the footprint pixels in the rail zone, 'distance' in box-heights) under the current zone setting;
+    with drawn zones and CLOSE = area / both, the distance is 0 when the footprint is in a too-close area enough"""
+    m, dt, *_ = zone(rec)
+    ov = float((m[ys, xs] > 0).mean()); d = float(dt[ys, xs].min()) / max(1.0, height)
+    if ZONES == "drawn" and CLOSE in ("area", "both"):
+        da = 0.0 if float((approach(rec)[ys, xs] > 0).mean()) >= AREA_THR else 99.0
+        d = da if CLOSE == "area" else min(d, da)
+    return ov, d
+
+
+def foot_box(rec, box, f=0.25):
+    x1, y1, x2, y2 = box
+    fh = max(1.0, y2 - y1)
+    fy1 = int(np.clip(y2 - f * fh, 0, 719)); fy2 = int(np.clip(y2, fy1 + 1, 720))
+    fx1 = int(np.clip(x1, 0, 1279)); fx2 = int(np.clip(x2, fx1 + 1, 1280))
+    ys, xs = np.mgrid[fy1:fy2, fx1:fx2]
+    return foot_px(rec, ys.ravel(), xs.ravel(), fh)
 
 
 def zone(rec: str):
     if rec not in _zone_cache:
-        poly = np.asarray(json.loads((WORK / "zones" / f"{rec}.json").read_text())["vertices"], np.float32)
+        if ZONES == "drawn":
+            poly = np.asarray(json.loads((ROOT / "data" / "zones_v2" / f"{rec}.json").read_text())["rail"], np.float32)
+        else:
+            poly = np.asarray(json.loads((WORK / "zones" / f"{rec}.json").read_text())["vertices"], np.float32)
         m = np.zeros((720, 1280), np.uint8)
         cv2.fillPoly(m, [np.round(poly).astype(np.int32)], 255)
         dt = cv2.distanceTransform(255 - m, cv2.DIST_L2, 5)        # px to the zone (0 inside)

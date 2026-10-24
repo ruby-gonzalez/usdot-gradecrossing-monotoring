@@ -40,19 +40,13 @@ HOURS = 226.2 / 60
 
 def foot_metrics(rec, mask_or_box, height, f):
     """Overlap with the zone and distance (in heights) of the bottom fraction f of a mask (bool HxW) or box."""
-    m, dt, *_ = A.zone(rec)
     if isinstance(mask_or_box, np.ndarray) and mask_or_box.ndim == 2:
         ys, xs = np.nonzero(mask_or_box)
         if len(ys) < 20:
             return None
         y2 = ys.max(); sel = ys >= y2 - f * height
-        ys, xs = ys[sel], xs[sel]
-        return float((m[ys, xs] > 0).mean()), float(dt[ys, xs].min()) / max(1.0, height)
-    x1, y1, x2, y2 = mask_or_box
-    fh = max(1.0, y2 - y1)
-    fy1 = int(np.clip(y2 - f * fh, 0, 719)); fy2 = int(np.clip(y2, fy1 + 1, 720))
-    fx1 = int(np.clip(x1, 0, 1279)); fx2 = int(np.clip(x2, fx1 + 1, 1280))
-    return float((m[fy1:fy2, fx1:fx2] > 0).mean()), float(dt[fy1:fy2, fx1:fx2].min()) / fh
+        return A.EP.foot_px(rec, ys[sel], xs[sel], height)
+    return A.EP.foot_box(rec, mask_or_box, f)
 
 
 def seg_cache(recs, cl):

@@ -33,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.argv = [sys.argv[0]]
 sys.path.insert(0, str(HERE))
+import evaluate_policies as EP  # noqa: E402
 from evaluate_policies import iou, zone  # noqa: E402
 
 WORK = ROOT / "data" / "railwayvids_work"
@@ -62,12 +63,7 @@ def merge(iv):
 
 
 def geom(rec, box):
-    m, dt, *_ = zone(rec)
-    x1, y1, x2, y2 = box
-    fh = max(1.0, y2 - y1)
-    fy1 = int(np.clip(y2 - 0.25 * fh, 0, 719)); fy2 = int(np.clip(y2, fy1 + 1, 720))
-    fx1 = int(np.clip(x1, 0, 1279)); fx2 = int(np.clip(x2, fx1 + 1, 1280))
-    return float((m[fy1:fy2, fx1:fx2] > 0).mean()), float(dt[fy1:fy2, fx1:fx2].min()) / fh
+    return EP.foot_box(rec, box, 0.25)          # zones and too-close rule: evaluate_policies.configure / RCS_ZONES
 
 
 def clusters(rec, frames):

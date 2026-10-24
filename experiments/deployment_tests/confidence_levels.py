@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -116,7 +117,7 @@ def main() -> int:
                      f"{unl / max(1, n):.0%} | +{len(new)} → {len(cum) / len(pos):.2f} ({len(cum)}/{len(pos)}) |")
     text = "\n".join(L)
     print(text)
-    (HERE / "confidence_levels_results.md").write_text(text + "\n")
+    (HERE / f"confidence_levels_results{os.environ.get('RCS_OUT_TAG', '')}.md").write_text(text + "\n")
     return 0
 
 
