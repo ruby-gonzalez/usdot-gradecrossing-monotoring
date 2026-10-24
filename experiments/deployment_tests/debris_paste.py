@@ -41,7 +41,7 @@ sys.path.insert(0, str(ROOT / "experiments" / "anomaly"))
 import eval_occupancy as E  # noqa: E402
 
 A = E.A
-OUT = ROOT / "data" / "deployment_tests" / "debris"
+OUT = ROOT / "data" / "tier2" / "debris"          # data folder kept its old name when the scripts moved
 FEATS = ROOT / "data" / "vjepa_normal" / "feats"
 RECS = ["10th_DSCF0311", "10th_DSCF0375", "10th_DSCF0270", "10th_DSCF0302",
         "bicentennial_DSCF0022", "bicentennial_DSCF0384", "bicentennial_DSCF0064", "bicentennial_DSCF0069"]

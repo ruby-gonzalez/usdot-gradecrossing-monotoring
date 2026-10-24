@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT / "experiments" / "occupancy"))
 import eval_occupancy as E  # noqa: E402
 
 A = E.A
-OUT = ROOT / "data" / "deployment_tests" / "yolo_night"
+OUT = ROOT / "data" / "tier2" / "yolo_night"          # data folder kept its old name when the scripts moved
 KEEP = {"person", "bicycle", "car", "motorcycle", "bus", "truck"}
 DET = [("n960_c25", None, 960, 0.25), ("n960_c10", "yolo11n.pt", 960, 0.10), ("m960_c25", "yolo11m.pt", 960, 0.25),
        ("m1280_c25", "yolo11m.pt", 1280, 0.25)]
