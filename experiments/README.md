@@ -206,6 +206,116 @@ Model weights go in `weights/` (not in git; Ultralytics downloads them on first 
   139 alerts at unlabelled moments.
 - **Results:** `david_v2_results.md`.
 
+## E32. Which classifier on V-JEPA / ResNet features — `vjepa_normal/`
+- **What:** the E29 task (danger vs safe, per second, v4 labels, leave-one-recording-out) with eight classifiers: logistic
+  regression, linear SVM, k-nearest neighbours, random forest, gradient boosting, MLP, logistic regression on 3 s of
+  context, and an attentive probe over every area patch. Scored per second, as a 3-s alarm, and as the CHECK queue.
+- **Found:**
+  - The classifier changes AUC little (0.94–0.97).
+  - The attentive probe is the best standalone alarm (7–8 false/h), but it adds few events beyond YOLO.
+  - k-nearest neighbours makes the best CHECK queue (+13 events at 11.9 items/h, 36% real).
+  - Training on one crossing and testing on the other hurts every classifier.
+- **Scripts:** `classifiers.py` (runs V-JEPA and ResNet in separate processes; uses the `scores/` cache for the
+  clear-view distance).
+- **Results:** `classifiers_results.md`.
+- **Follow-up:** `deployment_tests/check_queue_models.py` puts kNN into the confidence-level pipeline. It needs half the
+  CHECK items for the same events (k=50, threshold 0.6), only with memory from the same camera setup.
+  Results in `deployment_tests/check_queue_models_results.md`.
+
+## E33. A local VLM reviewing the CHECK queue — `vlm/`
+- **What:** Qwen3-VL-8B and -4B on every CHECK item and on pasted debris: the empty crossing + 3 frames with the zones
+  outlined; describe, then pick a category; A, B and E stay in the queue.
+- **Found:** as a filter it loses 4–5 of the 14 added events; it misjudges zone boundaries and cut-off cars. It is useful
+  as a description for the operator, not as a filter.
+- **Scripts:** `queue_review.py --prepare | --run 8B | --run 4B | --score`; collages: `--collage`, then
+  `run_queue_review_colab.sh` (Colab L4, full-precision Qwen3-VL-8B; worker `queue_review_colab.py`).
+- **Collage follow-up (E33b):** one grid image instead of separate pictures makes the model call almost everything
+  "passing" (real items kept 1–4 of 12 vs 6); separate images stay better.
+- **Results:** `queue_review_results.md`.
+
+## E34. Pooling the V-JEPA zone patches — `vjepa_normal/`
+- **What:** mean, median, max and combinations over the zone; only the patches under YOLO vehicle boxes or their bottom
+  quarter; zone + box. Same task and scoring as E32.
+- **Found:**
+  - Median = mean.
+  - Box-only pooling gives the best AUC but a worse CHECK queue.
+  - No pooling separates on-track from too-close.
+  - Zone + box adds the most events (+16).
+- **Scripts:** `pooling.py`.
+- **Results:** `pooling_results.md`.
+
+## E35. Wheels as the footprint — `railwayvids/geometry/`
+- **What:** Grounding DINO (zero-shot, "wheel. tire.") on 3 crops of each of the 1,362 YOLO stops near the zone, run on
+  a Colab T4. The bottom of each wheel replaces the box's bottom quarter as the footprint; scored as E16.
+- **Found:**
+  - Wheels are found on 94% of stops.
+  - Alone they are worse (merged recall 0.77 vs 0.90): only the near-side wheels are visible, so they mark the
+    camera-side edge of the footprint, not all of it.
+  - Wheels or box: +3 on-track events.
+- **Scripts:** `fix4_wheels.py --prepare | --colab | --score`.
+- **Results:** `fix4_results.md`.
+
+## E36. Camera geometry from the scene, and 3D boxes — `railwayvids/geometry/`
+- **What:** each camera calibrated from the crossing itself: rails and panel joints give the horizon and focal length,
+  the rail gauge the camera height (cross-checked with car sizes). Then a vehicle-sized 3D box is fitted to every stop
+  (YOLO box + wheels), and its floor is used as the footprint.
+- **Found:**
+  - The calibration works (top-down views correct; focal length consistent).
+  - The 3D-box footprint does not beat the E8 box and is sensitive to the calibration.
+- **Scripts:** `vanishing.py` → `calibrate.py` → `calibrate_cars.py` → `fix5_box3d.py`; `bev_check.py` for a top-down
+  view.
+- **Results:** `vanishing_results.md`, `fix5_results.md`, `data/geometry/calibration_cars.md`.
+
+## E37. A wheel detector trained on Open Images — `wheel_detector/`
+- **What:** YOLO11s fine-tuned on 12,000 Open Images V7 pictures with "Wheel" / "Tire" boxes, on a Colab GPU, then
+  used as the E35 wheel detector.
+- **Found:**
+  - mAP50 0.69 on Open Images validation.
+  - About 190x faster than Grounding DINO.
+  - Finds the wheels well on our footage.
+  - The Track 1 result is the same as with Grounding DINO: the footprint idea is the limit.
+- **Scripts:** `train_wheels_colab.py` (runs on the Colab VM), `run_colab.sh` (driver: upload, train, poll, download,
+  resume); scoring with `railwayvids/geometry/fix4_wheels.py --dets detections_yolo.json --tag _yolo`.
+- **Results:** `railwayvids/geometry/fix4_results_yolo.md`; weights `weights/yolo11s_wheels_oi.pt` (not in git).
+
+## E38. Optical flow for "standing still" — `railwayvids/geometry/`
+- **What:** dense flow (Farneback on the Mac, RAFT on Colab) inside each YOLO box, camera shake removed; stillness
+  from flow instead of / next to E8's box-overlap check.
+- **Found:**
+  - Not better.
+    - Flow alone: 0.86 at 24/h.
+    - E8 or flow: 0.94 at 15–27/h.
+    - E8 and flow: 0.86 at 1.6/h.
+  - Farneback misses the motion of smooth car bodies.
+- **Scripts:** `flow_stillness.py --video | --pairs | --flow farneback|farneback_short | --score`;
+  `run_flow_colab.sh` (RAFT).
+- **Results:** `flow_results.md`.
+
+## E39. The hand-drawn zones as the baseline — `railwayvids/geometry/`
+- **What:** E8 on the hand-drawn rail zone + too-close areas, with several too-close rules; every footprint follow-up
+  re-scored on it.
+- **Found:**
+  - Rail zone + ">= 10% in a too-close area": 0.91 at 3.2/h, the new baseline.
+  - Follow-ups keep their conclusions.
+- **Scripts:** `e8_drawn.py`, `rescore_drawn.sh` (zone switch in `evaluate_policies.py`).
+- **Results:** `e8_drawn_results.md`, `*_drawn.md`.
+
+## E40. Optical flow as a CHECK-queue filter — `deployment_tests/`
+- **What:** drop review items where every vehicle in the area keeps moving (RAFT).
+- **Found:** removes 1 item/h but loses a real event, so flow is used as information only.
+- **Scripts:** `queue_flow.py`.
+- **Results:** `queue_flow_results.md`.
+
+## E41. The best pipeline end to end — `best_pipeline/` and `pipelines/best/`
+- **What:** one runnable pipeline: YOLO11m + drawn zones (Track 1 and Track 2); V-JEPA kNN for HIGH/NORMAL and the
+  CHECK queue; optional VLM description + flow fact. Run on all 23 recordings on a Colab A100.
+- **Found:**
+  - Track 1: 0.92 at 3.7/h; 0.93 with the queue.
+  - Track 2: 99% of occupied time.
+  - About 1.5 min per 10 min of video.
+- **Scripts:** `pipelines/best/run.py`; `colab_eval.py` (driver), `evaluate.py`.
+- **Results:** `results.md`.
+
 ---
 
 ## Re-running older scripts on newer labels

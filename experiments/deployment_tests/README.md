@@ -29,6 +29,20 @@ CHECK = V-JEPA danger without any YOLO alarm.
 Nothing is dropped. HIGH alarms are almost always right. CHECK adds 14 real events YOLO misses, at about 12 wrong
 alerts per hour, so it suits an operator queue rather than an alarm.
 
+### Which model for CHECK (`check_queue_models.py`, `check_queue_models_results.md`, 2026-10-19)
+
+HIGH and NORMAL unchanged; only the CHECK model is swapped (after E32).
+
+| CHECK model | Items / h | Real events added | Per 10 items | Cumulative recall |
+|---|---|---|---|---|
+| logistic regression (above) | 14.6 | +14 | 2.5 | 0.95 |
+| kNN k=25, threshold 0.5 | 11.9 | +13 | 2.9 | 0.95 |
+| kNN k=50, threshold 0.6 | 6.9 | +14 | 5.4 | 0.95 |
+| kNN k=25, memory from the other crossing only | 14.1 | +3 | 0.6 | 0.91 |
+
+kNN finds the same events with half the items (settings chosen on this data). Its memory must come from the same camera
+setup. 15–34% of its items fall at unlabelled moments.
+
 ## #11a Holding the Track 2 alert (`track2_hold_results.md`)
 
 Alerts hardly flicker (1.08 alerts per real occupation). Holding them on longer only adds false alert time

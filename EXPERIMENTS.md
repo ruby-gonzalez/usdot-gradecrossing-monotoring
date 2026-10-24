@@ -9,7 +9,7 @@ obstructs the tracks, from fixed-camera video, ideally in real time.
 **Start here**
 - **Runnable pipelines:** [`pipelines/README.md`](pipelines/README.md): YOLO only, V-JEPA only,
   V-JEPA + YOLO, occupancy monitor.
-- **Where every experiment is and how to run it:** [`experiments/README.md`](experiments/README.md) (E1–E31).
+- **Where every experiment is and how to run it:** [`experiments/README.md`](experiments/README.md) (E1–E41).
 - **Labelled dataset:** `railway_crossing_stops_v4` (557 clips; earlier v2 / v3 kept), on the project Google Drive. Its README describes every file.
 - **Research notes:** [`docs/research_grade_crossing_detection.md`](docs/research_grade_crossing_detection.md),
   [`docs/research_video_sensemaking.md`](docs/research_video_sensemaking.md).
@@ -473,7 +473,7 @@ day/night) and transferred to each recording by ORB + RANSAC between median back
     - more epochs or vision-tower adaptation;
     - and probably more labelled clips.
 
-## Later experiments (E13–E31, 2026-10-06 to 2026-10-19)
+## Later experiments (E13–E41, 2026-10-06 to 2026-10-19)
 
 Short entries. Each script's docstring gives its exact settings; the full write-up with figures is the extended report
 (not in git). Track 1 = a vehicle stopped on / too close to the tracks; Track 2 = anything in the crossing area for
@@ -555,6 +555,109 @@ Short entries. Each script's docstring gives its exact settings; the full write-
     together they miss 2 of 274.
   - Track 2: 74% of alert time (YOLO box bottoms 97%).
   - 139 of its alerts fall at unlabelled moments; a review page is ready.
+
+### E32. Classifiers on V-JEPA 2 / ResNet-18 features, 2026-10-19
+- **Run:** `experiments/vjepa_normal/classifiers.py` (each backbone in its own process), v4 labels, leave-one-recording-out.
+- **Compared:** logistic regression (E29), linear SVM, k-nearest neighbours, random forest, gradient boosting, MLP,
+  logistic regression on 3 s, and an attentive probe over all area patches.
+- **Results** (`classifiers_results.md`):
+  - Per-second AUC danger vs safe 0.94–0.97 on V-JEPA, 0.94–0.95 on ResNet: the classifier matters little.
+  - Best standalone alarm: attentive probe (V-JEPA 0.91 at 7.7 false/h; ResNet 0.93 at 7.2/h; logistic regression 13.5/h).
+  - Best CHECK queue: k-nearest neighbours on V-JEPA, +13 events beyond YOLO at 11.9 items/h, 36% real (logistic
+    regression +12, 15.9/h, 17%). The probe agrees with YOLO and adds only 4.
+  - Trained on one crossing, tested on the other: AUC 0.71–0.92 for every classifier.
+- **Follow-up, kNN in the full confidence-level pipeline** (`deployment_tests/check_queue_models.py`):
+  - kNN adds no new events (a subset of the published queue's 14) but needs fewer items.
+  - k=50 at threshold 0.6: +14 events, recall 0.95, 6.9 items/h (published queue 14.6/h); 5.4 vs 2.5 real events per
+    10 items. Settings chosen on the same data.
+  - The memory must come from the same camera setup: other-crossing memory adds only +1 to +3.
+
+### E33. A local VLM reviewing the CHECK queue, 2026-10-19
+- **Run:** `experiments/vlm/queue_review.py --prepare`, `--run 8B`, `--run 4B`, `--score` (Qwen3-VL, MLX 4-bit).
+- **Items:** 60 queue items (logistic-regression and kNN queues) and 24 pasted-debris items + 6 controls. Shown the empty
+  crossing + 3 frames with the zones outlined; asked to describe, then pick one of six categories.
+- **Results** (`queue_review_results.md`):
+  - As a filter it loses 4–5 of the 14 events the queue adds and drops only 36–47% of the false items.
+  - Errors: zone-boundary calls, cars cut off at the frame edge at night, mixed traffic across 3 frames.
+  - Keeps 88–96% of pasted debris but also 5 of 6 controls.
+  - Useful as a description for the operator, not as a filter.
+
+### E33b. VLM review with collages, on Colab, 2026-10-23
+- **Run:** `queue_review.py --collage`, then `experiments/vlm/run_queue_review_colab.sh` (Qwen3-VL-8B, full precision, L4).
+- **Results** (`queue_review_results.md`, Collage views):
+  - One collage image makes the model call almost everything "passing": real items kept 1–4 of 12 vs 6 with separate
+    images.
+  - It reads the grid as motion; the smaller tiles lose detail (debris kept 9–13 of 24 vs 21).
+  - Separate images stay better.
+
+### E34. Pooling the V-JEPA zone patches, 2026-10-19
+- **Run:** `experiments/vjepa_normal/pooling.py` (v4 labels, leave-one-recording-out).
+- **Compared:** mean / median / max / mean+max / median+max over the zone; only the zone patches under YOLO vehicle boxes
+  (whole box, or bottom quarter); zone + box.
+- **Results** (`pooling_results.md`):
+  - Median = mean (the vectors correlate at 0.997).
+  - Box-only pooling: best danger-vs-safe AUC (0.967 vs 0.958) but a worse CHECK queue (+11 at 9.8/h vs +14 at 6.9/h).
+  - No pooling separates "on the tracks" from "too close" (0.71–0.74).
+  - Zone + box with logistic regression adds the most events (+16, recall 0.96) at 14.1 items/h.
+
+### E35. Wheels as the footprint, 2026-10-19
+- **Run:** `experiments/railwayvids/geometry/fix4_wheels.py --prepare`, then Grounding DINO base on a Colab T4
+  (`--colab`, or the steps by hand), then `--score`.
+- **Results** (`fix4_results.md`):
+  - Wheels found on 94% of the 1,362 stops.
+  - As the footprint: on-track recall 0.58, merged 0.77 (E8 box: 0.73 / 0.90).
+  - Visible wheels are the near-side ones, so they mark only the camera-side edge of the footprint.
+  - Wheels or box: on-track 0.75 at 4.0/h.
+
+### E36. Camera geometry from the scene and 3D boxes, 2026-10-19 / 20
+- **Run:** `vanishing.py` → `calibrate.py` (rails + panel joints) → `calibrate_cars.py` (height check) → `fix5_box3d.py`,
+  all in `experiments/railwayvids/geometry/`.
+- **Results** (`vanishing_results.md`, `fix5_results.md`):
+  - Calibration without measurements: focal length consistent per setup; camera height 2.0–2.7 m from the rail gauge.
+  - 3D-box footprint: merged 0.86 alone, 0.90–0.91 with "or box"; on-track 0.61 / 0.74.
+  - It does not beat the E8 box, and is sensitive to the calibration.
+
+### E37. A wheel detector trained on Open Images, 2026-10-20
+- **Run:** `experiments/wheel_detector/run_colab.sh` (Colab L4; restarts from the last checkpoint if the VM is reclaimed),
+  then `fix4_wheels.py --score --dets detections_yolo.json --tag _yolo --thrs 0.25,0.4,0.55`.
+- **Results** (`railwayvids/geometry/fix4_results_yolo.md`):
+  - YOLO11s, 12,000 Open Images pictures: mAP50 0.69 on Open Images validation.
+  - 48 ms per crop on the Mac CPU (Grounding DINO about 9 s).
+  - As the footprint, the same as Grounding DINO (merged 0.78 alone, 0.90 with the box).
+
+### E38. Optical-flow stillness, 2026-10-23
+- **Run:** `experiments/railwayvids/geometry/flow_stillness.py` (`--video`, `--pairs`, `--flow farneback|farneback_short`
+  on the Mac; RAFT via `run_flow_colab.sh` on a Colab L4), then `--score`.
+- **Results** (`flow_results.md`): flow does not beat E8's box-overlap check.
+  - Flow alone: RAFT 0.86 at 24 false alarms/h.
+  - E8 or flow: 0.94 at 15–27/h.
+  - E8 and flow: 0.86 at 1.6/h (RAFT).
+  - Farneback misses the motion of smooth car bodies.
+
+### E39. The hand-drawn zones as the Track 1 baseline, 2026-10-23
+- **Run:** `experiments/railwayvids/geometry/e8_drawn.py`; follow-ups re-scored with `rescore_drawn.sh`.
+  The zone switch lives in `evaluate_policies.py`: `RCS_ZONES=drawn`, `RCS_CLOSE=area`, `RCS_AREA_THR=0.10`.
+- **Results** (`e8_drawn_results.md`):
+  - E8 had used an older band over the rails.
+  - With the drawn rail zone and "too close = >= 10% of the footprint in a too-close area": 0.91 recall at 3.2/h,
+    now the baseline. It was picked after seeing both crossings, because the cross-site choice was unstable.
+  - Follow-ups (`*_drawn.md`) keep their conclusions.
+
+### E40. Optical flow as a CHECK-queue filter, 2026-10-23
+- **Run:** `experiments/deployment_tests/queue_flow.py`.
+- **Results** (`queue_flow_results.md`): the filter drops items where everything in the area moves.
+  - Items: 5.3 -> 4.2 per hour.
+  - It loses 1 real event, so it is not used as a filter.
+
+### E41. The best pipeline end to end, 2026-10-23
+- **Run:** `pipelines/best/run.py` (`analyse`, `memory`, `score`, `describe`).
+  - Evaluation: `experiments/best_pipeline/colab_eval.py` (Colab A100), then `evaluate.py --evaluate`.
+- **Results** (`experiments/best_pipeline/results.md`):
+  - YOLO11m + drawn zones: Track 1 0.92 at 3.7/h; HIGH alarms 98% correct; with the kNN CHECK queue 0.93 at 4.2
+    items/h.
+  - Track 2: 99% of occupied time, 0.6 false minutes/h.
+  - A100: about 1.5 min per 10 min of video.
+  - VLM as a filter drops 3 of the 4 queue events: description only.
 
 ## Datasets built
 - **2026-10-02, 11:16: `railway_crossing_stops_v1`.** 281 segments.
