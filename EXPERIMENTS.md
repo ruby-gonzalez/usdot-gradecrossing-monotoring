@@ -688,6 +688,12 @@ Short entries. Each script's docstring gives its exact settings; the full write-
   - Dwell rule + 5 % beyond the tracks are now the defaults (`--dwell-s 0 --far-share 0.10` = E41, checked).
   - Track 1 0.93 at 4.8/h (E41 0.92 at 3.7/h); on the tracks 0.71 (0.68); with the CHECK queue 0.95.
 
+### E44. A re-identifying tracker for the stop rule, 2026-10-27
+- **Run:** `experiments/best_pipeline/reid_tracker.py --track` (YOLO11m + BoT-SORT with ReID, Mac MPS), then `--score`.
+- **Results** (`reid_tracker_results.md`): requiring one vehicle ID for >= 50 % of a stop's boxes cuts false alarms 4.8
+  -> 3.7/h and removes 3 of the 4 stitched false alarms, but loses 7 real events (0.93 -> 0.91). Not adopted as a
+  filter; possible use as a priority signal, or with a tracker tuned to keep IDs through occlusion.
+
 ### E45. Frame stabilisation against storm shake, 2026-10-27
 - **Run:** `experiments/best_pipeline/stabilise.py` (occupancy monitor `FrameAligner`, frames registered to the empty view).
 - **Results** (`stabilise_results.md`): the camera moves <= 5 px around the storm misses (median 0.6 px); stabilising

@@ -330,6 +330,12 @@ Model weights go in `weights/` (not in git; Ultralytics downloads them on first 
 - **Scripts:** `evaluate.py` with `BEST_RESULTS=results_v2.md`.
 - **Results:** `results_v2.md`.
 
+## E44. Re-identifying tracker for the stop rule — `best_pipeline/`
+- **What:** YOLO11m + BoT-SORT with ReID; stops must belong to one vehicle ID.
+- **Found:** fewer stitched false alarms (4.8 -> 3.7/h) but 7 real events lost; not adopted as a filter.
+- **Scripts:** `reid_tracker.py` (`--track`, `--score`).
+- **Results:** `reid_tracker_results.md`.
+
 ## E45. Frame stabilisation — `best_pipeline/`
 - **What:** register frames to the empty view (occupancy monitor aligner) before the stop rule.
 - **Found:** the camera barely moves even in the storm (<= 5 px); no gain. Rejected.
