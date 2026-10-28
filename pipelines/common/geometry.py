@@ -132,20 +132,29 @@ class DrawnZones:
     """Hand-drawn zones (data/zones_v2 format): the rail zone, and the too-close areas next to it.
 
     E39 rule: on the tracks if >= 5 % of the footprint is in the rail zone; too close if >= `area_share` of the footprint
-    is in a too-close area. The area (rail zone + too-close areas) is also the Track 2 area."""
+    is in a too-close area. The area (rail zone + too-close areas) is also the Track 2 area.
+    E42 option `far_share`: a lower threshold when the footprint touches a too-close area beyond the tracks (seen from the
+    camera; its centre is higher in the picture than the rail zone's), where cars stand far away and overlap thin strips."""
     rail: np.ndarray        # uint8 {0,255}
     close: np.ndarray       # uint8 {0,255}, too-close areas
     area_share: float = 0.10
+    far: np.ndarray | None = None       # uint8 {0,255}, the too-close areas beyond the tracks
+    far_share: float | None = None
 
     @classmethod
-    def load(cls, path: str | Path, size: tuple[int, int], area_share: float = 0.10) -> "DrawnZones":
+    def load(cls, path: str | Path, size: tuple[int, int], area_share: float = 0.10,
+             far_share: float | None = None) -> "DrawnZones":
         z = json.loads(Path(path).read_text())
         w, h = size
-        rail = np.zeros((h, w), np.uint8); close = np.zeros((h, w), np.uint8)
+        rail = np.zeros((h, w), np.uint8); close = np.zeros((h, w), np.uint8); far = np.zeros((h, w), np.uint8)
         cv2.fillPoly(rail, [np.round(np.asarray(z["rail"], np.float32)).astype(np.int32)], 255)
+        ry = float(np.mean(np.asarray(z["rail"], np.float32)[:, 1]))
         for q in z.get("approach", []):
-            cv2.fillPoly(close, [np.round(np.asarray(q, np.float32)).astype(np.int32)], 255)
-        return cls(rail, close, area_share)
+            q = np.round(np.asarray(q, np.float32)).astype(np.int32)
+            cv2.fillPoly(close, [q], 255)
+            if q[:, 1].mean() < ry:
+                cv2.fillPoly(far, [q], 255)
+        return cls(rail, close, area_share, far, far_share)
 
     @property
     def area(self) -> np.ndarray:
@@ -163,7 +172,8 @@ class DrawnZones:
         """('on' / 'close' / None, share of the footprint in the rail zone, share in a too-close area)"""
         sy, sx = self.footprint(box)
         on = float((self.rail[sy, sx] > 0).mean()); cl = float((self.close[sy, sx] > 0).mean())
-        return ("on" if on >= 0.05 else "close" if cl >= self.area_share else None), on, cl
+        thr = self.far_share if self.far_share is not None and self.far is not None and (self.far[sy, sx] > 0).any() else self.area_share
+        return ("on" if on >= 0.05 else "close" if cl >= thr else None), on, cl
 
     def occupied(self, boxes) -> bool:
         """Track 2: some box (any class) has >= 5 % of its bottom quarter in the area"""
@@ -186,8 +196,48 @@ def drawn_stop_events(clusters, zones: DrawnZones, stationary_s: float = 3.0) ->
         kind, on, cl = zones.kind(box)
         if kind:
             out.append({"start": round(float(c.start), 2), "end": round(float(c.last), 2),
-                        "alarm_at": round(float(c.start + stationary_s), 2), "kind": kind, "stationary_s": round(float(dur), 2),
+                        "alarm_at": round(float(c.start + stationary_s), 2), "kind": kind, "rule": "stop", "stationary_s": round(float(dur), 2),
                         "share_rail": round(on, 3), "share_close": round(cl, 3), "box": [round(float(v), 1) for v in box]})
+    return sorted(out, key=lambda e: e["start"])
+
+
+def dwell_events(frames, zones: DrawnZones, min_s: float = 5.0, min_iou: float = 0.3, max_gap: float = 1.0) -> list[dict]:
+    """E42 dwell rule: a vehicle followed frame to frame (IoU >= min_iou with its last box, gaps <= max_gap) whose footprint
+    stays >= 5 % in the rail zone for >= min_s, moving or not (slow / creeping vehicles never stand still for 3 s)."""
+    active, done = [], []
+    for f in frames:
+        t = f["t"]
+        done += [tr for tr in active if t - tr["t"][-1] > max_gap]; active = [tr for tr in active if t - tr["t"][-1] <= max_gap]
+        used = set()
+        for b in f["boxes"]:
+            if b[4] == "person":
+                continue
+            bb = np.array(b[:4], np.float32); best, bi = None, min_iou
+            for tr in active:
+                if id(tr) not in used:
+                    v = iou(tr["box"][-1], bb)
+                    if v >= bi:
+                        best, bi = tr, v
+            if best is None:
+                best = {"t": [], "box": [], "on": []}; active.append(best)
+            used.add(id(best)); sy, sx = zones.footprint(bb)
+            best["t"].append(t); best["box"].append(bb); best["on"].append(float((zones.rail[sy, sx] > 0).mean()))
+    out = []
+    for tr in done + active:
+        t, on = np.array(tr["t"]), np.array(tr["on"]) >= 0.05; i = 0
+        while i < len(t):
+            if not on[i]:
+                i += 1; continue
+            j = i
+            while j + 1 < len(t) and on[j + 1] and t[j + 1] - t[j] <= max_gap:
+                j += 1
+            if t[j] - t[i] >= min_s:
+                box = np.median(np.stack(tr["box"][i:j + 1]), axis=0)
+                out.append({"start": round(float(t[i]), 2), "end": round(float(t[j]), 2), "alarm_at": round(float(t[i] + min_s), 2),
+                            "kind": "on", "rule": "dwell", "stationary_s": round(float(t[j] - t[i]), 2),
+                            "share_rail": round(float(np.median(tr["on"][i:j + 1])), 3), "share_close": 0.0,
+                            "box": [round(float(v), 1) for v in box]})
+            i = j + 1
     return sorted(out, key=lambda e: e["start"])
 
 

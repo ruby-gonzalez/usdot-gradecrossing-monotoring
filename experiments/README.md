@@ -316,6 +316,26 @@ Model weights go in `weights/` (not in git; Ultralytics downloads them on first 
 - **Scripts:** `pipelines/best/run.py`; `colab_eval.py` (driver), `evaluate.py`.
 - **Results:** `results.md`.
 
+## E42. Error analysis of the best pipeline, mitigations, labelling page for v5 — `best_pipeline/`
+- **What:** every false alarm, unlabelled alarm and miss of E41, diagnosed automatically and checked on drawn frames;
+  candidate fixes and mitigations tested on the same detections; a labelling page for the disagreements.
+- **Found:** labels and zone definitions cause most errors; dwell-on-rails + 5 % beyond the tracks is the best rule change.
+- **Scripts:** `render.py` (annotated videos + index), `error_analysis.py`, `fixes.py`, `mitigations.py`, `label_page.py`
+  (+ `label_page_template.html`); `railwayvids/dataset/build_v5.py` (dataset v5 from the page's answers).
+- **Results:** `error_analysis.md`, `fixes_results.md`, `mitigations_results.md`.
+
+## E43. Best pipeline v2 — `best_pipeline/` and `pipelines/best/`
+- **What:** the E42 rules in `pipelines/best/run.py` (new `track1` step, `--dwell-s`, `--far-share`).
+- **Found:** Track 1 0.93 at 4.8/h, on the tracks 0.71; E41 reproduced exactly with the rules off.
+- **Scripts:** `evaluate.py` with `BEST_RESULTS=results_v2.md`.
+- **Results:** `results_v2.md`.
+
+## E45. Frame stabilisation — `best_pipeline/`
+- **What:** register frames to the empty view (occupancy monitor aligner) before the stop rule.
+- **Found:** the camera barely moves even in the storm (<= 5 px); no gain. Rejected.
+- **Scripts:** `stabilise.py`.
+- **Results:** `stabilise_results.md`.
+
 ---
 
 ## Re-running older scripts on newer labels

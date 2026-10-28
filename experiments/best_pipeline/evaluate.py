@@ -11,7 +11,8 @@
     .venv-vjepa/bin/python experiments/best_pipeline/evaluate.py --labels
     .venv-vjepa/bin/python experiments/best_pipeline/evaluate.py --memories
     .venv-vjepa/bin/python experiments/best_pipeline/evaluate.py --evaluate
-Runs live in data/best_pipeline/runs/<recording>/. Writes experiments/best_pipeline/results.md
+Runs live in data/best_pipeline/runs/<recording>/. Writes experiments/best_pipeline/results.md (or $BEST_RESULTS, with the
+title $BEST_TITLE: E43 = the pipeline v2 with the E42 rules, results_v2.md)
 """
 
 from __future__ import annotations
@@ -88,7 +89,7 @@ def evaluate() -> int:
     hours = sum(float(x["duration_s"]) for x in csv.DictReader(open(DS / "annotations" / "recordings.csv")) if x["recording"] in recs) / 3600
     al = {r: json.loads((RUNS / r / "alarms.json").read_text()) for r in recs}
     qu = {r: json.loads((RUNS / r / "check_queue.json").read_text()) for r in recs}
-    L = ["# E41: the best pipeline end to end (pipelines/best/run.py), all recordings", "",
+    L = [os.environ.get("BEST_TITLE", "# E41: the best pipeline end to end (pipelines/best/run.py), all recordings"), "",
          f"{len(recs)} recordings, {hours:.2f} h, v4 labels and Track 2 truth. YOLO11m 960 px 5 fps; hand-drawn zones (E39 rule); "
          "V-JEPA 2 kNN (k=50) with a leave-one-recording-out memory; run on a Colab A100.", "",
          "## Track 1", "", "| Alarms | Policy | Recall | False alarms / h | Precision | 10th: recall / false/h | bicentennial: recall / false/h |",
@@ -149,7 +150,7 @@ def evaluate() -> int:
         L += ["", "## Speed (Colab A100)", "", f"Per 10-minute recording: YOLO11m {np.median([x.get('detect_s', np.nan) for x in tm]):.0f} s, "
               f"V-JEPA 2 {np.nanmedian([x.get('vjepa_s', np.nan) for x in tm]):.0f} s (median)."]
     text = "\n".join(L) + "\n"
-    p = HERE / "results.md"; old = p.read_text() if p.exists() else ""
+    p = HERE / os.environ.get("BEST_RESULTS", "results.md"); old = p.read_text() if p.exists() else ""
     notes = "\n## What it shows" + old.split("\n## What it shows", 1)[1] if "\n## What it shows" in old else ""
     p.write_text(text + notes); print(text)
     return 0

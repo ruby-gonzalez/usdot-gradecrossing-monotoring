@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataset v5 review</title>
+<style>
+:root { --bg:#f6f6f3; --card:#fff; --ink:#1d1d1b; --mute:#6b6b66; --line:#deded8; --acc:#1f5fa8;
+        --on:#c0392b; --close:#d97a00; --safe:#3d8b37; --other:#6b6b66; --done:#e8f2e6; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161615; --card:#1f1f1e; --ink:#ecece8; --mute:#a0a09a; --line:#353532;
+        --acc:#6aa2e6; --done:#1d2a1c; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 -apple-system, Segoe UI, Helvetica, Arial, sans-serif; }
+header { position:sticky; top:0; z-index:5; background:var(--card); border-bottom:1px solid var(--line); padding:10px 16px; }
+header h1 { font-size:17px; margin:0 12px 0 0; display:inline-block; }
+.bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.bar input[type=text] { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); }
+button { font:inherit; padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); cursor:pointer; }
+button:hover { border-color:var(--acc); }
+button.sel { background:var(--acc); color:#fff; border-color:var(--acc); }
+.tab.sel { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+main { max-width:1500px; margin:0 auto; padding:14px 16px 80px; }
+details.guide { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 14px; margin-bottom:14px; }
+details.guide summary { cursor:pointer; font-weight:600; }
+.card { display:grid; grid-template-columns:minmax(0, 960px) minmax(300px, 1fr); gap:14px; background:var(--card);
+        border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:16px; }
+.card.done { background:var(--done); }
+@media (max-width:1100px) { .card { grid-template-columns:1fr; } }
+video { width:100%; aspect-ratio:16/9; border-radius:6px; background:#000; display:block; }
+.vbar { display:flex; gap:6px; align-items:center; margin-top:6px; flex-wrap:wrap; color:var(--mute); }
+.now { font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink); }
+.badge { display:inline-block; font-size:12px; font-weight:700; padding:1px 7px; border-radius:10px; color:#fff; margin-right:6px; }
+.b-UN { background:#555; } .b-FA { background:var(--on); } .b-MI { background:var(--close); } .b-AR { background:var(--acc); }
+h3 { margin:0 0 4px; font-size:15px; }
+.why { color:var(--mute); margin:0 0 8px; }
+.ex { border-left:3px solid var(--line); padding:3px 8px; margin:4px 0 8px; font-size:13px; }
+.grp { margin:6px 0; }
+.grp b { display:block; font-size:12px; color:var(--mute); text-transform:uppercase; letter-spacing:.03em; margin-bottom:3px; }
+.grp button { margin:0 4px 4px 0; }
+.g-on button.sel { background:var(--on); border-color:var(--on); }
+.g-close button.sel { background:var(--close); border-color:var(--close); }
+.g-safe button.sel { background:var(--safe); border-color:var(--safe); }
+.g-other button.sel { background:var(--other); border-color:var(--other); }
+.times { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+.times input { width:78px; padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); }
+.tags label { margin-right:10px; white-space:nowrap; font-size:13px; }
+textarea { width:100%; min-height:44px; padding:6px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font:inherit; }
+select { font:inherit; padding:3px; border-radius:5px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+.mute { color:var(--mute); font-variant-numeric:tabular-nums; }
+.empty { color:var(--mute); padding:40px; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Dataset v5 review</h1>
+    <span id="progress"></span>
+    <span style="flex:1"></span>
+    <label>Reviewer <input type="text" id="reviewer" placeholder="your name" size="14"></label>
+    <button id="dl">Download labels</button>
+    <button id="ld">Load labels</button>
+    <input type="file" id="file" accept=".json" hidden>
+  </div>
+  <div class="bar" style="margin-top:8px" id="tabs"></div>
+</header>
+<main>
+<details class="guide" open>
+<summary>How to label (read once)</summary>
+<p>Each card is a moment where the pipeline and the v4 labels disagree. Watch the clip, then give the label of the
+<b>vehicle in the yellow box</b> (cards without a yellow box: the vehicle the existing label is about). The red outline is the
+rail zone, orange the too-close areas, thin grey boxes are all detections; the time in the corner is the time in the recording.</p>
+<ul>
+<li><b>On the tracks</b>: the vehicle stands on the rails for more than 3 s (full / partly; 'slow' = creeps across, takes a long time on the rails).</li>
+<li><b>Too close</b>: it stands <b>past the stop line, next to the rails, on either side</b>, even if it is waiting for the cross-road
+light; 'exit side' = just after the tracks. Standing <i>on</i> the stop line: too close + tag 'on stop line'.</li>
+<li><b>Safe</b>: waiting <b>behind</b> the stop line; driving through; a brief stop (&lt; 3 s); driving or standing on the cross road away from the rails.</li>
+<li><b>No vehicle / box wrong</b>: the yellow box is not a vehicle, or covers nothing in particular.</li>
+</ul>
+<p><b>Start / end</b>: when the vehicle stops and when it leaves (seconds in the recording). Play the clip and press
+'start = now' / 'end = now'; for missed clips please set the end to when the vehicle really leaves, even if it is later than the
+old clip. Tags are optional. Answers are kept in this browser; press <b>Download labels</b> when done (or to move to another computer, then 'Load labels').</p>
+<p>Sections: <b>UN</b> alarm, no label at that moment &middot; <b>FA</b> alarm on a moment labelled safe (also check the existing label)
+&middot; <b>MI</b> labelled alarm-worthy, no alarm &middot; <b>AR</b> labelled alarm-worthy but noted 'On another road': is the vehicle really near the rails?</p>
+</details>
+<div id="list"></div>
+</main>
+<script>
+const CASES = /*CASES*/[];
+const KEY = "rcs-v5-review-1";
+const SUBS = [
+  ["on", "On the tracks", [["on_track_full", "full"], ["on_track_partial", "partly"], ["on_track_slow_long", "slow / creeping"]]],
+  ["close", "Too close", [["near_foul_zone", "past the stop line"], ["near_exit_side", "exit side"]]],
+  ["safe", "Safe", [["near_behind_stop_line", "behind the stop line"], ["moving_normal", "moving"],
+                    ["moving_slow_or_brief_stop", "brief stop"], ["moving_cross_road", "cross road"]]],
+  ["other", "Other", [["debris_on_track", "object, not a vehicle"], ["no_vehicle", "no vehicle / box wrong"], ["unsure", "unsure"]]]];
+const SUBNAME = Object.fromEntries(SUBS.flatMap(g => g[2]));
+const TAGS = [["on_stop_line", "on the stop line"], ["several_vehicles", "box covers 2+ vehicles"],
+              ["different_vehicles", "different vehicles pass (no single stop)"], ["cut_off", "cut off by the picture edge"],
+              ["queue", "in a queue"], ["far_side", "far side of the tracks"]];
+const WHY = {UN: "The pipeline raised an alarm here; no clip was labelled at this moment.",
+             FA: "The pipeline raised an alarm here; the clip(s) at this moment are labelled safe.",
+             MI: "Labelled alarm-worthy; the pipeline did not raise an alarm. Does the vehicle stop longer than the clip?",
+             AR: "Labelled alarm-worthy, but the note says 'On another road'. Is the vehicle really near the rails?"};
+let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+let filter = "ALL", openOnly = false;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} progress(); };
+const clock = t => { const m = Math.floor(t / 60), s = t - 60 * m; return String(m).padStart(2, "0") + ":" + s.toFixed(1).padStart(4, "0"); };
+const st = id => S[id] || (S[id] = {});
+const isDone = c => !!(S[c.id] && S[c.id].sublabel);
+
+function progress() {
+  const n = CASES.length, d = CASES.filter(isDone).length;
+  const per = ["UN", "FA", "MI", "AR"].map(s => `${s} ${CASES.filter(c => c.section === s && isDone(c)).length}/${CASES.filter(c => c.section === s).length}`);
+  document.getElementById("progress").textContent = `${d} / ${n} done  ·  ` + per.join("  ·  ");
+  document.querySelectorAll(".card").forEach(el => el.classList.toggle("done", isDone(CASES[+el.dataset.i])));
+}
+
+function tabs() {
+  const el = document.getElementById("tabs"); el.innerHTML = "";
+  for (const [k, name] of [["ALL", "All"], ["UN", "UN unlabelled alarms"], ["FA", "FA false alarms"], ["MI", "MI missed"], ["AR", "AR 'another road'"]]) {
+    const b = document.createElement("button"); b.className = "tab" + (filter === k ? " sel" : ""); b.textContent = name;
+    b.onclick = () => { filter = k; tabs(); draw(); }; el.appendChild(b);
+  }
+  const o = document.createElement("label"); o.innerHTML = ` <input type="checkbox" ${openOnly ? "checked" : ""}> not done only`;
+  o.querySelector("input").onchange = e => { openOnly = e.target.checked; draw(); }; el.appendChild(o);
+}
+
+function card(c, i) {
+  const s = st(c.id);
+  if (s.start === undefined) { s.start = c.event[0]; s.end = c.event[1]; }
+  const el = document.createElement("div"); el.className = "card"; el.dataset.i = i;
+  const left = document.createElement("div");
+  left.innerHTML = `<video preload="none" controls muted playsinline poster="clips/${c.id}.jpg" src="clips/${c.id}.mp4"></video>
+    <div class="vbar">recording time <span class="now">${clock(c.clip[0])}</span>
+      <button data-r="1">1x</button><button data-r="2">2x</button><button data-r="4">4x</button>
+      <button data-j="-3">-3 s</button><button data-j="3">+3 s</button></div>`;
+  const v = left.querySelector("video"), now = left.querySelector(".now");
+  v.ontimeupdate = () => { now.textContent = clock(c.clip[0] + v.currentTime); };
+  left.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { v.playbackRate = +b.dataset.r; v.play(); });
+  left.querySelectorAll("[data-j]").forEach(b => b.onclick = () => { v.currentTime = Math.max(0, v.currentTime + +b.dataset.j); });
+  const r = document.createElement("div");
+  const ex = c.existing.map(e => `<div class="ex"><b>${e.segment_id}</b>: ${SUBNAME[e.sublabel] ? e.sublabel : e.sublabel}
+      (${clock(e.start)}-${clock(e.end)})${e.note ? ` &mdash; <i>${e.note.replace(/</g, "&lt;")}</i>` : ""}
+      ${c.section === "FA" ? `<br>this label: <select data-seg="${e.segment_id}"><option value="">keep</option>${SUBS.flatMap(g => g[2]).map(([k]) => `<option value="${k}">${k}</option>`).join("")}</select>` : ""}</div>`).join("");
+  r.innerHTML = `<h3><span class="badge b-${c.section}">${c.section}</span>${c.recording} &nbsp; ${clock(c.event[0])}</h3>
+    <p class="why">${WHY[c.section]}${c.section === "MI" ? (c.box ? " Yellow box: the longest stop the pipeline found there (it may be another vehicle)." : " No yellow box: no stop was found in the area.") : ""}</p>
+    ${ex ? `<div>${c.section === "FA" ? "Labelled at this moment:" : "Existing label:"}${ex}</div>` : ""}
+    <div><b>${c.section === "UN" || c.section === "FA" ? "Vehicle in the yellow box" : "The vehicle this label is about"}</b></div>
+    ${SUBS.map(([g, name, items]) => `<div class="grp g-${g}"><b>${name}</b>${items.map(([k, t]) => `<button data-s="${k}">${t}</button>`).join("")}</div>`).join("")}
+    <div class="times">start (s) <input type="number" step="0.1" data-t="start"> <span class="mute" data-c="start"></span> <button data-n="start">= now</button>
+      &nbsp; end (s) <input type="number" step="0.1" data-t="end"> <span class="mute" data-c="end"></span> <button data-n="end">= now</button></div>
+    <div class="tags">${TAGS.map(([k, t]) => `<label><input type="checkbox" data-g="${k}"> ${t}</label>`).join("")}</div>
+    <textarea placeholder="note (optional)"></textarea>`;
+  const sel = () => r.querySelectorAll("[data-s]").forEach(b => b.classList.toggle("sel", b.dataset.s === s.sublabel));
+  r.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { s.sublabel = s.sublabel === b.dataset.s ? undefined : b.dataset.s; sel(); save(); });
+  sel();
+  const cl = () => r.querySelectorAll("[data-c]").forEach(x => x.textContent = clock(s[x.dataset.c]));
+  r.querySelectorAll("[data-t]").forEach(inp => { inp.value = s[inp.dataset.t]; inp.onchange = () => { s[inp.dataset.t] = +inp.value; cl(); save(); }; });
+  cl();
+  r.querySelectorAll("[data-n]").forEach(b => b.onclick = () => {
+    s[b.dataset.n] = Math.round((c.clip[0] + v.currentTime) * 10) / 10;
+    r.querySelector(`[data-t=${b.dataset.n}]`).value = s[b.dataset.n]; cl(); save(); });
+  s.tags = s.tags || [];
+  r.querySelectorAll("[data-g]").forEach(cb => { cb.checked = s.tags.includes(cb.dataset.g);
+    cb.onchange = () => { s.tags = s.tags.filter(x => x !== cb.dataset.g).concat(cb.checked ? [cb.dataset.g] : []); save(); }; });
+  s.existing = s.existing || {};
+  r.querySelectorAll("[data-seg]").forEach(se => { se.value = s.existing[se.dataset.seg] || "";
+    se.onchange = () => { if (se.value) s.existing[se.dataset.seg] = se.value; else delete s.existing[se.dataset.seg]; save(); }; });
+  const ta = r.querySelector("textarea"); ta.value = s.note || ""; ta.oninput = () => { s.note = ta.value; save(); };
+  el.append(left, r); return el;
+}
+
+function draw() {
+  const list = document.getElementById("list"); list.innerHTML = "";
+  CASES.forEach((c, i) => { if ((filter === "ALL" || c.section === filter) && !(openOnly && isDone(c))) list.appendChild(card(c, i)); });
+  if (!list.children.length) list.innerHTML = '<div class="empty">Nothing here.</div>';
+  progress();
+}
+
+const rv = document.getElementById("reviewer");
+rv.value = S.__reviewer || ""; rv.oninput = () => { S.__reviewer = rv.value; save(); };
+document.getElementById("dl").onclick = () => {
+  const labels = CASES.filter(c => S[c.id] && (S[c.id].sublabel || S[c.id].note || Object.keys(S[c.id].existing || {}).length)).map(c => {
+    const s = S[c.id];
+    return {id: c.id, section: c.section, recording: c.recording, sublabel: s.sublabel || null, start: s.start, end: s.end,
+            tags: s.tags || [], note: (s.note || "").trim(), existing: s.existing || {},
+            old: c.existing.map(e => e.segment_id), box: c.box, event_pipeline: c.event};
+  });
+  const blob = new Blob([JSON.stringify({page: KEY, reviewer: S.__reviewer || "", saved: new Date().toISOString(), labels}, null, 1)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "v5_review_labels.json"; a.click();
+};
+document.getElementById("ld").onclick = () => document.getElementById("file").click();
+document.getElementById("file").onchange = async e => {
+  const d = JSON.parse(await e.target.files[0].text());
+  for (const x of d.labels) S[x.id] = {sublabel: x.sublabel || undefined, start: x.start, end: x.end, tags: x.tags, note: x.note, existing: x.existing};
+  if (d.reviewer) S.__reviewer = d.reviewer;
+  rv.value = S.__reviewer || ""; save(); draw();
+};
+tabs(); draw();
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@ obstructs the tracks, from fixed-camera video, ideally in real time.
 **Start here**
 - **Runnable pipelines:** [`pipelines/README.md`](pipelines/README.md): YOLO only, V-JEPA only,
   V-JEPA + YOLO, occupancy monitor.
-- **Where every experiment is and how to run it:** [`experiments/README.md`](experiments/README.md) (E1–E41).
+- **Where every experiment is and how to run it:** [`experiments/README.md`](experiments/README.md) (E1–E45).
 - **Labelled dataset:** `railway_crossing_stops_v4` (557 clips; earlier v2 / v3 kept), on the project Google Drive. Its README describes every file.
 - **Research notes:** [`docs/research_grade_crossing_detection.md`](docs/research_grade_crossing_detection.md),
   [`docs/research_video_sensemaking.md`](docs/research_video_sensemaking.md).
@@ -473,7 +473,7 @@ day/night) and transferred to each recording by ORB + RANSAC between median back
     - more epochs or vision-tower adaptation;
     - and probably more labelled clips.
 
-## Later experiments (E13–E41, 2026-10-06 to 2026-10-19)
+## Later experiments (E13–E45, 2026-10-06 to 2026-10-27)
 
 Short entries. Each script's docstring gives its exact settings; the full write-up with figures is the extended report
 (not in git). Track 1 = a vehicle stopped on / too close to the tracks; Track 2 = anything in the crossing area for
@@ -659,6 +659,41 @@ Short entries. Each script's docstring gives its exact settings; the full write-
   - A100: about 1.5 min per 10 min of video.
   - VLM as a filter drops 3 of the 4 queue events: description only.
 
+### E42. Error analysis of the best pipeline, and mitigations, 2026-10-27
+- **Run (all in `experiments/best_pipeline/`):** `render.py` (annotated videos + review page), `error_analysis.py`,
+  `fixes.py`, `mitigations.py --cache`, then `mitigations.py`.
+- **Results** (`error_analysis.md`, `fixes_results.md`, `mitigations_results.md`):
+  - False alarms (14):
+    - 7 are cut-off cars in the bicentennial near-corner, whose too-close area runs to the image corner;
+    - 4 are 'stops' stitched from different passing vehicles;
+    - 3 are borderline cars waiting on the far side.
+  - About 16 of the 25 unlabelled alarms look like real events.
+  - Misses (23):
+    - 5 are detections that come after a short clip ends;
+    - 4 are slow vehicles on the rails;
+    - 5 are short or flickering stops;
+    - 4 are just under the 10% threshold on the far side;
+    - 2 are storm shake, 2 are glare or no box.
+  - Best mitigation: dwell-on-rails rule + 5% for far-side areas, 0.93 at 4.8/h (on-track 0.71).
+  - Rejected: strict stillness, ignoring cut-off boxes, the appearance check, 2.5 / 4 s.
+  - Labelling page for dataset v5 (`label_page.py`, `data/best_pipeline/label_v5/index.html`, local only): 103 cases
+    (34 unlabelled alarms, 18 false alarms, 18 misses of pipeline v2; 33 alarm-worthy clips noted 'On another road'),
+    one clip each with the zones and the alarm's box. `experiments/railwayvids/dataset/build_v5.py` turns the
+    downloaded `v5_review_labels.json` into `railway_crossing_stops_v5` (tested on made-up answers).
+
+### E43. Best pipeline v2: the E42 rules in the pipeline, 2026-10-27
+- **Run:** `python -m pipelines.best.run track1 --zones Z --out-dir D` and `score` per recording (on the E41 runs), then
+  `BEST_RESULTS=results_v2.md experiments/best_pipeline/evaluate.py --evaluate`; `render.py` re-renders the videos.
+- **Results** (`experiments/best_pipeline/results_v2.md`):
+  - Dwell rule + 5 % beyond the tracks are now the defaults (`--dwell-s 0 --far-share 0.10` = E41, checked).
+  - Track 1 0.93 at 4.8/h (E41 0.92 at 3.7/h); on the tracks 0.71 (0.68); with the CHECK queue 0.95.
+
+### E45. Frame stabilisation against storm shake, 2026-10-27
+- **Run:** `experiments/best_pipeline/stabilise.py` (occupancy monitor `FrameAligner`, frames registered to the empty view).
+- **Results** (`stabilise_results.md`): the camera moves <= 5 px around the storm misses (median 0.6 px); stabilising
+  changes nothing on calm recordings and loses 1 event in the storm. The storm misses are flickering boxes and short
+  stops, not camera shake. Rejected.
+
 ## Datasets built
 - **2026-10-02, 11:16: `railway_crossing_stops_v1`.** 281 segments.
   - Run: `python experiments/railwayvids/dataset/derive_labels.py && python experiments/railwayvids/dataset/build_dataset.py`.
@@ -666,6 +701,8 @@ Short entries. Each script's docstring gives its exact settings; the full write-
   - The same commands, which now read both reviewer files: `reviewer_labels_v1.json` and `reviewer_labels_yolo_only_v1.json`.
 - **2026-10-09: `railway_crossing_stops_v3`.** 519 segments: v2 + R. Gonzalez's labels + adjudication (E28). `build_v3.py`.
 - **2026-10-15: `railway_crossing_stops_v4`.** 557 segments: v3 + 38 V-JEPA candidates (E30). `build_v4.py`. Current version.
+- **v5 (pending labels):** v4 + the E42 review page answers (new segments at pipeline alarms, corrected labels, missed
+  stops extended to when the vehicle leaves, 'On another road' clips settled). `build_v5.py --labels data/v5_review_labels.json`.
 - **Track 2 labels:** `data/occupancy_gt/truth_v1.json` (every second of 3.8 h) and the 345-second test set (`deployment_tests/`).
 
 ## Next steps (as of 2026-10-19)
