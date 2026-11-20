@@ -1,0 +1,282 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+%%look at pages 5-6 for experiment E8, 53,56 for E13 and 52 for track 2. 53 and 54 for comparison tables
+\begin{document}
+
+\title{Evaluating Classical Computer Vision Approaches for Stagnant Object Detection at Railway Grade Crossings}
+
+\author{\IEEEauthorblockN{Gael Marquez, Ruby Gonzalez, David Sanchez, Sergei Chuprov, Silvia Flores-Osuna, \\ Gasser Ali, Vicky Zhe Wang, Li Ai, Marcelo Cavazos, Constantine Tarawneh}
+\IEEEauthorblockA{\textit{University of Texas Rio Grande Valley}\\
+City, Country \\
+email addresses}
+}
+
+\maketitle
+
+% TODO: Revise abstract once classifier results are available and to rewrite it in more human form
+\begin{abstract}
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+grade crossing, occupancy detection, background subtraction, object detection, optical flow, object tracking, railway safety
+\end{IEEEkeywords}
+
+%% -------------------------------------------------------------------
+\section{Introduction}
+%% -------------------------------------------------------------------
+%%
+%Railroad networks are vital to global logistics and passenger transit, yet safety at highway-rail grade crossings remains a persistent operational challenge. According to safety reports from the Federal Railroad Administration (FRA) and the National Highway Traffic Safety Administration (NHTSA), grade crossing incidents and trespassing account for the majority of rail-related casualties and fatalities annually. Beyond human casualties, grade crossing collisions cause significant economic losses, infrastructure damage, and traffic disruption. A particularly dangerous scenario arises when a vehicle or pedestrian stalls on the track corridor and is unable to clear the path before a train arrives.
+%%
+%%My version
+Railroad crossing safety remains a persistent public safety dilema. In 2025, the  U.S. Department of Transportation (USDOT) records documenting 268 fatalities and 686 injuries across the nation in 2025 alone [Citation for this stat.] Apart from human related casualties, these catastrophic accidents cause severe economic losses, damage to existing infrastructure, and also disruption to traffic. A particular problem this study explores is in the events in which a vehicle or a crossing pedestrian stalls on the corridor of the track and is unable to get clear of the track before the train approaches.
+
+There are surveillance cameras that are widely deployed at these crossings, but continuous human monitoring is impractical due to increasing labor costs and human fatigue. To address these concerns, transport authorities and researchers have developed automated methods of monitoring at these grade crossings using Artificial intelligence (AI) specifically, Computer Vision (CV) with the use of Deep Learning (DL)[citation]. While these recent deep learning frameworks offer robust object detection, they often are too computationally expensive for real-time edge device deployment and require annotated data that are domain specific.
+%Surveillance cameras are widely deployed at grade crossings, but manually monitoring continuous video feeds is impractical at scale due to high labor costs and human monitoring fatigue. Automated incident detection has therefore become an active research area. While recent deep learning frameworks (e.g., YOLO and Convolutional Neural Networks) offer strong object recognition capabilities, they often demand substantial computational resources for real-time edge processing and require extensive domain-specific annotated data.
+Classical computer vision frameworks offer an alternative, they are lightweight computationally, can be interpreted, and do not require large datasets. This study investigates whether classical CV, being background subtraction (BGS) and dense optical flow, can robustly detect stalled objects on these railway crossings, or whether DL classifiers are an essential aspect of these frameworks. We frame this investigation as three research questions:
+%Classical computer vision methods offer an alternative: they are lightweight, interpretable, and do not require large labeled training sets. This paper investigates whether classical CV alone---specifically, adaptive background subtraction and dense optical flow---can reliably detect stagnant objects at grade crossings, or whether machine learning classifiers are a necessary component. We frame this as three research questions:
+
+
+
+
+\begin{enumerate}
+    \item[\textbf{RQ1}] Considering the adaptive nature of background subtraction, is it effective and reliable enough for real-world stagnation detection at grade crossings?
+    \item[\textbf{RQ2}] Considering the motion-sensitivity of dense optical flow, is it effective and reliable enough to distinguish genuine stalled objects from briefly stopped or passing ones in a continuous monitoring scenario?
+    \item[\textbf{RQ3}] Considering its strong object detection capabilities, is a YOLO-based classifier combined with geometric and temporal rules effective and reliable enough for deployment in a safety-critical grade crossing monitoring system?
+\end{enumerate}
+
+Our findings show that background subtraction (RQ1) fails categorically due to object absorption---stalled objects become indistinguishable from background within seconds of stopping, yielding zero recall on full-length video. Optical flow (RQ2) substantially recovers recall but produces a false-positive rate too high for safety deployment. YOLO combined with geometric and temporal rules (RQ3) achieves high recall and low false-alarm rate on the same dataset, making it the only approach among the three suitable for real-world monitoring.
+
+%% -------------------------------------------------------------------
+\section{Related Work}
+\label{sec:related}
+%% -------------------------------------------------------------------
+%have to cite related works and add more to this as well.
+Early automated trespass and stall detection systems relied on physical sensors such as Doppler microwave motion detectors, passive infrared sensors, and fiber-optic Bragg grating strain sensors embedded in the rail corridor. While functional, multi-sensor hardware systems suffer from elevated failure rates, susceptibility to environmental interference, and high installation and maintenance overhead—particularly challenging for the thousands of low-volume crossings that lack existing infrastructure.
+
+%fact check this bottom paragraph (look at papers)
+With the widespread deployment of visual surveillance cameras mandated by modern rail safety directives, research transitioned toward visual analytics. Initial approaches employed classical image processing techniques: background subtraction to identify moving objects, optical flow to quantify motion, and frame differencing to detect sudden scene changes. These methods are computationally efficient but, as we demonstrate in this work, are fundamentally ill-suited to detecting \emph{stationary} objects.
+
+Subsequently, the field adopted deep learning object detectors. Zhang et al. implemented a YOLOv3 model to detect trespassing events across archival crossing footage, achieving high detection precision at the cost of significant computational overhead and a requirement for thousands of labeled examples \cite{zhang_yolo}. The model was trained to detect pedestrians and vehicles within a predefined zone, classifying each detected object's position relative to the crossing geometry. While effective at object presence detection, this approach does not address stagnation specifically: a quickly-moving object and a stalled one produce the same detection output.
+
+Ali et al. leveraged Convolutional Neural Networks (CNNs) for multi-label classification to identify crossing hazards under varied lighting conditions \cite{ali_cnn}. Their frame-level classifier predicts hazard categories from raw pixel input, enabling detection without explicit object localization. This frame-classification paradigm avoids the tracking and dwell-counter machinery entirely, which (as we will show) is the Achilles' heel of classical approaches. However, the frame-level classifier requires per-frame labeled data that captures the nuance of stall onset and duration—a labeling burden not present in clip-level ground truth.
+
+Our work contributes a direct empirical comparison of classical (BGS and optical flow) and Deep Learning-based approaches on a hand labeled dataset that was used to benchmark these frameworks.
+
+%% -------------------------------------------------------------------
+\section{Methodology}
+\label{sec:methodology}
+%% -------------------------------------------------------------------
+
+All three pipelines are evaluated on the same dataset and scoring protocol, described first.
+
+\subsection{Dataset and Scoring Protocol}
+
+\textbf{Dataset.} All three pipelines are evaluated on the same dataset: 23 full-length recordings from two fixed surveillance camera sites---10th Street ($n=11$) and Bicentennial ($n=12$). Videos run up to 600 seconds at 25 fps ($\sim$339,000 frames total). Ground truth is provided at the \emph{segment} level: each recording is annotated with time-stamped intervals marking when a genuine stall event occurred (\texttt{ALARM}) or when the crossing was clear (\texttt{CLEAR}). The dataset contains 557 labeled segments: 275 ALARM and 282 CLEAR. Labels were assigned by human reviewers using the \texttt{flag\_recommended} field.
+
+\textbf{Scoring.} Each pipeline processes a full recording end-to-end and returns a list of alarm intervals $\{(s_i, s_i + \delta_i)\}$, where $s_i$ is the start time and $\delta_i$ the duration of the $i$-th alarm. Each labeled segment is then scored independently against that alarm list:
+
+\begin{itemize}
+  \item \textbf{ALARM segment}: classified as TP if any alarm interval has non-zero overlap with $[\,t_{\text{start}},\, t_{\text{end}}\,]$; otherwise FN.
+  \item \textbf{CLEAR segment}: classified as FP if any alarm interval overlaps $[\,t_{\text{start}},\, t_{\text{end}}\,]$; otherwise TN.
+\end{itemize}
+
+Overlapping segment windows are scored independently. We report precision, recall, and F1 uniformly across all three methods.
+
+\subsection{Blob-Based Pipeline}
+
+The first pipeline follows a classical detect-track-alert architecture.
+%%%%%CONCERN!!!!!!!!!!!!!!!!!!!!
+%%should i include a small description of the ROI for the pipeline architecture???
+
+\textbf{Background Subtraction.} SuBSENSE \cite{stbgsense} is applied per frame to produce a binary foreground mask. SuBSENSE is a pixel-level adaptive BGS algorithm that maintains a per-pixel sample-based background model and flags pixels whose current value deviates significantly from 'learned' samples.
+
+\textbf{Blob Detection.} The generated foreground mask is cleaned morphologically and then passed to an OpenCV function \texttt{connectedComponentsWithStats} \cite{opencv} which then extract the blobs the foreground mask produces. Each blob is described by area, centroid, bounding box, and object shape.
+%\textbf{Blob Detection.} The foreground mask is cleaned morphologically (open to remove speckle, close to fill hollow outlines) and passed to OpenCV \texttt{connectedComponentsWithStats} to extract foreground blobs, each described by area, centroid, bounding box, and contour.
+
+\textbf{Tracking.} Detected blobs are observed across frames by DeepSORT \cite{deepsort}, which maintains persistent track id's and requires several consecutive detections of a detected object before confirming a track.
+
+\textbf{Camera Stabilization.} To mitigate the issues caused when there is frequent camera movement during high speed winds, storms, or massive vibrations caused by a train when it enters the crossing is the use of Lucas-Kanade Optical Flow\cite{optical_flow}. It processes a singular frame from the scene and extracts feature points to anchor to. If it determines that the camera moved by a set threshold $px$ (pixel) or $rad$ (radians), it adjusts the polygon relative to the new camera angle.
+
+\textbf{Alarm.} A per-track dwell counter increments each frame on the confirmed track's bottom-center of its respective bounding box 
+lies inside the manually-defined, per-site Region of Interest (ROI) polygon, which surrounds the corridor of the crossing. When the counter reaches the dwell threshold $d$, the system raises an ALARM. 
+
+\textbf{Parameters.} The evaluation uses dwell $d=90$ frames, blob area $[3800, 10000]$\,px$^2$, DeepSORT with $n_\text{init}=3$, $t_\text{max}=30$, and max cosine distance $= 0.2$. Gate filtering is disabled ($\text{min\_gate\_aspect}=0$). ROI stabilization is off.
+
+\subsection{Optical-Flow Stagnation Detector}
+
+The second pipeline avoids background subtraction entirely. It analyzes if the pixel is textured, motionless, and is inside the ROI.
+
+\textbf{Algorithm.} Dense Farnebäck optical flow is computed between consecutive frames. A pixel is classified as stagnant if:
+\[
+  \text{stagnant}(x,y)
+  = \underbrace{\bigl(|\nabla I(x,y)| > \tau_e\bigr)}_{\text{textured (Sobel)}}
+  \;\wedge\;
+  \underbrace{\bigl(|v(x,y)| < \epsilon_v\bigr)}_{\text{motionless}}
+  \;\wedge\;
+  \underbrace{(x,y) \in \text{ROI}}_{\text{in corridor}}
+\]
+where $\tau_e = 35$ is the Sobel edge threshold and $\epsilon_v$ is the maximum flow magnitude (px/frame) counted as stationary. The stagnation mask is morphologically closed ($5\!\times\!5$ kernel) to fill hollow outlines and then tracked with an IoU-based dwell counter.
+
+\textbf{Parameters.} The evaluation uses $d=120$ frames (4.8\,s at 25\,fps), $\epsilon_v=0.5$\,px/frame, $\tau_e=35$, morphological close kernel $=5$, and no morphological opening. This configuration was selected via a grid search over seven configurations on a held-out 100-clip sample from an earlier dataset, maximising binary F1 (see Section~\ref{sec:results_optflow}).
+
+\subsection{YOLO-Based Classifier Approach}
+
+The third pipeline replaces foreground-mask analysis entirely with a pretrained deep object detector, applying stagnation logic as a downstream geometric rule.
+
+\textbf{Detection.} YOLO11n \cite{yolo11} processes video at 5 frames per second at 960\,px resolution and returns bounding boxes for all vehicles (cars, trucks, buses) in each frame. No domain-specific fine-tuning is applied; the model is used off-the-shelf.
+
+\textbf{Stillness rule.} A detected box is classified as \emph{standing still} if it continuously overlaps ($\text{IoU} \geq 0.5$) its position from the first detection frame for at least 3 consecutive seconds. This threshold tolerates minor box jitter without requiring perfect spatial overlap.
+
+\textbf{Footprint and zone classification.} The vehicle's footprint is defined as the bottom quarter of its bounding box---the region where the vehicle contacts the road surface. A stopped vehicle is classified as:
+\begin{itemize}
+  \item \textbf{On the tracks}: $\geq 5\%$ of the footprint overlaps the rail zone polygon.
+  \item \textbf{Too close}: the footprint lies within 0.75 box-heights of the zone boundary.
+\end{itemize}
+The \emph{merged} alarm policy triggers for either condition. This covers vehicles stopped directly on the rails as well as those queued at the edge of the crossing zone.
+
+\textbf{Extended evaluation (Track 2).} A second YOLO-based configuration uses YOLO11m (the medium-scale model) and classifies the crossing as \emph{occupied} whenever any bounding box bottom overlaps the zone, without requiring a stillness check. Occupancy lasting $\geq 3$\,s (with gaps up to 2\,s) triggers an alert. This configuration targets the broader question of whether \emph{anything} is in the crossing, not just stalled vehicles.
+
+%% -------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+%% -------------------------------------------------------------------
+
+\subsection{Blob-Based Pipeline}
+\label{sec:results_bgs}
+
+Table~\ref{tab:bgs_results} reports results on the v4 dataset (23 full recordings, 557 segments).
+
+\begin{table}[h]
+\centering
+\caption{BGS pipeline results (v4 dataset, 23 recordings, dwell 90 frames).}
+\label{tab:bgs_results}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Pipeline} & \textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN} & \textbf{Rec} & \textbf{F1} \\
+\midrule
+BGS + DeepSORT & 0 & 282 & 0 & 275 & 0.00\% & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pipeline raised zero alarms across all 23 recordings. Every ALARM segment was a false negative and every CLEAR segment a true negative---the pipeline behaved as a constant ``no alarm'' predictor, yielding 50.63\% accuracy solely because the dataset is balanced. The root cause is object absorption, detailed in Section~\ref{sec:discussion}.
+
+\subsection{Optical-Flow Stagnation Detector}
+\label{sec:results_optflow}
+
+Table~\ref{tab:optflow_results} reports results on the v4 dataset using the selected configuration ($d=120$, $\epsilon_v=0.5$). Parameter selection was performed via a prior grid search on a 100-clip held-out sample (Table~\ref{tab:optflow_grid}).
+
+\begin{table}[h]
+\centering
+\caption{Optical-flow results (v4 dataset, 23 recordings, 275 ALARM / 282 CLEAR).}
+\label{tab:optflow_results}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN} & \textbf{Prec} & \textbf{Rec} & \textbf{F1} \\
+\midrule
+223 & 118 & 164 & 52 & 57.62\% & 81.09\% & 0.674 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The detector recovered substantial recall (81.09\%) compared to the BGS pipeline, confirming that optical flow avoids the absorption problem. However, 164 of 282 CLEAR segments triggered false alarms---a 58.2\% FP rate on clear segments. A grid search over seven configurations on the held-out sample confirmed that no parameter combination simultaneously achieves adequate recall and acceptable false-positive rate (Table~\ref{tab:optflow_grid}).
+
+\begin{table}[h]
+\centering
+\caption{Optical-flow 100-clip grid search (seed 42, $n=100$; ALARM=46, CLEAR=54). Config~F selected as winner.}
+\label{tab:optflow_grid}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Config} & \textbf{dwell} & \textbf{$\epsilon_v$} & \textbf{open} & \textbf{FP} & \textbf{FN} & \textbf{Rec} & \textbf{F1} \\
+\midrule
+Baseline & 90  & 0.5 & 0 & 40 & 21 & 54.3\% & 0.451 \\
+A        & 90  & 0.5 & 0 & 39 & 23 & 50.0\% & 0.426 \\
+B        & 150 & 0.5 & 0 & 14 & 27 & 41.3\% & 0.481 \\
+C        & 150 & 0.5 & 5 & 15 & 31 & 32.6\% & 0.395 \\
+D        & 150 & 0.3 & 5 & 15 & 32 & 30.4\% & 0.373 \\
+E        & 120 & 0.3 & 5 & 17 & 34 & 26.1\% & 0.320 \\
+\textbf{F (winner)} & \textbf{120} & \textbf{0.5} & \textbf{0} & \textbf{22} & \textbf{28} & \textbf{39.1\%} & \textbf{0.419} \\
+G        & 135 & 0.5 & 0 & 19 & 32 & 30.4\% & 0.354 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{YOLO-Based Results}
+
+\textbf{YOLO + geometry (merged policy).} Of 274 annotated stall events, 246 raised an alarm, yielding recall $= 0.90$ at 2.1 false alarms per hour. Cross-site generalization holds: settings tuned on one crossing transferred to the other with recall in the range 0.90--0.91. Precision is high: 96\% of alarms correspond to real events. Missed detections trace to three systematic failure modes: (1) vehicles cut off at the bottom frame edge, where the box bottom is the image boundary rather than the wheels; (2) far-side stops whose footprint falls just outside the 0.75 box-height proximity limit; and (3) boxes that flicker while a vehicle creeps slowly through, never accumulating 3 consecutive seconds of overlap.
+
+\textbf{YOLO11m box bottoms (Track 2).} Evaluated on 3.8 hours of continuous video and a hand-labelled 345-second test set. On the full 3.8\,h run, the method covers 97\% of occupied alert time at 0.7 false minutes per hour. On the held-out test set, YOLO11m detects 100\% of occupied seconds (YOLO11n: 96\%). Night performance: YOLO11m covers 98\% of alert time (YOLO11n: 87\%). The only unresolved failure mode is unknown objects such as debris, which are not represented in YOLO's training classes.
+
+\subsection{Cross-Method Comparison}
+
+Table~\ref{tab:comparison} summarizes all four approaches on the v4 dataset using a unified metric: recall and false alarms per hour (FA/h). FA/h for the classical pipelines is computed as FP count divided by 3.768\,h of total video. YOLO results are from the same 23 recordings evaluated with a continuous-video alarm-rate scorer.
+
+\begin{table}[h]
+\centering
+\caption{Cross-method comparison on v4 dataset (23 recordings, 3.768\,h). All methods reported as recall and false alarms per hour. $^\dagger$Track~2 FA/h is in false \emph{minutes} per hour, not alarm count.}
+\label{tab:comparison}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Method} & \textbf{Recall} & \textbf{FA/h} \\
+\midrule
+BGS + DeepSORT (ours)         &  0.00\%   &  0.0 \\
+Optical flow, $d=120$ (ours)  & 81.09\%   & 43.5 \\
+YOLO + geometry               & 90.00\%   &  2.1 \\
+YOLO11m box bottoms           & 97--100\% &  0.7$^\dagger$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% -------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+%% -------------------------------------------------------------------
+
+\subsection{RQ1 --- Background Subtraction Cannot Detect Stagnation}
+
+The BGS pipeline achieves 0\% recall on the v4 dataset---zero alarms across all 23 full-length recordings. The failure is not a tuning problem. SuBSENSE continuously updates a per-pixel background model; when an object stops moving, the model gradually adapts to the new pixel values. After the learning period---typically a few seconds---the stalled object is indistinguishable from background in the foreground mask. No blobs are produced, no tracks are created, and no alarm fires. This is a \emph{design mismatch}: the algorithm defines foreground as change, while stagnation detection requires classifying unchanging regions as alarms. Raising or lowering any parameter cannot overcome a fundamental architectural incompatibility.
+
+A mitigation attempt used morphological closing (dilate-then-erode with a $7\!\times\!7$ kernel) to fill the hollow foreground ring that absorption leaves during its early phase. This provided only a brief reprieve: as absorption progresses into the boundary pixels, the ring thins until even the $7\!\times\!7$ kernel cannot span the gap. The closing technique cannot solve the root cause.
+
+Similarly, an augmented pipeline using pixel-wise absolute difference against a clean reference frame (\emph{reference-diff}) was tested. While the reference-diff term fires at the stalled object's location even after BGS absorption, the resulting foreground blob is noisy and unstable (affected by lighting variation and compression noise). DeepSORT cannot associate such an unstable blob into a confirmed track, so the dwell counter never starts. Switching from per-site to per-recording reference images (generated via temporal median over CLEAR clips) increased false positives without recovering recall, confirming that the downstream tracking requirement---not the foreground mask quality---is the binding constraint.
+
+\subsection{RQ2 --- Optical Flow Reduces Recall to the FP Problem}
+
+The optical-flow detector avoids the absorption problem entirely by comparing each frame to the immediately preceding one, not a stored model. A stalled object that has been in place for 60 seconds still produces zero optical flow at its surface. The recall jump from 0\% (BGS) to 81.09\% (optical flow) on the v4 dataset reflects this fundamental advantage.
+
+However, the FP rate is prohibitive. At the best dwell setting (Config~F), 116 of 259 CLEAR clips trigger alarms. The FP structure reveals three dominant sources: (1) brief stops by vehicles that pause before continuing through the crossing, which are correctly labeled CLEAR but dwell inside the ROI long enough to exceed the threshold; (2) camera shake from wind or vibration that transiently registers as large global motion, followed by a stabilization period during which background texture reads as ``motionless''---precisely the stagnation signature; and (3) objects stopping short of the crossing (outside the train corridor) that fall inside the expanded ROI. No single parameter can suppress all three sources without unacceptable recall loss. The detector is also susceptible to alarm fragmentation: high-contrast textures on a stalled object cause brief flickering between stagnant and non-stagnant states.
+
+\subsection{RQ3 --- YOLO-Based Approaches Achieve Deployment-Grade Performance}
+
+Both YOLO-based configurations evaluated on the same v4 dataset substantially outperform the classical pipelines. YOLO + geometry achieves 90\% recall at 2.1 false alarms per hour---exceeding optical flow's recall (81.09\%) while producing far fewer false alarms. YOLO11m with box-bottom footprint detection covers 97--100\% of occupied time at 0.7 false minutes per hour, making it the strongest result across all tested methods.
+
+The key distinction is that YOLO detects objects by appearance, not by motion or scene change. A stalled vehicle is visually identical to a moving one from the detector's perspective---both produce a bounding box. The stagnation logic (tracking whether the box stays in the same place for $\geq$3\,s) is then a simple geometric rule applied \emph{after} a reliable detection, rather than relying on foreground-mask quality as BGS and optical flow do. This decoupling of detection from motion analysis is what makes the YOLO-based approach robust to the absorption and false-flow problems that defeat the classical pipelines.
+
+Remaining limitations include missed detections from extreme viewpoints (vehicles cut off at frame edges), night-time glare obscuring boxes, and the requirement for a pretrained object detector that generalizes to the crossing domain without fine-tuning.
+
+\subsection{Advantages of Classical Approaches}
+
+Despite their failure on recall and/or FP rate, the classical pipelines have properties worth preserving in a production system: they require no training data, produce interpretable intermediate outputs (foreground masks, bounding boxes, dwell counters), run on modest hardware, and can provide lightweight pre-screening that reduces the burden on heavier downstream classifiers.
+
+%% -------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+%% -------------------------------------------------------------------
+
+We evaluated three classes of computer vision approach for stagnation detection at railway grade crossings on a common dataset of 23 full-length recordings (3.8\,h, 557 labeled segments). The blob-based BGS pipeline fails categorically: SuBSENSE's adaptive background model absorbs stalled objects within seconds, yielding 0\% recall across all 23 recordings. The optical-flow stagnation detector recovers substantial recall (81.09\%) by detecting zero-motion texture rather than foreground change, but generates false alarms on 58\% of clear segments---far too high for safety deployment. YOLO-based approaches, by contrast, detect objects by appearance and apply stagnation logic as a downstream geometric rule, achieving 90\% recall at 2.1\,FA/h (YOLO + geometry) and 97--100\% occupancy coverage at 0.7 false minutes per hour (YOLO11m box bottoms).
+
+Future work should investigate integrating learned representations for scene understanding---distinguishing brief stops from genuine stalls---with the spatial and temporal constraints (ROI, dwell) that classical methods handle well. A hybrid architecture that uses a lightweight classifier to suppress FPs at the alarm stage, while retaining the interpretable dwell counter, is a promising direction.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

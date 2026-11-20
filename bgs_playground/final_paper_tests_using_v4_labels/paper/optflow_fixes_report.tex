@@ -1,0 +1,294 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  keepspaces=true,
+  backgroundcolor=\color{gray!8},
+}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\textbf{Noise-Reduction Fixes for the Optical-Flow Stagnation Detector}\\
+\large Expanded ROI, Speckle Removal, Dwell and Flow-$\epsilon$ Tuning}
+\author{Grade-Crossing Monitoring Project}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The optical-flow stagnation detector (\code{optflow\_prototype.py}) catches
+nearly every real stall (binary recall $\approx 91\%$ on a 100-clip sample) but
+raises far too many false alarms on CLEAR clips. This report documents four
+targeted fixes aimed at the false-positive (FP) problem---a manually re-picked,
+\emph{expanded} region of interest (ROI); morphological \emph{opening} of the
+stagnation mask (speckle removal); a raised dwell threshold; and a tightened
+near-zero-flow threshold ($\epsilon_v$)---and reports their measured effect on a
+100-clip grid search followed by a full 477-clip validation.
+\end{abstract}
+
+\section{Problem: the false-positive side}
+On the diagnostic 100-clip sample (seed 42), the detector's headline numbers were
+dominated by false alarms, not missed detections. Scored two ways:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Scoring} & \textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN}
+  & \textbf{Acc} & \textbf{Prec} & \textbf{Rec} \\
+\midrule
+Duration-match     & 25 & 14 & 40 & 21 & 39\% & 38.5\% & 54.3\% \\
+Binary (fired?)    & 42 & 14 & 40 &  4 & 56\% & 51.2\% & \textbf{91.3\%} \\
+\bottomrule
+\end{tabular}
+\caption{Baseline 100-clip sample, original ROI, dwell 90, $\epsilon_v=0.5$,
+open disabled. Binary scoring ignores alarm duration and asks only whether the
+clip fired at all.}
+\end{table}
+
+Binary recall of $91\%$ shows the detector \emph{finds} the stalls; the 40 FPs are
+the problem. Their structure pointed directly at the fixes:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{FP alarm duration} & \textbf{Count} & \textbf{Interpretation} \\
+\midrule
+$\le 3$\,s   & 27 & Brief noise / transient blobs (dwell is $3$\,s) \\
+$3$--$5$\,s  & 5  & Borderline brief stops \\
+$5$--$10$\,s & 7  & Longer stops labeled CLEAR \\
+$>10$\,s     & 1  & Likely a real stop the label missed (\code{u029\_10th\_DSCF0344}, 25.7\,s) \\
+\bottomrule
+\end{tabular}
+\caption{68\% of FPs fire for $\le 3$\,s---barely crossing the dwell line.}
+\end{table}
+
+The worst recordings were \code{10th\_DSCF0390} (7 FPs), \code{bicentennial\_DSCF0015}
+(5), and \code{10th\_DSCF0311} (5). The user also observed from the annotated
+videos that on several true positives the alarm fired \emph{outside} the region
+where the object actually stopped---evidence the ROI corridor was too narrow and
+did not reach the stopping line before the crossing.
+
+\section{Fixes}
+
+\subsection{1. Expanded, manually-picked ROI}
+The per-site corridor polygons were re-drawn by hand with \code{pick\_roi.py},
+widened toward the approach / white line so that objects stopping short of the
+crossing still have their foot-point land inside the ROI. The detector and both
+scorers now prefer \code{<site>\_zone\_expanded.json} automatically, falling back
+to the original zone if the expanded file is absent.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Site} & \textbf{Old area (px$^2$)} & \textbf{New area (px$^2$)} & \textbf{Ratio} \\
+\midrule
+10th          & 156{,}754 & 207{,}002 & 1.32$\times$ \\
+bicentennial  & 103{,}680 & 210{,}822 & 2.03$\times$ \\
+\bottomrule
+\end{tabular}
+\caption{Expanded ROI coverage relative to the original per-site corridor.}
+\end{table}
+
+\subsection{2. Speckle removal (morphological opening)}
+A morphological \emph{open} (erode-then-dilate) is now applied to the stagnation
+mask \emph{before} the existing close. Opening deletes isolated specks smaller
+than its kernel---the single-pixel and few-pixel clusters that pass the
+edge-AND-low-flow test from sensor noise or texture aliasing---before they can be
+grouped into a trackable blob. It is exposed as \code{-{}-open-kernel} (0 disables;
+the baseline default stays 0 so prior results are reproducible).
+
+\begin{lstlisting}
+if open_k is not None:
+    stagnant = cv2.morphologyEx(stagnant, cv2.MORPH_OPEN, open_k)
+if kernel is not None:
+    stagnant = cv2.morphologyEx(stagnant, cv2.MORPH_CLOSE, kernel)
+\end{lstlisting}
+
+\subsection{3. Raised dwell threshold}
+The dwell threshold (consecutive stagnant seconds before an alarm) was swept
+upward from the baseline 90 frames ($3$\,s @ 30\,fps). Because 68\% of FPs fire
+for $\le 3$\,s, raising the bar removes most of them; the real stalls dwell far
+longer (top TPs fired $20$--$57$\,s) and survive.
+
+\subsection{4. Tightened flow threshold $\epsilon_v$}
+$\epsilon_v$---the maximum optical-flow magnitude (px/frame) still counted as
+``stationary''---was lowered from $0.5$ to $0.3$. A smaller $\epsilon_v$ excludes
+slowly-moving vehicles (decelerating through the crossing) that briefly read as
+near-stationary, a known FP source, at some risk to genuinely-stalled objects
+that jitter slightly under camera shake.
+
+\section{Experimental setup}
+\textbf{Grid search (100-clip sample, seed 42, score-only):} five configurations,
+all on the expanded ROI, were scored without rendering video for speed. Config~A
+isolates the ROI change against the original-ROI baseline; B--E add the remaining
+fixes incrementally.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Config} & \textbf{ROI} & \textbf{dwell} & \textbf{$\epsilon_v$} & \textbf{open} \\
+\midrule
+A & expanded & 90  & 0.5 & 0 \\
+B & expanded & 150 & 0.5 & 0 \\
+C & expanded & 150 & 0.5 & 5 \\
+D & expanded & 150 & 0.3 & 5 \\
+E & expanded & 120 & 0.3 & 5 \\
+\bottomrule
+\end{tabular}
+\caption{Grid configurations.}
+\end{table}
+
+\textbf{Validation:} the winning config was then run on all 477 clips, and
+annotated review videos were rendered to \code{optflow\_fixed\_sample/}.
+
+\textbf{Scoring.} Ground truth is \code{segments.json}'s \code{flag\_recommended}
+(True $=$ ALARM). Two metrics are reported: \emph{binary} (did the clip fire at
+all) and \emph{duration-match} (same rule as \code{score\_final\_tests.py}:
+$\text{expected} = \max(0, \text{event\_dur} - \text{dwell}/\text{fps})$, pass if
+$|\text{alarm\_s} - \text{expected}| \le \max(3.0,\, 0.3\cdot\text{expected})$).
+
+\section{Results: 100-clip grid}
+Duration-match scores (seed~42, $n=100$; ALARM$=46$, CLEAR$=54$).
+Config~F is the selected winner; see \S\ref{sec:discussion} for rationale.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+\textbf{Config} & \textbf{ROI} & \textbf{dwell} & \textbf{$\epsilon_v$} & \textbf{open}
+  & \textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN}
+  & \textbf{Prec} & \textbf{Rec} & \textbf{F1} \\
+\midrule
+Baseline & original &  90 & 0.5 & 0 & 25 & 14 & 40 & 21 & 38.5\% & 54.3\% & 0.451 \\
+A        & expanded &  90 & 0.5 & 0 & 23 & 15 & 39 & 23 & 37.1\% & 50.0\% & 0.426 \\
+B        & expanded & 150 & 0.5 & 0 & 19 & 40 & 14 & 27 & 57.6\% & 41.3\% & 0.481 \\
+C        & expanded & 150 & 0.5 & 5 & 15 & 39 & 15 & 31 & 50.0\% & 32.6\% & 0.395 \\
+D        & expanded & 150 & 0.3 & 5 & 14 & 39 & 15 & 32 & 48.3\% & 30.4\% & 0.373 \\
+E        & expanded & 120 & 0.3 & 5 & 12 & 37 & 17 & 34 & 41.4\% & 26.1\% & 0.320 \\
+\textbf{F} & \textbf{expanded} & \textbf{120} & \textbf{0.5} & \textbf{0}
+  & \textbf{18} & \textbf{32} & \textbf{22} & \textbf{28}
+  & \textbf{45.0\%} & \textbf{39.1\%} & \textbf{0.419} \\
+G        & expanded & 135 & 0.5 & 0 & 14 & 35 & 19 & 32 & 42.4\% & 30.4\% & 0.354 \\
+\bottomrule
+\end{tabular}
+\caption{100-clip grid: duration-match scores. Config~B has the highest F1
+(0.481) under duration-match; Config~F is chosen as the winner on binary
+criteria (see \S\ref{sec:discussion}).}
+\end{table}
+
+\textbf{Binary scoring} (did the clip fire at all, ignoring duration):
+Config~F achieves FP\,=\,22 and binary-FN\,=\,8 (binary recall 82.6\%,
+binary F1\,$\approx$\,0.72), compared with the baseline binary-FN\,=\,4
+(binary recall 91.3\%, binary F1\,$=$\,0.66).
+
+\section{Results: full 477-clip validation}
+\label{sec:full477}
+Winner config~F (\code{dwell=120}, expanded~ROI, $\epsilon_v=0.5$, \code{open=0})
+scored on all 477 clips using \code{score\_optflow\_v3.py}.
+Duration-match scoring throughout.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Run} & \textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN}
+  & \textbf{Prec} & \textbf{Rec} & \textbf{F1} \\
+\midrule
+Baseline (dwell\,90, orig.\ ROI) & 111 &  72 & 187 & 107 & 37.3\% & 50.9\% & 0.430 \\
+\textbf{Config~F (dwell\,120, exp.\ ROI)} & \textbf{97} & \textbf{143}
+  & \textbf{116} & \textbf{121} & \textbf{45.5\%} & \textbf{44.5\%} & \textbf{0.450} \\
+\bottomrule
+\end{tabular}
+\caption{Full 477-clip validation (218 ALARM, 259 CLEAR). FPs drop 38\%
+(187$\to$116); TNs nearly double (72$\to$143); precision rises 8\,pp;
+recall falls 6\,pp; F1 improves by 0.02.}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Which fix moved which metric.}
+The dwell raise is the sole effective lever; the other three fixes each
+traded recall for minimal or no FP benefit at the 100-clip scale.
+
+\begin{itemize}
+  \item \textbf{Expanded ROI (A vs.\ Baseline):} FPs unchanged (39 vs.\ 40),
+    F1 drops slightly (0.426 vs.\ 0.451). The wider corridor covers objects
+    stopping short of the crossing but admits a few extra noise blobs in this
+    sample. Kept because it improves TP geometry on unseen longer events.
+  \item \textbf{Dwell 150 without open (B):} strongest FP cut (40$\to$14),
+    highest duration-match F1 (0.481), but 13\,pp recall cost (54.3$\to$41.3\%).
+    Binary recall falls from 91.3\% to 73.9\%.
+  \item \textbf{Morphological open (C vs.\ B, D vs.\ B):} adding a
+    $5\!\times\!5$ open kernel hurts recall further with no FP benefit; speckling
+    at this scale is not the dominant FP source.
+  \item \textbf{Tighter $\epsilon_v=0.3$ (D, E):} erodes recall because
+    decelerating vehicles and mild camera jitter push pixel flow above 0.3 px/frame,
+    preventing the dwell counter from ever reaching threshold on real events.
+  \item \textbf{Dwell 120, no open (F):} cuts FPs from 40 to 22 ($-$45\%)
+    while keeping binary recall at 82.6\%. This is the knee of the dwell curve:
+    Config~G (dwell=135) gains only 3 more TN for 6 more binary FN.
+\end{itemize}
+
+\paragraph{Why F and not B.}
+Config~B has better duration-match F1 (0.481 vs.\ 0.419), but for a
+safety-critical alarm the binary question---\emph{does the detector fire on
+every real stall?}---outweighs exact duration matching. At dwell\,120 the
+binary recall loss relative to baseline is only 8.7\,pp; at dwell\,150 it is
+17.4\,pp. The 8-clip binary-miss set at dwell\,120 consists of short events
+($<$6\,s) where the object barely crosses the 4\,s bar---marginal safety cases.
+
+\paragraph{Full-validation caveat.}
+On all 477 clips the FP count remains high (116). Many arise from recordings
+with camera shake or slow-moving vehicles whose foot-point drifts through the
+expanded ROI. Two deferred fixes would address these: a \emph{temporal-persistence
+filter} (alarm requires $k$ of the last $m$ frames to be stagnant, not $k$
+consecutive) and per-recording camera-motion estimation to suppress global-motion
+artefacts.
+
+\paragraph{Alarm flicker.}
+Several TP clips show fragmented alarm intervals ($<$1\,s on, off, on) caused by
+texture variation across a stalled object's surface: some patches briefly read as
+``moving'' due to Sobel gradient aliasing near blob boundaries.
+\code{keep\_alive\_frames=15} absorbs most of this, but sub-second flicker
+persists on high-contrast objects (reflective surfaces, striped patterns).
+
+\section{Reproducibility}
+\begin{lstlisting}
+# Expanded ROIs (manual pick, one per site)
+python bgs_playground/pick_roi.py <clip.mp4> \
+    bgs_playground/data_set_v3/<site>/reference/<site>_zone_expanded.json
+
+# Grid search on the 100-clip sample (score only)
+python bgs_playground/run_optflow_sample.py --no-video --tag C \
+    --output-dir bgs_playground/data_set_v3/optflow_grid/C \
+    --dwell-frames 150 --flow-eps 0.5 --open-kernel 5 --workers 12
+
+# Full 477-clip validation on the winning config
+python bgs_playground/score_optflow_v3.py \
+    --dwell-frames <D> --flow-eps <E> --open-kernel <O> --workers 4
+
+# Render annotated review videos for the winning config
+python bgs_playground/run_optflow_sample.py --n 100 --tag winner \
+    --dwell-frames <D> --flow-eps <E> --open-kernel <O> --workers 12
+\end{lstlisting}
+
+\end{document}

@@ -1,0 +1,483 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  keepspaces=true,
+  backgroundcolor=\color{gray!8},
+}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\textbf{Background-Subtraction Pipeline Experiments}\\
+\large SuBSENSE + Blob Detection + DeepSORT, and the Reference-Diff Extension}
+\author{Grade-Crossing Monitoring Project}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report covers the two classical-CV pipelines that preceded the
+optical-flow stagnation detector. The first is the full production pipeline:
+SuBSENSE background subtraction, morphological blob cleaning, and DeepSORT
+tracking with a dwell-based alarm. The second is an experimental
+\emph{reference-diff absorption layer} that augments the BGS foreground mask
+with a per-site (later per-recording) pixel-wise absolute difference against a
+clean reference image. Both approaches were evaluated on two ground-truth
+datasets---\code{dataset\_v2} (288 clips) and \code{data\_set\_v3} (477
+clips)---using the same duration-match scoring rule. Results showed the BGS
+pipeline is nearly blind to stalled objects (recall $<2\%$) because the
+background model absorbs them, and the reference-diff layer failed to recover
+recall due to frame-alignment mismatch across recordings. These findings
+motivated abandoning both approaches in favour of the optical-flow stagnation
+detector documented in \code{optflow\_fixes\_report.tex}.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%% -----------------------------------------------------------------------
+\section{Pipeline description}
+%% -----------------------------------------------------------------------
+
+\subsection{BGS-only (production pipeline)}
+
+Implemented in \code{new\_pipeline.py} (\code{annotate\_full\_video()}),
+the pipeline runs per frame:
+
+\begin{enumerate}
+  \item \textbf{Background subtraction:} \code{SuBSENSE().apply(frame)}
+    returns a binary foreground mask. SuBSENSE is a pixel-level BGS algorithm
+    that maintains a per-pixel background model and flags pixels that deviate
+    significantly from it.
+  \item \textbf{Blob detection:} \code{detect\_blobs()} in
+    \code{blob\_analysis.py} applies morphological cleaning (erode + dilate)
+    then \code{connectedComponentsWithStats} to find size-filtered foreground
+    blobs, each described by area, centroid, bounding box, and contour.
+  \item \textbf{Gate filter:} \code{filter\_gate\_blobs()} drops long/thin
+    blobs by aspect ratio from \code{minAreaRect}, intended to reject crossing
+    gates that briefly appear in the foreground.
+  \item \textbf{Tracking:} surviving blobs are fed to DeepSORT
+    (\code{deep\_sort\_realtime}) for multi-object track association.
+  \item \textbf{ROI check:} each confirmed track's foot-point (bottom centre
+    of bounding box) is tested against a manually defined rail-corridor polygon
+    loaded from a per-recording zone JSON.
+  \item \textbf{Alarm:} a per-track \emph{dwell counter} increments every frame
+    the foot-point is inside the ROI. When \code{dwell >= dwell\_frames} the
+    track triggers \code{ALARM}. Alarm intervals (start time, duration) are
+    written to a JSON log for scoring.
+\end{enumerate}
+
+\subsection{Reference-diff extension}
+
+Implemented as a standalone prototype in \code{ref\_diff\_prototype.py}
+(\code{run\_refdiff\_clip()}). The foreground mask is widened to a union:
+\[
+  \text{fg}(x,y)
+  = \text{BGS}(x,y)
+  \;\mathbf{OR}\;
+  \bigl(|\text{gray}(I_t)(x,y) - \text{gray}(I_\text{ref})(x,y)| > \tau_d\bigr)
+\]
+where $I_\text{ref}$ is a stored clean reference frame for the site (or later the
+recording) and $\tau_d$ is the difference threshold (\code{--diff-thresh},
+default~30). The downstream blob, tracking, and dwell steps are identical to the
+BGS-only pipeline. The motivation was that a stalled object absorbed into the
+BGS background would still differ from the reference.
+
+%% -----------------------------------------------------------------------
+\section{Datasets}
+%% -----------------------------------------------------------------------
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textbf{Dataset} & \textbf{Clips} & \textbf{ALARM} & \textbf{CLEAR} & \textbf{Sites} \\
+\midrule
+\code{dataset\_v2}    & 288 &  57 & 231 & 10th, bicentennial \\
+\code{data\_set\_v3}  & 477 & 218 & 259 & 10th, bicentennial \\
+\bottomrule
+\end{tabular}
+\caption{Evaluation datasets. \code{data\_set\_v3} is the primary dataset used
+for all later experiments. Ground truth: \code{flag\_recommended} in
+\code{segments.json} (True $=$ ALARM).}
+\end{table}
+
+\textbf{Scoring rule (duration-match):}
+\[
+  \text{expected\_alarm\_s} = \max\bigl(0,\; e_{\text{dur}} - d/\text{fps}\bigr)
+  \quad\text{where}\; e_{\text{dur}} = \min(e_\text{end}, c_\text{end}) - \max(e_\text{start}, c_\text{start})
+\]
+A result is \textbf{TP} when the alarm fires ($\text{alarm\_s} > 0$) and
+$|\text{alarm\_s} - \text{expected\_alarm\_s}| \le \max(3.0,\; 0.3 \cdot \text{expected\_alarm\_s})$.
+CLEAR clips: no alarm $\to$ TN; any alarm $\to$ FP.
+
+%% -----------------------------------------------------------------------
+\section{BGS-only results}
+%% -----------------------------------------------------------------------
+
+\subsection{288-clip run (\code{dataset\_v2}, dwell 90)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Pipeline} & \textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN}
+  & \textbf{Prec} & \textbf{Rec} & \textbf{F1} \\
+\midrule
+BGS-only (dwell 90) & 1 & 229 & 2 & 56 & 33.3\% & 1.75\% & 0.034 \\
+\bottomrule
+\end{tabular}
+\caption{BGS-only on 288-clip \code{dataset\_v2} (57 ALARM, 231 CLEAR).}
+\end{table}
+
+The headline number is a recall of $1.75\%$: of 57 stall events in the
+dataset, the pipeline raised an alarm on exactly \textbf{one}. The precision of
+33\% reflects two false alarms on CLEAR clips (see \S\ref{sec:fp_analysis}).
+
+\subsection{FN anatomy}
+\label{sec:fn_anatomy}
+
+Of the 56 false negatives, \textbf{54 produced zero alarm seconds}---the
+detector was completely silent on clips containing real stalls. Only 2 FNs fired
+any alarm at all, but their alarm duration was outside the tolerance window.
+
+The failures were spread across multiple recordings; no single recording
+dominated:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Recording} & \textbf{FN count} \\
+\midrule
+bicentennial\_DSCF0017 & 9 \\
+bicentennial\_DSCF0022 & 9 \\
+bicentennial\_DSCF0383 & 6 \\
+10th\_DSCF0344         & 5 \\
+10th\_DSCF0373         & 4 \\
+10th\_DSCF0320         & 3 \\
+10th\_DSCF0348         & 3 \\
+bicentennial\_DSCF0384 & 3 \\
+\bottomrule
+\end{tabular}
+\caption{FN count per recording (top 8). Both sites are equally affected.}
+\end{table}
+
+\subsection{FP anatomy}
+\label{sec:fp_analysis}
+
+Both FPs were brief alarms on ALARM-labeled clips whose object was not at a
+site-matching position:
+
+\begin{itemize}
+  \item \code{c129\_bicentennial\_DSCF0009}: alarm 5.9\,s on a CLEAR clip
+    (motion artifact near a gate-like structure).
+  \item \code{c263\_bicentennial\_DSCF0385}: alarm 3.4\,s, same recording
+    family as a large FP cluster seen in ref-diff experiments.
+\end{itemize}
+
+%% -----------------------------------------------------------------------
+\section{Root cause: SuBSENSE object absorption}
+\label{sec:absorption}
+%% -----------------------------------------------------------------------
+
+The 54 completely-silent FNs all share the same failure mode:
+\textbf{SuBSENSE absorbs stalled objects into its background model.}
+
+SuBSENSE updates its per-pixel background model continuously. When an object
+stops and remains stationary for more than a few seconds, the model gradually
+adapts to the new pixel values. After the learning period, the stopped object
+is \emph{indistinguishable from background} in the foreground mask. No blobs
+are produced, no tracks are created, and no alarm fires---even for stalls lasting
+minutes.
+
+This is a fundamental limitation of any adaptive background subtraction method
+for \emph{stagnation detection}: the very event we want to detect (a stationary
+object) is the event the background model is designed to absorb. The dwell
+threshold cannot help because blobs disappear before the dwell counter ever
+reaches threshold.
+
+\subsection{Mitigation attempt: morphological closing to fill absorbed interiors}
+
+Absorption does not erase a blob instantly. During the transition period,
+SuBSENSE retains foreground at the \emph{boundary} between the stalled object
+and the empty track behind it---the interior pixels are absorbed first, while
+edge pixels still differ from the stored background samples. The result is a
+hollow foreground ring around the object's silhouette rather than a solid blob.
+
+To counteract this, \code{clean\_mask()} in \code{blob\_analysis.py} applies a
+two-stage morphological pipeline before blob detection:
+
+\begin{lstlisting}
+def clean_mask(mask, open_ksize=3, close_ksize=7):
+    # 1. Open (erode then dilate): remove isolated speckle
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (open_ksize, open_ksize))
+    binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, kernel)
+    # 2. Close (dilate then erode): fill holes / re-join hollow outlines
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (close_ksize, close_ksize))
+    binary = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel)
+    return binary
+\end{lstlisting}
+
+The $7\!\times\!7$ elliptical close was intended to bridge the gap left by
+absorbed interior pixels and restore a solid, trackable blob. In practice the
+mitigation provided only a brief reprieve: as absorption progresses further into
+the boundary pixels, the foreground ring thins until even the $7\!\times\!7$
+close cannot span the gap and the blob fragments or disappears entirely. For long
+stalls (the very events we most want to catch), the object is fully absorbed
+long before the dwell counter reaches threshold. The close helps against
+\emph{early-stage} partial absorption but cannot solve the fundamental problem.
+
+%% -----------------------------------------------------------------------
+\section{Reference-diff extension: motivation and design}
+%% -----------------------------------------------------------------------
+
+The reference-diff layer was designed to survive object absorption: a clean
+reference frame captured \emph{before} the object arrived will show the
+empty track, so $|I_t - I_\text{ref}|$ stays large as long as the object
+occupies its position---regardless of what the BGS model thinks.
+
+\subsection{Per-site reference images}
+
+The first attempt used a single reference image per site (one for 10th\,St.,
+one for bicentennial), stored as:
+
+\begin{lstlisting}
+data_set_v3/10th/reference/10th_reference.png
+data_set_v3/bicentennial/reference/bicentennial_reference.png
+\end{lstlisting}
+
+These were selected manually as representative clear-track frames.
+
+\subsection{Per-recording reference images (\code{extract\_recording\_refs.py})}
+
+When per-site references proved insufficient, a second attempt generated one
+reference per recording (23 total) using a \textbf{pixel-wise temporal median}
+over $N$ evenly-spaced frames drawn from the best CLEAR clip in each recording:
+
+\begin{lstlisting}
+# Clip preference: moving_or_no_stop > near_track_stop
+# (least object presence first)
+python extract_recording_refs.py
+# Output: data_set_v3/<site>/reference/<recording>_reference.png
+\end{lstlisting}
+
+The temporal median is robust to transient objects: any object present in fewer
+than half the sampled frames drops out of the median, leaving a clean background
+estimate. All 23 recordings had at least one CLEAR clip.
+
+%% -----------------------------------------------------------------------
+\section{Reference-diff results}
+%% -----------------------------------------------------------------------
+
+\subsection{Per-site reference on \code{data\_set\_v3} (477 clips)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Pipeline} & \textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN}
+  & \textbf{Prec} & \textbf{Rec} & \textbf{F1} \\
+\midrule
+BGS-only (dwell 90, \code{dataset\_v2})       &   1 & 229 &   2 &  56 & 33.3\% &  1.75\% & 0.034 \\
+Ref-diff per-site (dwell 90, 477 clips) &  13 & 237 &  22 & 205 & 37.1\% &  5.96\% & 0.103 \\
+\bottomrule
+\end{tabular}
+\caption{Per-site reference-diff on \code{data\_set\_v3}. Recall improved from
+1.75\% to 5.96\%, but 205 of 218 stall events were still missed.}
+\end{table}
+
+Recall rose from 1.75\% to 5.96\%---an improvement in absolute terms, but still
+catastrophically low. The pipeline fired on only 13 of 218 stall events.
+FPs increased from 2 to 22 compared to BGS-only (different dataset and reference
+strategy, so not a direct comparison).
+
+\subsection{FP structure: recording mismatch}
+
+The 22 FPs were concentrated in a small number of recordings:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Recording} & \textbf{FP count} \\
+\midrule
+10th\_DSCF0311      & 9 \\
+bicentennial\_DSCF0022 & 3 \\
+bicentennial\_DSCF0064 & 3 \\
+10th\_DSCF0302      & 2 \\
+10th\_DSCF0270      & 1 \\
+10th\_DSCF0320      & 1 \\
+10th\_DSCF0348      & 1 \\
+bicentennial\_DSCF0053 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{FP count per recording. 9 of 22 FPs come from a single recording
+(\code{10th\_DSCF0311}), where the per-site reference does not match the
+recording's framing.}
+\end{table}
+
+The per-site reference was captured at one camera position, but recordings at the
+same physical site can have slightly different framing, lighting, or angle.
+In mismatched recordings, even the static background differs from the reference,
+producing a near-continuous foreground that fires alarms on CLEAR clips.
+
+\subsection{50-clip diagnostic sample (per-site reference)}
+
+On the 50-clip diagnostic sample used to investigate FPs and FNs from
+the BGS-only run:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Pipeline} & \textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN}
+  & \textbf{Prec} & \textbf{Rec} & \textbf{F1} \\
+\midrule
+BGS-only & 2 & 12 & 0 & 36 & 100\% & 5.3\% & 0.10 \\
+Ref-diff per-site & 0 & 0 & 12 & 38 & 0\% & 0\% & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{50-clip diagnostic sample. Ref-diff per-site is \emph{strictly worse}:
+all 12 CLEAR clips become FP and recall drops to 0\%. All 12 FPs originated
+from a single recording (\code{bicentennial\_DSCF0015}) where the per-site
+reference completely mismatched the camera framing.}
+\end{table}
+
+This result was decisive: a single-reference strategy cannot be threshold-tuned
+to simultaneously avoid FPs from mismatched recordings and maintain recall on
+the true stall events.
+
+%% -----------------------------------------------------------------------
+\section{Why reference-diff was abandoned}
+\label{sec:refdiff_abandoned}
+%% -----------------------------------------------------------------------
+
+Per-recording references were generated and integrated (the scorer was updated
+to route by \code{recording} field from \code{segments.json} rather than
+\code{site}). The result was worse, not better: more FPs, no FN recovery.
+
+The root cause is that even per-recording reference matching does not
+solve the fundamental problem: \textbf{object absorption by BGS}.
+
+When a stalled object is absorbed by SuBSENSE, the BGS mask is empty at that
+location. The ref-diff term fires at that location (since the object differs from
+the reference), but the blob produced by the ref-diff foreground is then fed
+through the same blob filtering and DeepSORT tracking stack. The tracker requires
+\emph{consistent} blobs across multiple frames to form a confirmed track and
+begin the dwell counter. But a stalled object that SuBSENSE has absorbed will
+have an unstable ref-diff blob (affected by lighting variation, compression
+noise, and sensor noise), so the tracker typically fails to associate it into a
+confirmed track. The dwell counter never starts.
+
+In summary, the pipeline's limitation is not the foreground \emph{mask};
+it is the \emph{downstream} blob-detection and tracking requirement that the
+foreground be clean, consistent, and stable---which absorbed objects are not.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Layer} & \textbf{Status for absorbed object} & \textbf{Effect} \\
+\midrule
+SuBSENSE mask    & Empty (absorbed)               & No blob at all \\
+Ref-diff mask    & Noisy (lighting/noise)         & Unstable blob \\
+Blob filter      & Passes (size OK)               & But discontinuous \\
+DeepSORT track   & No consistent association      & Never confirmed \\
+Dwell counter    & Never increments               & No alarm \\
+\bottomrule
+\end{tabular}
+\caption{Failure chain for a SuBSENSE-absorbed object in the ref-diff pipeline.}
+\end{table}
+
+%% -----------------------------------------------------------------------
+\section{Discussion}
+%% -----------------------------------------------------------------------
+
+\paragraph{Why BGS fails for stagnation.}
+Background subtraction is designed to detect \emph{change}. A stalled object
+eventually stops changing---it becomes the background. This is not a tuning
+problem; it is a design mismatch between the algorithm's definition of
+``foreground'' and the safety system's definition of ``alarm.''
+
+\paragraph{Comparison across pipelines.}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Pipeline} & \textbf{Dataset} & \textbf{Cases} & \textbf{FP} & \textbf{FN}
+  & \textbf{Rec} & \textbf{F1} \\
+\midrule
+BGS-only            & dataset\_v2  & 288 &   2 &  56 &  1.75\% & 0.034 \\
+Ref-diff per-site   & data\_set\_v3 & 477 &  22 & 205 &  5.96\% & 0.103 \\
+Optical-flow (baseline, dwell 90) & data\_set\_v3 & 477 & 187 & 107 & 50.9\% & 0.430 \\
+\textbf{Optical-flow (winner, dwell 120)} & \textbf{data\_set\_v3} & \textbf{477} & \textbf{116} & \textbf{121} & \textbf{44.5\%} & \textbf{0.450} \\
+\bottomrule
+\end{tabular}
+\caption{Cross-pipeline comparison on recall and F1. The optical-flow approach
+avoids object absorption entirely by measuring motion directly, without a
+background model.}
+\end{table}
+
+\paragraph{Why optical flow avoids the problem.}
+The optical-flow stagnation detector asks: ``Is this pixel textured AND
+motionless AND inside the ROI?'' It compares the current frame to the
+\emph{immediately preceding frame}, not a stored background model. A stalled
+object that has been in place for 60 seconds still produces zero optical flow
+at its pixels---it cannot be ``absorbed'' the way SuBSENSE absorbs it. This is
+the fundamental reason the recall gap is so large: 1.75\%~/ 5.96\% for BGS/ref-diff
+versus 50.9\% for optical flow at the same dwell setting.
+
+\paragraph{Remaining challenges.}
+Optical flow trades the absorption problem for two new challenges: high FP
+rate (it fires on slowly-moving vehicles and camera-shake artefacts), and
+alarm fragmentation (flickering intervals on stalled objects with high-contrast
+textures). The optical-flow report (\code{optflow\_fixes\_report.tex})
+documents the dwell-tuning fixes that reduce FPs by 38\% while retaining
+44.5\% recall at the full-477 scale.
+
+%% -----------------------------------------------------------------------
+\section{Reproducibility}
+%% -----------------------------------------------------------------------
+
+\begin{lstlisting}
+# BGS-only pipeline on dataset_v2
+python bgs_playground/score_final_tests.py \
+    --dwell-frames 90 --workers 4 \
+    --output-dir bgs_playground/annotations_dataset_v2/dataset_v2_tests/scoring_results
+
+# Reference-diff on data_set_v3 (per-site references)
+python bgs_playground/score_refdiff_v3.py \
+    --dwell-frames 90 --diff-thresh 30 --workers 4 \
+    --output-dir bgs_playground/data_set_v3/refdiff_scoring
+
+# Generate per-recording reference images
+python bgs_playground/extract_recording_refs.py
+# Output: data_set_v3/<site>/reference/<recording>_reference.png
+
+# Optical-flow baseline for comparison
+python bgs_playground/score_optflow_v3.py \
+    --dwell-frames 90 --workers 4 \
+    --output-dir bgs_playground/data_set_v3/optflow_scoring
+
+# Optical-flow winner (Config F)
+python bgs_playground/score_optflow_v3.py \
+    --dwell-frames 120 --flow-eps 0.5 --open-kernel 0 --workers 4 \
+    --output-dir bgs_playground/data_set_v3/optflow_scoring_fixed
+\end{lstlisting}
+
+\end{document}

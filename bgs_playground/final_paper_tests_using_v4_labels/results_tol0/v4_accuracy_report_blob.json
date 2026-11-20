@@ -1,0 +1,5336 @@
+{
+  "pipeline": "blob",
+  "args": {
+    "pipeline": "blob",
+    "dwell_frames": 90,
+    "tolerance": 0.0,
+    "flow_eps": 0.5,
+    "open_kernel": 0
+  },
+  "overall": {
+    "tp": 0,
+    "tn": 282,
+    "fp": 0,
+    "fn": 275,
+    "accuracy": 50.63,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+  },
+  "per_recording": {
+    "10th_DSCF0270": {
+      "site": "10th",
+      "metrics": {
+        "tp": 0,
+        "tn": 19,
+        "fp": 0,
+        "fn": 6,
+        "accuracy": 76.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "10th_DSCF0302": {
+      "site": "10th",
+      "metrics": {
+        "tp": 0,
+        "tn": 19,
+        "fp": 0,
+        "fn": 12,
+        "accuracy": 61.29,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "10th_DSCF0304": {
+      "site": "10th",
+      "metrics": {
+        "tp": 0,
+        "tn": 8,
+        "fp": 0,
+        "fn": 5,
+        "accuracy": 61.54,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "10th_DSCF0311": {
+      "site": "10th",
+      "metrics": {
+        "tp": 0,
+        "tn": 25,
+        "fp": 0,
+        "fn": 8,
+        "accuracy": 75.76,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "10th_DSCF0315": {
+      "site": "10th",
+      "metrics": {
+        "tp": 0,
+        "tn": 12,
+        "fp": 0,
+        "fn": 13,
+        "accuracy": 48.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "10th_DSCF0320": {
+      "site": "10th",
+      "metrics": {
+        "tp": 0,
+        "tn": 7,
+        "fp": 0,
+        "fn": 10,
+        "accuracy": 41.18,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "10th_DSCF0344": {
+      "site": "10th",
+      "metrics": {
+        "tp": 0,
+        "tn": 11,
+        "fp": 0,
+        "fn": 13,
+        "accuracy": 45.83,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "10th_DSCF0348": {
+      "site": "10th",
+      "metrics": {
+        "tp": 0,
+        "tn": 9,
+        "fp": 0,
+        "fn": 20,
+        "accuracy": 31.03,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "10th_DSCF0373": {
+      "site": "10th",
+      "metrics": {
+        "tp": 0,
+        "tn": 15,
+        "fp": 0,
+        "fn": 10,
+        "accuracy": 60.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "10th_DSCF0375": {
+      "site": "10th",
+      "metrics": {
+        "tp": 0,
+        "tn": 13,
+        "fp": 0,
+        "fn": 15,
+        "accuracy": 46.43,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "10th_DSCF0390": {
+      "site": "10th",
+      "metrics": {
+        "tp": 0,
+        "tn": 20,
+        "fp": 0,
+        "fn": 6,
+        "accuracy": 76.92,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0009": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 6,
+        "fp": 0,
+        "fn": 8,
+        "accuracy": 42.86,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0015": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 16,
+        "fp": 0,
+        "fn": 5,
+        "accuracy": 76.19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0017": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 3,
+        "fp": 0,
+        "fn": 21,
+        "accuracy": 12.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0022": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 8,
+        "fp": 0,
+        "fn": 18,
+        "accuracy": 30.77,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0053": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 13,
+        "fp": 0,
+        "fn": 5,
+        "accuracy": 72.22,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0064": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 17,
+        "fp": 0,
+        "fn": 11,
+        "accuracy": 60.71,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0066": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 13,
+        "fp": 0,
+        "fn": 14,
+        "accuracy": 48.15,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0069": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 14,
+        "fp": 0,
+        "fn": 12,
+        "accuracy": 53.85,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0350": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 14,
+        "fp": 0,
+        "fn": 5,
+        "accuracy": 73.68,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0383": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 5,
+        "fp": 0,
+        "fn": 17,
+        "accuracy": 22.73,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0384": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 12,
+        "fp": 0,
+        "fn": 21,
+        "accuracy": 36.36,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "bicentennial_DSCF0385": {
+      "site": "bicentennial",
+      "metrics": {
+        "tp": 0,
+        "tn": 3,
+        "fp": 0,
+        "fn": 20,
+        "accuracy": 13.04,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "segments": [
+    {
+      "segment_id": "y001_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 0.0,
+      "event_end_s": 21.4,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u011_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 23.1,
+      "event_end_s": 29.4,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c001_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 32.7,
+      "event_end_s": 36.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u012_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 42.2,
+      "event_end_s": 49.1,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c002_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 72.7,
+      "event_end_s": 77.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u013_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 86.6,
+      "event_end_s": 107.4,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u014_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 125.2,
+      "event_end_s": 133.2,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u015_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 132.4,
+      "event_end_s": 137.1,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u044_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 140.7,
+      "event_end_s": 145.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c003_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 146.7,
+      "event_end_s": 150.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u016_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 151.6,
+      "event_end_s": 157.0,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_normal_clip9",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 180.8,
+      "event_end_s": 192.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u001_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 195.1,
+      "event_end_s": 215.4,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c005_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 218.7,
+      "event_end_s": 223.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u045_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 314.7,
+      "event_end_s": 319.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c006_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 323.7,
+      "event_end_s": 332.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip14",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 351.0,
+      "event_end_s": 363.3,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c008_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 397.7,
+      "event_end_s": 401.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c009_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 433.7,
+      "event_end_s": 442.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip15",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 449.1,
+      "event_end_s": 461.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y002_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 482.2,
+      "event_end_s": 496.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u046_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 497.7,
+      "event_end_s": 502.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u047_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 501.7,
+      "event_end_s": 506.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u017_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 506.6,
+      "event_end_s": 511.8,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u002_10th_DSCF0270",
+      "recording": "10th_DSCF0270",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 555.7,
+      "event_end_s": 562.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c011_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 12.7,
+      "event_end_s": 17.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip11",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 29.0,
+      "event_end_s": 39.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y003_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 45.4,
+      "event_end_s": 68.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y004_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 67.8,
+      "event_end_s": 80.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c013_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 83.7,
+      "event_end_s": 89.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c014_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 95.7,
+      "event_end_s": 101.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u003_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 112.2,
+      "event_end_s": 136.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "10th_normal_clip6",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 143.4,
+      "event_end_s": 155.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y005_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 155.8,
+      "event_end_s": 161.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "10th_normal_clip8",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 164.1,
+      "event_end_s": 174.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u018_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 180.7,
+      "event_end_s": 185.0,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c016_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 213.7,
+      "event_end_s": 219.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u048_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 240.7,
+      "event_end_s": 245.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c017_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 263.7,
+      "event_end_s": 269.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u004_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 273.2,
+      "event_end_s": 281.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u019_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 283.3,
+      "event_end_s": 288.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u020_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 289.0,
+      "event_end_s": 297.8,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c018_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 298.7,
+      "event_end_s": 302.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u049_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 337.7,
+      "event_end_s": 342.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y006_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 351.6,
+      "event_end_s": 374.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c019_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 388.7,
+      "event_end_s": 392.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c020_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 405.7,
+      "event_end_s": 411.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u021_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 414.3,
+      "event_end_s": 418.8,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u022_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 429.9,
+      "event_end_s": 434.0,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c021_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 441.7,
+      "event_end_s": 466.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c022_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 466.7,
+      "event_end_s": 470.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u050_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 475.7,
+      "event_end_s": 480.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c023_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 521.7,
+      "event_end_s": 525.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c024_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 541.7,
+      "event_end_s": 547.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c025_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 548.7,
+      "event_end_s": 554.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u005_10th_DSCF0302",
+      "recording": "10th_DSCF0302",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 571.6,
+      "event_end_s": 577.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u051_10th_DSCF0304",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 1.7,
+      "event_end_s": 6.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u052_10th_DSCF0304",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 19.7,
+      "event_end_s": 24.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u023_10th_DSCF0304",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 30.8,
+      "event_end_s": 35.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip12",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 37.1,
+      "event_end_s": 47.3,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u053_10th_DSCF0304",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 77.7,
+      "event_end_s": 82.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y007_10th_DSCF0304",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 103.4,
+      "event_end_s": 113.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y008_10th_DSCF0304",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 123.0,
+      "event_end_s": 146.4,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c028_10th_DSCF0304",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 152.7,
+      "event_end_s": 158.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u054_10th_DSCF0304",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 165.7,
+      "event_end_s": 171.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u055_10th_DSCF0304",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 232.7,
+      "event_end_s": 237.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c029_10th_DSCF0304",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 242.7,
+      "event_end_s": 246.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u056_10th_DSCF0304",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 247.7,
+      "event_end_s": 252.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip13",
+      "recording": "10th_DSCF0304",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 255.0,
+      "event_end_s": 267.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c031_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 2.9,
+      "event_end_s": 18.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c032_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 19.9,
+      "event_end_s": 24.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u057_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 27.9,
+      "event_end_s": 33.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u058_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 62.9,
+      "event_end_s": 67.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j030_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 70.9,
+      "event_end_s": 75.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u059_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 94.9,
+      "event_end_s": 99.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c033_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 119.9,
+      "event_end_s": 124.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c034_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 130.9,
+      "event_end_s": 139.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u060_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 140.9,
+      "event_end_s": 145.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u061_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 144.9,
+      "event_end_s": 150.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u062_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 152.9,
+      "event_end_s": 157.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y009_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 160.8,
+      "event_end_s": 173.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c035_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 235.9,
+      "event_end_s": 239.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c036_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 253.9,
+      "event_end_s": 260.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c037_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 265.9,
+      "event_end_s": 273.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u006_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 275.4,
+      "event_end_s": 281.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u024_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 280.7,
+      "event_end_s": 285.5,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u063_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 294.9,
+      "event_end_s": 299.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c038_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 303.9,
+      "event_end_s": 307.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c039_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 308.9,
+      "event_end_s": 312.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u064_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 339.9,
+      "event_end_s": 344.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j024_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 345.9,
+      "event_end_s": 349.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c040_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 390.9,
+      "event_end_s": 398.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c041_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 399.9,
+      "event_end_s": 403.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u065_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 409.9,
+      "event_end_s": 414.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip10",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 422.9,
+      "event_end_s": 433.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y010_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 440.4,
+      "event_end_s": 500.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u025_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 500.2,
+      "event_end_s": 515.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c043_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 520.9,
+      "event_end_s": 529.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c044_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 531.9,
+      "event_end_s": 535.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c045_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 535.9,
+      "event_end_s": 539.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j031_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 554.9,
+      "event_end_s": 559.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y011_10th_DSCF0311",
+      "recording": "10th_DSCF0311",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 568.2,
+      "event_end_s": 601.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y012_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 0.0,
+      "event_end_s": 38.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y013_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 38.8,
+      "event_end_s": 53.4,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c046_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 55.9,
+      "event_end_s": 60.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u066_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 67.9,
+      "event_end_s": 72.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c047_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 76.9,
+      "event_end_s": 80.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c048_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 80.9,
+      "event_end_s": 84.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c049_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 175.9,
+      "event_end_s": 179.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c050_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 185.9,
+      "event_end_s": 194.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y014_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 195.4,
+      "event_end_s": 200.6,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c051_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 203.9,
+      "event_end_s": 207.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u067_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 208.9,
+      "event_end_s": 213.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u068_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 213.9,
+      "event_end_s": 218.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y015_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 221.8,
+      "event_end_s": 316.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u069_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 322.9,
+      "event_end_s": 327.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u026_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 325.0,
+      "event_end_s": 329.3,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u070_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 326.9,
+      "event_end_s": 331.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u071_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 358.9,
+      "event_end_s": 368.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y016_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 393.2,
+      "event_end_s": 402.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c052_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 426.9,
+      "event_end_s": 431.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip2",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 446.9,
+      "event_end_s": 457.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u027_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 482.6,
+      "event_end_s": 496.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c054_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 537.9,
+      "event_end_s": 542.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c055_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 573.9,
+      "event_end_s": 577.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y017_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 581.8,
+      "event_end_s": 589.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c056_10th_DSCF0315",
+      "recording": "10th_DSCF0315",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 595.9,
+      "event_end_s": 599.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c057_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": -0.1,
+      "event_end_s": 29.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j025_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 38.9,
+      "event_end_s": 43.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_normal_clip5",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 65.9,
+      "event_end_s": 77.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u072_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 159.9,
+      "event_end_s": 164.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c058_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 182.9,
+      "event_end_s": 190.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c059_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 279.9,
+      "event_end_s": 286.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c060_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 318.9,
+      "event_end_s": 405.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y018_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 404.0,
+      "event_end_s": 420.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c061_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 430.9,
+      "event_end_s": 437.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u007_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 443.6,
+      "event_end_s": 471.4,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y019_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 480.0,
+      "event_end_s": 485.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip1",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 512.4,
+      "event_end_s": 523.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y020_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 530.6,
+      "event_end_s": 542.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y021_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 542.0,
+      "event_end_s": 547.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u073_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 550.9,
+      "event_end_s": 556.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u074_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 556.9,
+      "event_end_s": 565.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c063_10th_DSCF0320",
+      "recording": "10th_DSCF0320",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 589.9,
+      "event_end_s": 599.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip9",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 23.4,
+      "event_end_s": 34.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j010_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 60.9,
+      "event_end_s": 67.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j022_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 67.9,
+      "event_end_s": 73.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c065_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 75.9,
+      "event_end_s": 88.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u028_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 97.2,
+      "event_end_s": 105.0,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u029_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 104.2,
+      "event_end_s": 132.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c066_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 162.9,
+      "event_end_s": 167.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c067_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 168.9,
+      "event_end_s": 176.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c068_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 177.9,
+      "event_end_s": 185.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c069_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 189.9,
+      "event_end_s": 193.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c070_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 193.9,
+      "event_end_s": 200.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y022_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 200.2,
+      "event_end_s": 217.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c071_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 221.9,
+      "event_end_s": 233.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c072_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 321.9,
+      "event_end_s": 329.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c073_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 346.9,
+      "event_end_s": 354.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c074_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 359.9,
+      "event_end_s": 363.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u075_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 368.9,
+      "event_end_s": 373.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y023_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 393.8,
+      "event_end_s": 410.4,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y024_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 414.8,
+      "event_end_s": 462.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u076_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 466.9,
+      "event_end_s": 472.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u077_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 481.9,
+      "event_end_s": 488.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u078_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 532.9,
+      "event_end_s": 539.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_normal_clip4",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 549.9,
+      "event_end_s": 561.2,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u008_10th_DSCF0344",
+      "recording": "10th_DSCF0344",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 571.0,
+      "event_end_s": 601.2,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c075_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 1.9,
+      "event_end_s": 9.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c076_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 13.9,
+      "event_end_s": 17.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c077_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 28.9,
+      "event_end_s": 32.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u079_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 37.9,
+      "event_end_s": 42.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u080_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 41.9,
+      "event_end_s": 47.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c078_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 52.9,
+      "event_end_s": 56.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u081_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 58.9,
+      "event_end_s": 63.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c079_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 121.9,
+      "event_end_s": 125.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y025_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 125.4,
+      "event_end_s": 133.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y026_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 131.4,
+      "event_end_s": 141.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y027_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 141.4,
+      "event_end_s": 150.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c080_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 150.9,
+      "event_end_s": 160.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u030_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 171.2,
+      "event_end_s": 176.0,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip6",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 185.2,
+      "event_end_s": 195.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y028_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 244.6,
+      "event_end_s": 261.4,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c082_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 269.9,
+      "event_end_s": 276.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c083_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 276.9,
+      "event_end_s": 282.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y029_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 281.8,
+      "event_end_s": 321.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip7",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 334.2,
+      "event_end_s": 345.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "10th_normal_clip3",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 378.2,
+      "event_end_s": 389.8,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j033_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 414.9,
+      "event_end_s": 421.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j023_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 423.9,
+      "event_end_s": 428.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c085_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 438.9,
+      "event_end_s": 442.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y030_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 450.6,
+      "event_end_s": 456.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u082_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 455.9,
+      "event_end_s": 460.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c086_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 468.9,
+      "event_end_s": 473.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y031_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 474.0,
+      "event_end_s": 551.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u083_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 559.9,
+      "event_end_s": 564.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y032_10th_DSCF0348",
+      "recording": "10th_DSCF0348",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 581.0,
+      "event_end_s": 601.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c087_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 16.9,
+      "event_end_s": 20.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c088_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 27.9,
+      "event_end_s": 40.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y033_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 47.2,
+      "event_end_s": 135.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y034_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 135.0,
+      "event_end_s": 147.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u084_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 150.9,
+      "event_end_s": 161.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u085_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 161.9,
+      "event_end_s": 166.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c089_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 172.9,
+      "event_end_s": 178.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip8",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 180.9,
+      "event_end_s": 191.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c092_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 194.9,
+      "event_end_s": 198.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c093_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 218.9,
+      "event_end_s": 223.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c094_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 223.9,
+      "event_end_s": 249.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c095_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 250.9,
+      "event_end_s": 254.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u086_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 257.9,
+      "event_end_s": 262.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c096_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 278.9,
+      "event_end_s": 285.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y035_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 284.6,
+      "event_end_s": 289.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y036_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 299.8,
+      "event_end_s": 308.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u009_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 309.1,
+      "event_end_s": 317.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u087_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 395.9,
+      "event_end_s": 400.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_normal_clip7",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 425.4,
+      "event_end_s": 435.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_normal_clip2",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 440.9,
+      "event_end_s": 451.2,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u088_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 452.9,
+      "event_end_s": 460.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_normal_clip10",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 534.1,
+      "event_end_s": 545.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u089_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 547.9,
+      "event_end_s": 552.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c097_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 558.9,
+      "event_end_s": 562.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u090_10th_DSCF0373",
+      "recording": "10th_DSCF0373",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 581.9,
+      "event_end_s": 586.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y037_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 0.0,
+      "event_end_s": 4.4,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y038_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 13.2,
+      "event_end_s": 24.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y039_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 30.8,
+      "event_end_s": 91.4,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y040_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 91.0,
+      "event_end_s": 109.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c098_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 117.9,
+      "event_end_s": 123.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c099_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 124.9,
+      "event_end_s": 128.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c100_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 134.9,
+      "event_end_s": 139.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j005_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 142.9,
+      "event_end_s": 153.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j003_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 160.9,
+      "event_end_s": 175.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j015_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 177.9,
+      "event_end_s": 182.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j012_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 182.9,
+      "event_end_s": 193.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c101_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 199.9,
+      "event_end_s": 204.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j013_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 210.9,
+      "event_end_s": 218.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u091_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 238.9,
+      "event_end_s": 244.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u092_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 249.9,
+      "event_end_s": 255.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u093_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 254.9,
+      "event_end_s": 260.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y041_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 261.2,
+      "event_end_s": 269.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y042_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 281.6,
+      "event_end_s": 345.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c102_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 365.9,
+      "event_end_s": 369.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c103_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 374.9,
+      "event_end_s": 388.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j027_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 417.9,
+      "event_end_s": 421.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j026_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 435.9,
+      "event_end_s": 440.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_normal_clip1",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 457.9,
+      "event_end_s": 469.2,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j032_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 477.9,
+      "event_end_s": 481.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c104_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 486.9,
+      "event_end_s": 493.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u094_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 495.9,
+      "event_end_s": 500.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c105_10th_DSCF0375",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 504.9,
+      "event_end_s": 508.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip5",
+      "recording": "10th_DSCF0375",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 527.9,
+      "event_end_s": 539.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u095_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 8.9,
+      "event_end_s": 13.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y043_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 51.2,
+      "event_end_s": 61.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u096_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 60.9,
+      "event_end_s": 65.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u097_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 67.9,
+      "event_end_s": 72.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip3",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 88.1,
+      "event_end_s": 99.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c108_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 148.9,
+      "event_end_s": 152.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u031_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 154.3,
+      "event_end_s": 159.6,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c109_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 160.9,
+      "event_end_s": 165.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u098_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 165.9,
+      "event_end_s": 172.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c110_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 196.9,
+      "event_end_s": 202.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c111_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 226.9,
+      "event_end_s": 230.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u099_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 242.9,
+      "event_end_s": 247.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c112_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 272.9,
+      "event_end_s": 278.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c113_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 299.9,
+      "event_end_s": 303.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c114_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 308.9,
+      "event_end_s": 317.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y044_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 332.8,
+      "event_end_s": 338.0,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y045_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 334.6,
+      "event_end_s": 339.8,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c115_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 347.9,
+      "event_end_s": 351.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c116_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 368.9,
+      "event_end_s": 372.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "10th_ontracks_clip4",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": true,
+      "event_start_s": 379.1,
+      "event_end_s": 389.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u100_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 416.9,
+      "event_end_s": 421.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u101_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 443.9,
+      "event_end_s": 448.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c118_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 484.9,
+      "event_end_s": 496.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u102_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 523.9,
+      "event_end_s": 528.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u103_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 530.9,
+      "event_end_s": 536.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u104_10th_DSCF0390",
+      "recording": "10th_DSCF0390",
+      "site": "10th",
+      "flag_recommended": false,
+      "event_start_s": 545.9,
+      "event_end_s": 551.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c119_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 21.9,
+      "event_end_s": 35.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c120_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 44.9,
+      "event_end_s": 63.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_normal_clip6",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 123.2,
+      "event_end_s": 133.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c121_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 182.9,
+      "event_end_s": 186.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c122_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 203.9,
+      "event_end_s": 207.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip1",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 296.4,
+      "event_end_s": 307.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c124_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 338.9,
+      "event_end_s": 344.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c125_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 349.9,
+      "event_end_s": 354.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u032_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 415.7,
+      "event_end_s": 420.4,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y046_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 420.6,
+      "event_end_s": 426.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c126_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 444.9,
+      "event_end_s": 448.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c127_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 454.9,
+      "event_end_s": 458.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c128_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 459.9,
+      "event_end_s": 470.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c129_bicentennial_DSCF0009",
+      "recording": "bicentennial_DSCF0009",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 474.9,
+      "event_end_s": 587.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c130_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 4.9,
+      "event_end_s": 42.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c131_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 46.9,
+      "event_end_s": 81.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c132_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 82.9,
+      "event_end_s": 88.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u105_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 105.9,
+      "event_end_s": 113.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c133_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 121.9,
+      "event_end_s": 125.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u010_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 181.2,
+      "event_end_s": 229.6,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u106_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 230.9,
+      "event_end_s": 238.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u107_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 239.9,
+      "event_end_s": 244.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u108_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 252.9,
+      "event_end_s": 258.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u033_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 259.0,
+      "event_end_s": 263.2,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u109_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 260.9,
+      "event_end_s": 265.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u034_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 264.0,
+      "event_end_s": 273.4,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u035_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 308.1,
+      "event_end_s": 314.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y047_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 363.4,
+      "event_end_s": 368.4,
+      "result": "TN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip5",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 404.2,
+      "event_end_s": 414.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u110_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 492.9,
+      "event_end_s": 497.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c135_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 504.9,
+      "event_end_s": 508.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u111_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 526.9,
+      "event_end_s": 531.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u036_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 568.6,
+      "event_end_s": 572.6,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c136_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 580.9,
+      "event_end_s": 593.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c137_bicentennial_DSCF0015",
+      "recording": "bicentennial_DSCF0015",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 594.9,
+      "event_end_s": 599.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y048_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 0.0,
+      "event_end_s": 5.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y049_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 9.2,
+      "event_end_s": 67.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip6",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 70.2,
+      "event_end_s": 81.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c139_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 116.9,
+      "event_end_s": 199.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c140_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 205.9,
+      "event_end_s": 213.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip7",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 229.7,
+      "event_end_s": 240.4,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c143_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 244.9,
+      "event_end_s": 248.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c144_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 254.9,
+      "event_end_s": 265.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c145_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 265.9,
+      "event_end_s": 281.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c146_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 282.9,
+      "event_end_s": 291.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c147_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 291.9,
+      "event_end_s": 300.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c148_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 301.9,
+      "event_end_s": 316.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c149_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 316.9,
+      "event_end_s": 324.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u112_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 327.9,
+      "event_end_s": 332.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c150_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 337.9,
+      "event_end_s": 342.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y050_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 344.8,
+      "event_end_s": 367.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j011_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 451.9,
+      "event_end_s": 456.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c151_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 465.9,
+      "event_end_s": 469.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c152_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 477.9,
+      "event_end_s": 481.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_normal_clip5",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 493.4,
+      "event_end_s": 504.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u113_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 513.9,
+      "event_end_s": 518.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y051_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 570.4,
+      "event_end_s": 580.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y052_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 578.2,
+      "event_end_s": 593.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y053_bicentennial_DSCF0017",
+      "recording": "bicentennial_DSCF0017",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 594.8,
+      "event_end_s": 601.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c153_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": -0.1,
+      "event_end_s": 28.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u114_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 35.9,
+      "event_end_s": 45.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y054_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 56.8,
+      "event_end_s": 66.4,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip8",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 81.2,
+      "event_end_s": 91.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c155_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 96.9,
+      "event_end_s": 105.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c156_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 106.9,
+      "event_end_s": 156.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c157_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 172.9,
+      "event_end_s": 177.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u115_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 192.9,
+      "event_end_s": 200.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u116_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 201.9,
+      "event_end_s": 206.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c158_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 229.9,
+      "event_end_s": 301.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c159_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 335.9,
+      "event_end_s": 339.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c160_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 347.9,
+      "event_end_s": 354.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c161_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 358.9,
+      "event_end_s": 367.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c162_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 367.9,
+      "event_end_s": 373.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c163_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 426.9,
+      "event_end_s": 440.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j035_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 444.9,
+      "event_end_s": 448.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c164_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 452.9,
+      "event_end_s": 460.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u117_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 467.9,
+      "event_end_s": 472.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c165_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 477.9,
+      "event_end_s": 485.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c166_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 486.9,
+      "event_end_s": 494.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c167_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 494.9,
+      "event_end_s": 515.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c168_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 517.9,
+      "event_end_s": 534.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c169_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 535.9,
+      "event_end_s": 564.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c170_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 567.9,
+      "event_end_s": 571.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j001_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 581.9,
+      "event_end_s": 593.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j006_bicentennial_DSCF0022",
+      "recording": "bicentennial_DSCF0022",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 593.9,
+      "event_end_s": 599.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c171_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": -0.1,
+      "event_end_s": 4.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c172_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 13.9,
+      "event_end_s": 19.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c173_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 58.9,
+      "event_end_s": 120.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c174_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 120.9,
+      "event_end_s": 127.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u118_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 131.9,
+      "event_end_s": 141.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c175_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 176.9,
+      "event_end_s": 180.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y055_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 178.4,
+      "event_end_s": 185.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c176_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 215.9,
+      "event_end_s": 223.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip9",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 252.2,
+      "event_end_s": 263.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u119_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 354.9,
+      "event_end_s": 359.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u120_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 399.9,
+      "event_end_s": 405.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u121_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 406.9,
+      "event_end_s": 411.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j036_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 429.9,
+      "event_end_s": 433.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "bicentennial_normal_clip4",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 453.8,
+      "event_end_s": 465.2,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u122_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 463.9,
+      "event_end_s": 472.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u123_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 473.9,
+      "event_end_s": 479.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u124_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 486.9,
+      "event_end_s": 492.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u125_bicentennial_DSCF0053",
+      "recording": "bicentennial_DSCF0053",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 560.9,
+      "event_end_s": 566.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c180_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 6.7,
+      "event_end_s": 10.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u126_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 15.7,
+      "event_end_s": 21.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u127_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 20.7,
+      "event_end_s": 25.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c181_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 40.7,
+      "event_end_s": 90.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c182_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 98.7,
+      "event_end_s": 125.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c183_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 136.7,
+      "event_end_s": 140.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c184_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 161.7,
+      "event_end_s": 198.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y056_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 198.8,
+      "event_end_s": 203.8,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c185_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 212.7,
+      "event_end_s": 229.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip15",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 231.0,
+      "event_end_s": 243.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y057_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 290.6,
+      "event_end_s": 298.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u128_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 307.7,
+      "event_end_s": 315.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u037_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 331.8,
+      "event_end_s": 337.0,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c187_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 350.7,
+      "event_end_s": 354.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c188_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 357.7,
+      "event_end_s": 367.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c189_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 367.7,
+      "event_end_s": 378.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y058_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 378.6,
+      "event_end_s": 389.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c190_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 425.7,
+      "event_end_s": 431.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u129_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 440.7,
+      "event_end_s": 445.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u130_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 450.7,
+      "event_end_s": 455.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u131_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 457.7,
+      "event_end_s": 463.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u038_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 465.8,
+      "event_end_s": 481.8,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u132_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 487.7,
+      "event_end_s": 493.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j037_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 499.7,
+      "event_end_s": 505.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u133_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 517.7,
+      "event_end_s": 525.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u134_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 528.7,
+      "event_end_s": 537.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c191_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 554.7,
+      "event_end_s": 558.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c192_bicentennial_DSCF0064",
+      "recording": "bicentennial_DSCF0064",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 568.7,
+      "event_end_s": 595.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c193_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 10.7,
+      "event_end_s": 14.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u135_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 18.7,
+      "event_end_s": 23.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c194_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 24.7,
+      "event_end_s": 28.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c195_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 33.7,
+      "event_end_s": 38.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u136_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 85.7,
+      "event_end_s": 90.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y059_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 109.2,
+      "event_end_s": 124.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c196_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 139.7,
+      "event_end_s": 214.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c197_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 241.7,
+      "event_end_s": 246.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u039_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 256.2,
+      "event_end_s": 260.4,
+      "result": "TN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip13",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 275.0,
+      "event_end_s": 285.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c199_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 323.7,
+      "event_end_s": 327.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u137_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 340.7,
+      "event_end_s": 345.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u138_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 349.7,
+      "event_end_s": 354.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c200_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 376.7,
+      "event_end_s": 381.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip14",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 383.9,
+      "event_end_s": 395.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u139_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 405.7,
+      "event_end_s": 410.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c202_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 415.7,
+      "event_end_s": 419.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c203_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 421.7,
+      "event_end_s": 427.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j029_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 443.7,
+      "event_end_s": 447.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y060_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 453.4,
+      "event_end_s": 461.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j014_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 474.7,
+      "event_end_s": 486.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j002_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 486.7,
+      "event_end_s": 512.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_normal_clip3",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 515.0,
+      "event_end_s": 525.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y061_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 537.8,
+      "event_end_s": 546.6,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y062_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 569.6,
+      "event_end_s": 583.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y063_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 587.8,
+      "event_end_s": 593.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y064_bicentennial_DSCF0066",
+      "recording": "bicentennial_DSCF0066",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 595.4,
+      "event_end_s": 601.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y065_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 5.6,
+      "event_end_s": 12.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u140_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 14.7,
+      "event_end_s": 20.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "bicentennial_normal_clip2",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 42.6,
+      "event_end_s": 53.4,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u141_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 55.7,
+      "event_end_s": 60.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u142_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 80.7,
+      "event_end_s": 85.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c204_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 86.7,
+      "event_end_s": 94.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c205_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 106.7,
+      "event_end_s": 110.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u143_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 123.7,
+      "event_end_s": 128.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u144_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 141.7,
+      "event_end_s": 146.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c206_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 163.7,
+      "event_end_s": 186.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c207_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 197.7,
+      "event_end_s": 201.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip11",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 248.8,
+      "event_end_s": 259.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u145_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 306.7,
+      "event_end_s": 311.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c209_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 330.7,
+      "event_end_s": 334.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u146_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 341.7,
+      "event_end_s": 346.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c210_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 355.7,
+      "event_end_s": 359.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y066_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 367.2,
+      "event_end_s": 379.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c211_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 381.7,
+      "event_end_s": 389.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c212_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 391.7,
+      "event_end_s": 399.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c213_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 399.7,
+      "event_end_s": 417.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c214_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 424.7,
+      "event_end_s": 430.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip12",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 452.8,
+      "event_end_s": 463.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u147_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 524.7,
+      "event_end_s": 530.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u148_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 554.7,
+      "event_end_s": 561.7,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y067_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 562.8,
+      "event_end_s": 584.4,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c216_bicentennial_DSCF0069",
+      "recording": "bicentennial_DSCF0069",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 591.7,
+      "event_end_s": 597.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c217_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 5.9,
+      "event_end_s": 9.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u040_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 21.4,
+      "event_end_s": 31.2,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u041_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 30.4,
+      "event_end_s": 38.4,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u149_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 46.9,
+      "event_end_s": 51.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c218_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 93.9,
+      "event_end_s": 103.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c219_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 179.9,
+      "event_end_s": 254.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u150_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 259.9,
+      "event_end_s": 265.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c220_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 276.9,
+      "event_end_s": 281.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip10",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 325.2,
+      "event_end_s": 335.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c222_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 369.9,
+      "event_end_s": 374.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u151_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 379.9,
+      "event_end_s": 384.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c223_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 404.9,
+      "event_end_s": 408.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u152_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 412.9,
+      "event_end_s": 418.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c224_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 433.9,
+      "event_end_s": 442.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c225_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 450.9,
+      "event_end_s": 502.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c226_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 502.9,
+      "event_end_s": 506.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c227_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 512.9,
+      "event_end_s": 516.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c228_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 536.9,
+      "event_end_s": 542.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u042_bicentennial_DSCF0350",
+      "recording": "bicentennial_DSCF0350",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 554.0,
+      "event_end_s": 558.4,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c229_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": -0.1,
+      "event_end_s": 16.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c230_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 17.9,
+      "event_end_s": 21.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c231_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 81.9,
+      "event_end_s": 96.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c232_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 101.9,
+      "event_end_s": 105.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c233_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 132.9,
+      "event_end_s": 136.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j038_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 137.9,
+      "event_end_s": 141.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c234_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 158.9,
+      "event_end_s": 163.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c235_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 176.9,
+      "event_end_s": 183.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c236_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 205.9,
+      "event_end_s": 211.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c237_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 215.9,
+      "event_end_s": 227.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c238_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 242.9,
+      "event_end_s": 248.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c239_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 260.9,
+      "event_end_s": 271.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y068_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 274.2,
+      "event_end_s": 284.6,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip2",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 287.2,
+      "event_end_s": 297.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c241_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 441.9,
+      "event_end_s": 446.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c242_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 447.9,
+      "event_end_s": 453.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c243_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 454.9,
+      "event_end_s": 487.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c244_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 490.9,
+      "event_end_s": 503.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u153_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 513.9,
+      "event_end_s": 518.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c245_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 528.9,
+      "event_end_s": 532.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c246_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 539.9,
+      "event_end_s": 543.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c247_bicentennial_DSCF0383",
+      "recording": "bicentennial_DSCF0383",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 571.9,
+      "event_end_s": 580.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u043_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 12.2,
+      "event_end_s": 32.6,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u154_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 35.9,
+      "event_end_s": 41.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u155_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 41.9,
+      "event_end_s": 46.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u156_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 45.9,
+      "event_end_s": 50.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "j009_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 67.9,
+      "event_end_s": 73.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j007_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 73.9,
+      "event_end_s": 80.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c248_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 88.9,
+      "event_end_s": 94.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_normal_clip1",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 98.3,
+      "event_end_s": 108.7,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y069_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 140.6,
+      "event_end_s": 146.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u157_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 159.9,
+      "event_end_s": 164.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u158_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 176.9,
+      "event_end_s": 181.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u159_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 185.9,
+      "event_end_s": 195.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u160_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 194.9,
+      "event_end_s": 200.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c249_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 203.9,
+      "event_end_s": 299.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "u161_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 312.9,
+      "event_end_s": 320.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c250_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 323.9,
+      "event_end_s": 327.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u162_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 336.9,
+      "event_end_s": 343.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c251_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 344.9,
+      "event_end_s": 355.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c252_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 356.9,
+      "event_end_s": 423.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c253_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 432.9,
+      "event_end_s": 436.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j017_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 441.9,
+      "event_end_s": 447.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j019_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 453.9,
+      "event_end_s": 461.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j004_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 467.9,
+      "event_end_s": 489.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j021_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 493.9,
+      "event_end_s": 499.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j016_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 499.9,
+      "event_end_s": 508.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j008_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 520.9,
+      "event_end_s": 527.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c254_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 530.9,
+      "event_end_s": 534.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c255_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 556.9,
+      "event_end_s": 560.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "c256_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 563.9,
+      "event_end_s": 571.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c257_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 575.9,
+      "event_end_s": 579.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y070_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 577.8,
+      "event_end_s": 583.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y071_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 581.4,
+      "event_end_s": 595.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y072_bicentennial_DSCF0384",
+      "recording": "bicentennial_DSCF0384",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 595.2,
+      "event_end_s": 601.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip3",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 10.2,
+      "event_end_s": 21.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c259_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 87.9,
+      "event_end_s": 92.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c260_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 97.9,
+      "event_end_s": 113.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "y073_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 111.8,
+      "event_end_s": 122.0,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c261_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 124.9,
+      "event_end_s": 128.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "bicentennial_ontracks_clip4",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 145.2,
+      "event_end_s": 155.8,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j018_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 214.9,
+      "event_end_s": 218.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c263_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 258.9,
+      "event_end_s": 342.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c264_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 348.9,
+      "event_end_s": 352.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u163_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 357.9,
+      "event_end_s": 362.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "u164_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": false,
+      "event_start_s": 369.9,
+      "event_end_s": 374.9,
+      "result": "TN"
+    },
+    {
+      "segment_id": "y074_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 378.6,
+      "event_end_s": 384.2,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j028_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 402.9,
+      "event_end_s": 406.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j034_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 409.9,
+      "event_end_s": 414.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c265_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 452.9,
+      "event_end_s": 456.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c266_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 465.9,
+      "event_end_s": 471.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c267_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 486.9,
+      "event_end_s": 491.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "j020_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 495.9,
+      "event_end_s": 500.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c268_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 506.9,
+      "event_end_s": 510.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c269_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 513.9,
+      "event_end_s": 520.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c270_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 532.9,
+      "event_end_s": 537.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c271_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 578.9,
+      "event_end_s": 582.9,
+      "result": "FN"
+    },
+    {
+      "segment_id": "c272_bicentennial_DSCF0385",
+      "recording": "bicentennial_DSCF0385",
+      "site": "bicentennial",
+      "flag_recommended": true,
+      "event_start_s": 595.9,
+      "event_end_s": 599.9,
+      "result": "FN"
+    }
+  ]
+}

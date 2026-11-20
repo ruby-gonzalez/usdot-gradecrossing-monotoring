@@ -1,0 +1,39 @@
+nohup: ignoring input
+Loaded 557 segments from CSV.
+
+============================================================
+Pipeline: blob  dwell=90  tol=±2.0s
+============================================================
+Annotated videos will be written to: /home/gaelmarquez/usdot-gradecrossing-monotoring/bgs_playground/final_paper_tests_using_v4_labels/results/annotated_blob
+Running pipeline on 23 recordings with 4 worker(s)...
+  ERROR on 10th/unclipped/DSCF0302.MP4: No module named 'pybgs'
+  ERROR on 10th/unclipped/DSCF0304.MP4: No module named 'pybgs'
+  ERROR on 10th/unclipped/DSCF0311.MP4: No module named 'pybgs'
+  ERROR on 10th/unclipped/DSCF0270.MP4: No module named 'pybgs'
+  ERROR on 10th/unclipped/DSCF0315.MP4: No module named 'pybgs'
+  ERROR on 10th/unclipped/DSCF0320.MP4: No module named 'pybgs'
+  ERROR on 10th/unclipped/DSCF0344.MP4: No module named 'pybgs'
+  ERROR on 10th/unclipped/DSCF0348.MP4: No module named 'pybgs'
+  ERROR on 10th/unclipped/DSCF0373.MP4: No module named 'pybgs'
+  ERROR on 10th/unclipped/DSCF0375.MP4: No module named 'pybgs'
+  ERROR on 10th/unclipped/DSCF0390.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0009.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0015.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0017.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0022.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0053.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0064.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0066.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0069.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0350.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0383.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0384.MP4: No module named 'pybgs'
+  ERROR on bicentennial/unclipped/DSCF0385.MP4: No module named 'pybgs'
+
+               --- RESULTS BLOB ---               
+TP=0  TN=282  FP=0  FN=275
+Accuracy=50.63%  Precision=0.00%  Recall=0.00%  F1=0.0000
+
+Report written to: /home/gaelmarquez/usdot-gradecrossing-monotoring/bgs_playground/final_paper_tests_using_v4_labels/results/accuracy_report_blob.md
+
+Done.

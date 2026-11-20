@@ -3,3 +3,6 @@
 .DS_Store
 .ipynb_checkpoints/
 
+*.MP4
+*.mp4
+*.zip

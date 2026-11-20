@@ -1,0 +1,33 @@
+Paper flow
+
+Formulate research questions
+
+RQ1: What architecture works for what we are trying to do?
+
+RQ2: Will Blobs work
+
+RQ2: Will optical flow work
+
+RQ3: Will classifiers in combination with other things work
+
+
+
+-Blobs didnt work for these reasons, but here were some advantages
+
+-optical flow didnt work for these reasons, but here were some advantages
+
+-classifiers in combination worked and here are the reasons but here are some limitations
+
+
+Literature review
+
+-cite existing papers, their results, their methodologies, why they are not as effective and why ours is better
+
+For results, run the opt flow and blobs on a same dataset with same labels and same parameters for consistency
+
+
+Chuprov feedback:
+"yes, but for the research question formulation, try to make them more academic language, something like: considering the benefits of the X methods, are they effective and reliable enough for real applications?"
+
+
+
