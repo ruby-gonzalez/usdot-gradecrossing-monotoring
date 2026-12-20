@@ -1,0 +1,57 @@
+# ============================================================
+# Jetson Orin Nano — runtime dependencies
+# ============================================================
+#
+# INSTALL ORDER MATTERS on Jetson.  Read the notes before running pip.
+#
+# ------------------------------------------------------------
+# 1. PyTorch  (do NOT install via pip — use the JetPack wheel)
+# ------------------------------------------------------------
+# Check your JetPack version first:
+#   cat /etc/nv_tegra_release
+# Then get the matching wheel from:
+#   https://developer.nvidia.com/embedded/jetson-linux-archive
+# or the NVIDIA forums wheel index, e.g.:
+#   pip install torch torchvision --index-url https://developer.download.nvidia.com/compute/redist/jp/v61/pytorch/
+# (adjust jp/v61 to your JetPack version)
+#
+# ------------------------------------------------------------
+# 2. OpenCV  (also do NOT reinstall via pip on JetPack)
+# ------------------------------------------------------------
+# JetPack ships a CUDA-enabled opencv; installing opencv-python
+# from pip would overwrite it with a CPU-only build.
+# Verify it is already there:
+#   python3 -c "import cv2; print(cv2.__version__, cv2.getBuildInformation())" | grep CUDA
+# If missing:  sudo apt install python3-opencv
+#
+# ------------------------------------------------------------
+# 3. TensorRT  (comes with JetPack — do not pip-install)
+# ------------------------------------------------------------
+# Verify:  python3 -c "import tensorrt; print(tensorrt.__version__)"
+# If missing:  sudo apt install python3-libnvinfer python3-libnvinfer-dev
+#
+# ------------------------------------------------------------
+# 4. Everything else — install via pip after the above
+# ------------------------------------------------------------
+
+# --- Core: needed for YOLO+geometry (Track 1) and Track 2 ---
+ultralytics>=8.3          # YOLO inference + TRT export; needs torch pre-installed
+numpy>=1.24
+
+# --- Needed for the best pipeline (pipelines/best/run.py) ---
+# Skip this section if you are only running yolo_only or track2.
+scikit-learn>=1.4         # kNN confidence model (score step)
+Pillow>=10.0              # PIL.Image for VLM input frames
+
+# --- V-JEPA (best pipeline CHECK queue) ---
+# Requires torch (already installed above) + transformers
+#transformers>=4.46        # loads V-JEPA 2 / Qwen3-VL from Hugging Face
+
+# --- RAFT optical flow (best pipeline --flow flag only) ---
+# torchvision is bundled with the JetPack torch wheel; if separate:
+# torchvision>=0.19
+
+# ============================================================
+# Quick-install command (after torch/opencv/TRT are in place):
+#   pip install ultralytics numpy scikit-learn Pillow transformers
+# ============================================================
