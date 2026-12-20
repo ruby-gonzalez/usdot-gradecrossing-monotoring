@@ -147,9 +147,20 @@ class DrawnZones:
         z = json.loads(Path(path).read_text())
         w, h = size
         rail = np.zeros((h, w), np.uint8); close = np.zeros((h, w), np.uint8); far = np.zeros((h, w), np.uint8)
-        cv2.fillPoly(rail, [np.round(np.asarray(z["rail"], np.float32)).astype(np.int32)], 255)
-        ry = float(np.mean(np.asarray(z["rail"], np.float32)[:, 1]))
-        for q in z.get("approach", []):
+        # Accept both zones_v2 format {"rail": ..., "approach": ...} and the older
+        # single-polygon format {"vertices": ...} (experiments/railwayvids/zones/).
+        # In the old format there are no too-close areas, so Track 2 only flags the rail zone.
+        if "rail" in z:
+            rail_pts = z["rail"]
+            approach = z.get("approach", [])
+        elif "vertices" in z:
+            rail_pts = z["vertices"]
+            approach = []
+        else:
+            raise KeyError(f"Zone file {path} has neither 'rail' nor 'vertices' key; keys found: {list(z.keys())}")
+        cv2.fillPoly(rail, [np.round(np.asarray(rail_pts, np.float32)).astype(np.int32)], 255)
+        ry = float(np.mean(np.asarray(rail_pts, np.float32)[:, 1]))
+        for q in approach:
             q = np.round(np.asarray(q, np.float32)).astype(np.int32)
             cv2.fillPoly(close, [q], 255)
             if q[:, 1].mean() < ry:
